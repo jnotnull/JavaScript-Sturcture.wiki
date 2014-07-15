@@ -94,3 +94,81 @@ require — 当依赖都加载后，执行回调
     }
 
 }());</code></pre>
+
+单元测试结果: passed.
+
+使用Uglify.js可以压缩到524字符.
+
+!function(){function e(e,n){e in i.resolves?n(e,i.resolves[e]):i.listeners[e]?i.listeners[e].push(n):i.listeners[e]=[n]}function n(e,n){i.resolves[e]=n;var s=i.listeners[e];s&&(s.forEach(function(i){i(e,n)}),delete i.listeners[e])}var i={listeners:{},resolves:{}};window.require=function(n,i){function s(e,s){l[n.indexOf(e)]=s,++r>=n.length&&i.apply(null,l)}if(0===n.length)i();else{var l=[],r=0;n.forEach(function(n){e(n,s)})}},window.define=function(e,i,s){s?require(i,function(){n(e,s.apply(null,arguments))}):n(e,i)}}();
+
+优化
+虽然原始实现可以正常运行，而且已经很小了。然而通过重组，Uglify.js可以让他变的更小。
+
+扁平化变量
+通过分析压缩后的结果，可以看到有几个名字并没有被缩短：listeners和resolves。Uglify没有去改变他们是因为把他们当成变量注册的一部分了。如果这个变量被传递到外部代码造成名称错位，则会引起无法预知的错误。Uglify不知道它是一个不能修改其属性的内部变量。一个解决的方法就是针对内部对象使用手工去缩小它的名字。
+另一个解决方法是扁平化对象的结构。我们不再使用把listeners和resolves注册到对象的方法，我们直接定义变量。
+使用扁平化后的注册对象后的实现（只修改了addLoadListener和resolve）
+<pre><code>(function() {
+
+    var listeners = { }, resolves = { };
+
+    function addLoadListener(name, listener) {
+        if (name in resolves) {
+            // value is already loaded, call listener immediately
+            listener(name, resolves[name]);
+        } else if (listeners[name]) {
+            listeners[name].push(listener);
+        } else {
+            listeners[name] = [ listener ];
+        }
+    }
+
+    function resolve(name, value) {
+        resolves[name] = value;
+        var libListeners = listeners[name];
+        if (libListeners) {
+            libListeners.forEach(function(listener) {
+                listener(name, value);
+            });
+            delete listeners[name];
+        }
+    }
+
+    window.require = function(deps, definition) {
+        if (deps.length === 0) {
+            // no dependencies, run definition now
+            definition();
+        } else {
+            // we need to wait for all dependencies to load
+            var values = [], loaded = 0;
+            function dependencyLoaded(name, value) {
+                values[deps.indexOf(name)] = value;
+                if (++loaded >= deps.length) {
+                    definition.apply(null, values);
+                }
+            }
+            deps.forEach(function(dep) {
+                addLoadListener(dep, dependencyLoaded);
+            });
+        }
+    }
+
+    window.define = function(name, deps, definition) {
+        if (!definition) {
+            // just two arguments - bind name to value (deps) now
+            resolve(name, deps);
+        } else {
+            // asynchronous define with dependencies
+            require(deps, function() {
+                resolve(name, definition.apply(null, arguments));
+            });
+        }
+    }
+
+}());</code></pre>
+
+单元测试结果: passed.
+
+使用Uglify.js压缩到428字符.
+
+!function(){function n(n,e){n in t?e(n,t[n]):i[n]?i[n].push(e):i[n]=[e]}function e(n,e){t[n]=e;var l=i[n];l&&(l.forEach(function(i){i(n,e)}),delete i[n])}var i={},t={};window.require=function(e,i){function t(n,t){l[e.indexOf(n)]=t,++r>=e.length&&i.apply(null,l)}if(0===e.length)i();else{var l=[],r=0;e.forEach(function(e){n(e,t)})}},window.define=function(n,i,t){t?require(i,function(){e(n,t.apply(null,arguments))}):e(n,i)}}();
