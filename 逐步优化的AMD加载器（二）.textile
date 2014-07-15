@@ -65,3 +65,26 @@ setTimeout(require.bind(0,
 
 !function(n,e,i){function t(e,i){var t=n.createElement(e);for(var r in i)t[r]=i[r];n.head.appendChild(t)}e("js!js",function(n){var e=n.split("!")[1];t("SCRIPT",{src:e})}),e("js!css",function(r){var f=r.split("!")[1];t("LINK",{href:f,rel:"stylesheet",onload:function o(){for(var t,u=0;t=n.styleSheets[u];u++)if(t.href&&t.href.indexOf(f)>-1)return e(r);i(o,50)}})}),i(require.bind(0,n.body.getAttribute("data-load").split(" "),Date),0)}(document,define,setTimeout);
 这个代码片段使用了几个新的技术去减少了输出字节
+
+拷贝全局变量
+被使用超过一次的全局变量都被拷贝到函数的参数，因此可以节省30个字符
+<pre><code>(function(document, define, setTimeout) {
+ 
+// document, define and setTimeout are used more than once here
+// as they are arguments Uglify.js will minimize each usage
+ 
+}(document, define, setTimeout));</code></pre>
+使用日期作为空函数
+require函数需要两个参数-dependencies和一个回调函数，这个回调函数用于在依赖都加载后的执行。因为依赖. 
+As dependencies are not used here instead of using empty function (function(){}) a side-effect free Date function is used saving 8 characters.
+<pre><code>require(document.body.getAttribute('data-load').split(' '), Date);</code></pre>
+
+偏函数应用
+通过settimeout可以实现require方法的延时执行。这就意味这个浏览器可以使用内联样式去先渲染初始化页面布局，然后再去加载剩下的部分。交互脚本和新增的样式都可以从标签路径中移除了.
+为了防止settimeout有匿名函数，我们在require里面创建了一个新的函数不完全调用。这个心的函数参数最少，调用的时候会传递依赖的长度和回调函数Date。
+<pre><code>setTimeout(require.bind(0,
+    document.body.getAttribute('data-load').split(' '), Date), 0);</code></pre>
+
+关于Loader
+压缩后的loader只有849个字符，但是如果你有更好的方法去减少字符，那就赶紧提交你的建议吧。
+当前这个最小化的loader已经用在了当前blog中（查看本页最后的html代码）
