@@ -216,3 +216,76 @@ The comparison of length with 0 can be minimized to !length as 0 is falsy leadin
         }));
     }
 }</code></pre>
+其他方面的修复
+这些不走可以减少压缩的字节，但是可能降低代码的可读性
+移除对window对象的赋值-在非严格模式下，赋值给未定义的变量会导致赋值给全局对象。
+替换apply和bind方法中的null为0-因为参数在这些函数中并没有被用到，这样的替换可以为每个参数节省3个字符。
+修改delete listeners[name]为listeners[name] = 0-这样可以节省3个字符，同时也不影响垃圾回收。
+命名require方法名为req，同时在define中也使用这个名字-这个内部的名字可以被优化，这样可以节省3个字符。
+最终优化后代码：
+<pre><code>(function() {
+
+    var listeners = { }, resolves = { };
+
+    function addLoadListener(listener, name) {
+        if (name in resolves) {
+            // value is already loaded, call listener immediately
+            listener(name, resolves[name]);
+        } else if (listeners[name]) {
+            listeners[name].push(listener);
+        } else {
+            listeners[name] = [ listener ];
+        }
+    }
+
+    function resolve(name, value) {
+        resolves[name] = value;
+        var libListeners = listeners[name];
+        if (libListeners) {
+            libListeners.forEach(function(listener) {
+                listener(name, value);
+            });
+            // remove listeners (delete listeners[name] is longer)
+            listeners[name] = 0;
+        }
+    }
+
+    function req(deps, definition) {
+        var length = deps.length;
+        if (!length) {
+            // no dependencies, run definition now
+            definition();
+        } else {
+            // we need to wait for all dependencies to load
+            var values = [], loaded = 0;
+            deps.forEach(addLoadListener.bind(0, function(name, value) {
+                values[deps.indexOf(name)] = value;
+                if (++loaded >= length) {
+                    definition.apply(0, values);
+                }
+            }));
+        }
+    }
+
+    /** @export */
+    require = req;
+
+    /** @export */
+    define = function(name, deps, definition) {
+        if (!definition) {
+            // just two arguments - bind name to value (deps) now
+            resolve(name, deps);
+        } else {
+            // asynchronous define with dependencies
+            req(deps, function() {
+                resolve(name, definition.apply(0, arguments));
+            });
+        }
+    }
+
+}());</code></pre>
+测试结果: passed.
+
+使用Uglify.js可以压缩到386字符.
+
+!function(){function n(n,e){e in u?n(e,u[e]):t[e]?t[e].push(n):t[e]=[n]}function e(n,e){u[n]=e;var i=t[n];i&&(i.forEach(function(i){i(n,e)}),t[n]=0)}function i(e,i){var t=e.length;if(t){var u=[],f=0;e.forEach(n.bind(0,function(n,o){u[e.indexOf(n)]=o,++f>=t&&i.apply(0,u)}))}else i()}var t={},u={};require=i,define=function(n,t,u){u?i(t,function(){e(n,u.apply(0,arguments))}):e(n,t)}}();
