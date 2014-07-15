@@ -289,3 +289,93 @@ The comparison of length with 0 can be minimized to !length as 0 is falsy leadin
 
 !function(){function n(n,e){e in u?n(e,u[e]):t[e]?t[e].push(n):t[e]=[n]}function e(n,e){u[n]=e;var i=t[n];i&&(i.forEach(function(i){i(n,e)}),t[n]=0)}function i(e,i){var t=e.length;if(t){var u=[],f=0;e.forEach(n.bind(0,function(n,o){u[e.indexOf(n)]=o,++f>=t&&i.apply(0,u)}))}else i()}var t={},u={};require=i,define=function(n,t,u){u?i(t,function(){e(n,u.apply(0,arguments))}):e(n,t)}}();
 
+# 插件
+加载插件不仅仅可以被用来管理脚本依赖，也可以用于其他方面的加载需求。例如CodeMirror需要样式在内置编辑器之前呈现出来。
+依赖名可以包含感叹号（!），用来表示哪个插件在工作-<pre><code>css!codemirror/styles.css</code></pre>表示css插件会加载codemirror/styles.css文件。
+为了简化所有的外部依赖，甚至是脚本，我们要一个插件前缀（require.js没有这个限制）。加载插件本身将通过使用js插件来初始化，因为所有的插件都是脚本。
+最新优化后的代码需要修改的唯一地方就是当依赖在初次请求的时候加载插件，然后去处理请求
+<pre><code>function addLoadListener(listener, name) {
+    if (name in resolves) {
+        // value is already loaded, call listener immediately
+        listener(name, resolves[name]);
+    } else if (listeners[name]) {
+        listeners[name].push(listener);
+    } else {
+        listeners[name] = [ listener ];
+
+        // first time this dependency is requested
+        // get the loader name from string before ! character
+        req([ 'js!' + name.split('!')[0] ], function (loader) {
+            loader(name);
+        });
+    }
+}</code></pre>
+下面的代码定义了两个插件：
+js-通过添加脚本标签，用来加载外部js模块.这些模块会包含define方法，因此这个加载器很简单。
+css-用于样式。在返回这个插件之前，会校验是否所有样式已经生效。全部生效后，会返回。
+<pre><code>(function(document, define, setTimeout) {
+
+function addElement(name, properties) {
+    var element = document.createElement(name);
+    for (var item in properties) {
+        element[item] = properties[item];
+    }
+    document.head.appendChild(element);
+}
+
+define('js!js', function(name) {
+    var fileName = name.split('!')[1];
+    addElement('SCRIPT', {
+        src: fileName
+    });
+});
+
+define('js!css', function(name) {
+    var fileName = name.split('!')[1];
+    addElement('LINK', {
+        href: fileName,
+        rel: 'stylesheet',
+        onload: function check() {
+            for (var i = 0, sheet; sheet = document.styleSheets[i]; i++) {
+                if (sheet.href && (sheet.href.indexOf(fileName) > -1)) {
+                    return define(name);
+                }
+            }
+            // style is loaded but not being applied yet
+            setTimeout(check, 50);
+        }
+    });
+});
+
+// require dependencies specified in <body data-load attribute
+setTimeout(require.bind(0,
+    document.body.getAttribute('data-load').split(' '), Date), 0);
+
+}(document, define, setTimeout));</code></pre>
+使用Uglify.js压缩到463个字符.
+
+!function(n,e,i){function t(e,i){var t=n.createElement(e);for(var r in i)t[r]=i[r];n.head.appendChild(t)}e("js!js",function(n){var e=n.split("!")[1];t("SCRIPT",{src:e})}),e("js!css",function(r){var f=r.split("!")[1];t("LINK",{href:f,rel:"stylesheet",onload:function o(){for(var t,u=0;t=n.styleSheets[u];u++)if(t.href&&t.href.indexOf(f)>-1)return e(r);i(o,50)}})}),i(require.bind(0,n.body.getAttribute("data-load").split(" "),Date),0)}(document,define,setTimeout);
+这个代码片段使用了几个新的技术去减少了输出字节
+
+## 拷贝全局变量
+被使用超过一次的全局变量都被拷贝到函数的参数，因此可以节省30个字符
+<pre><code>(function(document, define, setTimeout) {
+ 
+// document, define and setTimeout are used more than once here
+// as they are arguments Uglify.js will minimize each usage
+ 
+}(document, define, setTimeout));</code></pre>
+## 使用日期作为空函数
+require函数需要两个参数-dependencies和一个回调函数，这个回调函数用于在依赖都加载后的执行。因为依赖. 
+As dependencies are not used here instead of using empty function (function(){}) a side-effect free Date function is used saving 8 characters.
+<pre><code>require(document.body.getAttribute('data-load').split(' '), Date);</code></pre>
+
+## 偏函数应用
+通过settimeout可以实现require方法的延时执行。这就意味这个浏览器可以使用内联样式去先渲染初始化页面布局，然后再去加载剩下的部分。交互脚本和新增的样式都可以从标签路径中移除了.
+为了防止settimeout有匿名函数，我们在require里面创建了一个新的函数不完全调用。这个心的函数参数最少，调用的时候会传递依赖的长度和回调函数Date。
+<pre><code>setTimeout(require.bind(0,
+    document.body.getAttribute('data-load').split(' '), Date), 0);</code></pre>
+
+# 关于Loader
+压缩后的loader只有849个字符，但是如果你有更好的方法去减少字符，那就赶紧提交你的建议吧。
+当前这个最小化的loader已经用在了当前blog中（查看本页最后的html代码）
