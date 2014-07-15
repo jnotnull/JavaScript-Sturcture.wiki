@@ -283,8 +283,7 @@ The comparison of length with 0 can be minimized to !length as 0 is falsy leadin
         }
     }
 
-}());</code></pre>
-测试结果: passed.
+}());</code></pre>测试结果: passed.
 
 使用Uglify.js可以压缩到386字符.
 
