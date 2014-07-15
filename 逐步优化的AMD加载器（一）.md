@@ -24,7 +24,7 @@ define('component', ['library'], function(lib) {
     return { description: 'uses library version: ' + lib.version };
 });
 </code></pre>
-实现
+# 实现
 实现分为两个部分：内部函数和外部函数
 内部函数负责依赖定义和监听器实现
 * addLoadListener 用于当定义依赖的时候，注册一个可以执行的回调方法。如果之前已经定义过依赖的话，则可以立即执行改回调方法。
@@ -101,10 +101,10 @@ require — 当依赖都加载后，执行回调
 
 !function(){function e(e,n){e in i.resolves?n(e,i.resolves[e]):i.listeners[e]?i.listeners[e].push(n):i.listeners[e]=[n]}function n(e,n){i.resolves[e]=n;var s=i.listeners[e];s&&(s.forEach(function(i){i(e,n)}),delete i.listeners[e])}var i={listeners:{},resolves:{}};window.require=function(n,i){function s(e,s){l[n.indexOf(e)]=s,++r>=n.length&&i.apply(null,l)}if(0===n.length)i();else{var l=[],r=0;n.forEach(function(n){e(n,s)})}},window.define=function(e,i,s){s?require(i,function(){n(e,s.apply(null,arguments))}):n(e,i)}}();
 
-优化
+# 优化
 虽然原始实现可以正常运行，而且已经很小了。然而通过重组，Uglify.js可以让他变的更小。
 
-扁平化变量
+## 扁平化变量
 通过分析压缩后的结果，可以看到有几个名字并没有被缩短：listeners和resolves。Uglify没有去改变他们是因为把他们当成变量注册的一部分了。如果这个变量被传递到外部代码造成名称错位，则会引起无法预知的错误。Uglify不知道它是一个不能修改其属性的内部变量。一个解决的方法就是针对内部对象使用手工去缩小它的名字。
 另一个解决方法是扁平化对象的结构。我们不再使用把listeners和resolves注册到对象的方法，我们直接定义变量。
 使用扁平化后的注册对象后的实现（只修改了addLoadListener和resolve）
@@ -175,7 +175,7 @@ require — 当依赖都加载后，执行回调
 
 !function(){function n(n,e){n in t?e(n,t[n]):i[n]?i[n].push(e):i[n]=[e]}function e(n,e){t[n]=e;var l=i[n];l&&(l.forEach(function(i){i(n,e)}),delete i[n])}var i={},t={};window.require=function(e,i){function t(n,t){l[e.indexOf(n)]=t,++r>=e.length&&i.apply(null,l)}if(0===e.length)i();else{var l=[],r=0;e.forEach(function(e){n(e,t)})}},window.define=function(n,i,t){t?require(i,function(){e(n,t.apply(null,arguments))}):e(n,i)}}();
 
-函数的不完全调用：
+## 函数的不完全调用
 一些匿名函数可以通过使用bind生成不完全调用函数，一个例子就是上面的window.require里面的匿名函数。
 不幸的是，因为bind采取的按照参数的左最多参数原则-首先是listener，然后是name
 原有代码：
@@ -196,7 +196,7 @@ bind方法返回一个函数，他会使用两个参数dependencyLoaded和value�
         definition.apply(null, values);
     }
 }));</code></pre>
-变量介绍
+## 变量介绍
 通过观察优化后的测试结果可以发现，require函数的dependencies变量的length属性重复了两次。length属性不能够被优化，但是通过使用一个变量去存储和读取，可以节省一些字节。
 The comparison of length with 0 can be minimized to !length as 0 is falsy leading to this code:
 因为长度为0的话代表false，所以我们可以通过比较长度和0的关系来优化如下代码
@@ -216,7 +216,7 @@ The comparison of length with 0 can be minimized to !length as 0 is falsy leadin
         }));
     }
 }</code></pre>
-其他方面的修复
+## 其他方面的修复
 这些不走可以减少压缩的字节，但是可能降低代码的可读性
 移除对window对象的赋值-在非严格模式下，赋值给未定义的变量会导致赋值给全局对象。
 替换apply和bind方法中的null为0-因为参数在这些函数中并没有被用到，这样的替换可以为每个参数节省3个字符。
