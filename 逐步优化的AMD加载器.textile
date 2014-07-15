@@ -186,3 +186,13 @@ require — 当依赖都加载后，执行回调
 <pre><code>deps.forEach(function(dep) {
     addLoadListener(dependencyLoaded, dep);
 });</code></pre>
+通过使用不完全调用函数，我们就可以删除掉之前的匿名函数了
+<pre><code>deps.forEach(addLoadListener.bind(null, dependencyLoaded));</code></pre>
+bind方法返回一个函数，他会使用两个参数调用dependencyLoaded和value调用addLoadListener方法
+因为没有在其他地方被引用，所以dependencyLoaded 方法可以被放到唯一调用它的地方
+<pre><code>deps.forEach(addLoadListener.bind(null, function(name, value) {
+    values[deps.indexOf(name)] = value;
+    if (++loaded >= length) {
+        definition.apply(null, values);
+    }
+}));</code></pre>
