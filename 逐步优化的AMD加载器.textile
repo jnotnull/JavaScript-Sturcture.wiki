@@ -288,3 +288,25 @@ The comparison of length with 0 can be minimized to !length as 0 is falsy leadin
 使用Uglify.js可以压缩到386字符.
 
 !function(){function n(n,e){e in u?n(e,u[e]):t[e]?t[e].push(n):t[e]=[n]}function e(n,e){u[n]=e;var i=t[n];i&&(i.forEach(function(i){i(n,e)}),t[n]=0)}function i(e,i){var t=e.length;if(t){var u=[],f=0;e.forEach(n.bind(0,function(n,o){u[e.indexOf(n)]=o,++f>=t&&i.apply(0,u)}))}else i()}var t={},u={};require=i,define=function(n,t,u){u?i(t,function(){e(n,u.apply(0,arguments))}):e(n,t)}}();
+
+插件
+加载插件不仅仅可以被用来管理脚本依赖，也可以用于其他方面的加载需求。例如CodeMirror需要样式在内置编辑器之前呈现出来。
+依赖名可以包含感叹号（!），用来表示哪个插件在工作-css!codemirror/styles.css表示css插件会加载codemirror/styles.css文件。
+为了简化所有的外部依赖，甚至是脚本，我们要一个插件前缀（require.js没有这个限制）。加载插件本身将通过使用js插件来初始化，因为所有的插件都是脚本。
+最新优化后的代码需要修改的唯一地方就是当依赖在初次请求的时候加载插件，然后去处理请求
+<pre><code>function addLoadListener(listener, name) {
+    if (name in resolves) {
+        // value is already loaded, call listener immediately
+        listener(name, resolves[name]);
+    } else if (listeners[name]) {
+        listeners[name].push(listener);
+    } else {
+        listeners[name] = [ listener ];
+
+        // first time this dependency is requested
+        // get the loader name from string before ! character
+        req([ 'js!' + name.split('!')[0] ], function (loader) {
+            loader(name);
+        });
+    }
+}</code></pre>
