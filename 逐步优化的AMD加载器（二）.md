@@ -20,8 +20,8 @@
     }
 }</code></pre>
 下面的代码定义了两个插件：
-js-通过添加<script>标签，用来加载外部js模块.这些模块会包含define方法，因此这个加载器很简单。
-css — 用于样式。在返回这个插件之前，会校验是否所有样式已经生效。全部生效后，会返回。
+js-通过添加脚本标签，用来加载外部js模块.这些模块会包含define方法，因此这个加载器很简单。
+css-用于样式。在返回这个插件之前，会校验是否所有样式已经生效。全部生效后，会返回。
 <pre><code>(function(document, define, setTimeout) {
 
 function addElement(name, properties) {
