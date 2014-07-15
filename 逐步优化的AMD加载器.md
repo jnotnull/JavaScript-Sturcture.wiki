@@ -7,19 +7,19 @@ AMD简化了JS的模块化应用，但是因为它还不是浏览器端内置的
 5、和require.js要保持兼容
 为了验证加载器共走是否正常，设计了如下的单元测试用例：
 
-> define('framework', ['component', 'library'], function(cmp, lib) {
-		    return { init: 'initialized:\ncomponent: ' + cmp.description +
-		        '\nand library: ' + lib.version};
-		});
-		
-		require(['framework'], function(framework) {
-		    assert(framework.init === 'initialized:\ncomponent: uses library version: 0.0.1\nand library: 0.0.1');
-		});
-		
-		define('library', [], function() {
-		    return { version: '0.0.1' };
-		});
-		
-		define('component', ['library'], function(lib) {
-		    return { description: 'uses library version: ' + lib.version };
-		});
+`define('framework', ['component', 'library'], function(cmp, lib) {
+    return { init: 'initialized:\ncomponent: ' + cmp.description +
+        '\nand library: ' + lib.version};
+});
+
+require(['framework'], function(framework) {
+    assert(framework.init === 'initialized:\ncomponent: uses library version: 0.0.1\nand library: 0.0.1');
+});
+
+define('library', [], function() {
+    return { version: '0.0.1' };
+});
+
+define('component', ['library'], function(lib) {
+    return { description: 'uses library version: ' + lib.version };
+});`
