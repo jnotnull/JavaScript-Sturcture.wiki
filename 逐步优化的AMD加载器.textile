@@ -32,8 +32,8 @@ define('component', ['library'], function(lib) {
 外部函数实现是相对于内部函数而言的，它负责把方法暴露给全局的window对象
 define — 当依赖的模块都可用时，定义一个模块
 require — 当依赖都加载后，执行回调
-<pre><code>
-(function() {
+
+<pre><code>(function() {
 
     var registry = {
         listeners: { },
@@ -93,6 +93,4 @@ require — 当依赖都加载后，执行回调
         }
     }
 
-}());
-</code></pre>
-
+}());</code></pre>
