@@ -5,7 +5,7 @@ AMD简化了JS的模块化应用，但是因为它还不是浏览器端内置的
 > 3. 被Uglify.js压缩后，应该尽可能的小，但是可读性要强。
 > 4. 能够被其他新的加载插件扩展
 > 5. 和require.js要保持兼容
-> 为了验证加载器运行是否正常，设计了如下的单元测试用例：
+为了验证加载器运行是否正常，设计了如下的单元测试用例：
 <pre><code>
 define('framework', ['component', 'library'], function(cmp, lib) {
     return { init: 'initialized:\ncomponent: ' + cmp.description +
