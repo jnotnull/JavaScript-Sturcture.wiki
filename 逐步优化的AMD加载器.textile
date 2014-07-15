@@ -310,3 +310,45 @@ The comparison of length with 0 can be minimized to !length as 0 is falsy leadin
         });
     }
 }</code></pre>
+下面的代码定义了两个插件：
+js-通过添加<script>标签，用来加载外部js模块.这些模块会包含define方法，因此这个加载器很简单。
+css — 用于样式。在返回这个插件之前，会校验是否所有样式已经生效。全部生效后，会返回。
+<pre><code>(function(document, define, setTimeout) {
+
+function addElement(name, properties) {
+    var element = document.createElement(name);
+    for (var item in properties) {
+        element[item] = properties[item];
+    }
+    document.head.appendChild(element);
+}
+
+define('js!js', function(name) {
+    var fileName = name.split('!')[1];
+    addElement('SCRIPT', {
+        src: fileName
+    });
+});
+
+define('js!css', function(name) {
+    var fileName = name.split('!')[1];
+    addElement('LINK', {
+        href: fileName,
+        rel: 'stylesheet',
+        onload: function check() {
+            for (var i = 0, sheet; sheet = document.styleSheets[i]; i++) {
+                if (sheet.href && (sheet.href.indexOf(fileName) > -1)) {
+                    return define(name);
+                }
+            }
+            // style is loaded but not being applied yet
+            setTimeout(check, 50);
+        }
+    });
+});
+
+// require dependencies specified in <body data-load attribute
+setTimeout(require.bind(0,
+    document.body.getAttribute('data-load').split(' '), Date), 0);
+
+}(document, define, setTimeout));</code></pre>
