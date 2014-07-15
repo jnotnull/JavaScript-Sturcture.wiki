@@ -61,3 +61,7 @@ setTimeout(require.bind(0,
     document.body.getAttribute('data-load').split(' '), Date), 0);
 
 }(document, define, setTimeout));</code></pre>
+使用Uglify.js压缩到463个字符.
+
+!function(n,e,i){function t(e,i){var t=n.createElement(e);for(var r in i)t[r]=i[r];n.head.appendChild(t)}e("js!js",function(n){var e=n.split("!")[1];t("SCRIPT",{src:e})}),e("js!css",function(r){var f=r.split("!")[1];t("LINK",{href:f,rel:"stylesheet",onload:function o(){for(var t,u=0;t=n.styleSheets[u];u++)if(t.href&&t.href.indexOf(f)>-1)return e(r);i(o,50)}})}),i(require.bind(0,n.body.getAttribute("data-load").split(" "),Date),0)}(document,define,setTimeout);
+This fragment of code uses several new techniques to minimize the output.
