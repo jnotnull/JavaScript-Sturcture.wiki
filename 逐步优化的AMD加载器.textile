@@ -196,3 +196,23 @@ bind方法返回一个函数，他会使用两个参数dependencyLoaded和value�
         definition.apply(null, values);
     }
 }));</code></pre>
+变量介绍
+通过观察优化后的测试结果可以发现，require函数的dependencies变量的length属性重复了两次。length属性不能够被优化，但是通过使用一个变量去存储和读取，可以节省一些字节。
+The comparison of length with 0 can be minimized to !length as 0 is falsy leading to this code:
+因为长度为0的话代表false，所以我们可以通过比较长度和0的关系来优化如下代码
+<pre><code>window.require = function(deps, definition) {
+    var length = deps.length;
+    if (!length) {
+        // no dependencies, run definition now
+        definition();
+    } else {
+        // we need to wait for all dependencies to load
+        var values = [], loaded = 0;
+        deps.forEach(addLoadListener.bind(null, function(name, value) {
+            values[deps.indexOf(name)] = value;
+            if (++loaded >= length) {
+                definition.apply(null, values);
+            }
+        }));
+    }
+}</code></pre>
