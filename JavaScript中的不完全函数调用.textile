@@ -146,8 +146,23 @@
 但是毕竟这个方案比之前更加灵活了，能够被通用了。
 
 不完全调用
-不完全调用可以概括为：Partial application can be described as taking a function that accepts some number of arguments, binding values to one or more of those arguments, and returning a new function that only accepts the remaining, un-bound arguments.
+不完全调用可以概括为：这个函数额可以接受一些参数，这些参数中有一些参数可以被绑定成其他函数，然后返回一个新的函数，这个新的函数接收剩下的为绑定的参数。
+意思就是说，随意给出一个函数，可以生成一个新的带有一个或者多个绑定参数的函数。如果你稍有留意的话，你会发现上面的例子已经展示了不完全调用了，尽管在某些方面还有些缺陷。
+ECMAScript 5的bind方法允许一个函数同时拥有this和一些绑定的参数，如果你曾经使用过它，那么你对不完全调用就已经熟悉了。通过bind，发现this其实是一个含蓄的第一个参数--Extra Credit章节最后部分会展示很多关于bind的例子。
+不完全调用: 从左侧开始
+这个例子明显比前面的例子复杂多了，因为这里使用了arguments对象去动态判断绑定的参数数量。
 
-What this means is that, given any arbitrary function, a new function can be generated that has one or more arguments "bound," or partially applied. And if you've been paying attention, you've realized by now that the previous examples have demonstrated partial application in a practical, albeit somewhat limited way.
+注意，arguments对象是一个类似数组的对象，它在函数被调用的时候生成，同时也只能在函数内部访问，它包含了所有传递进这个方法的参数。arguments是类数组，但是不是数组。这就意味这个它没有length属性和游标取值，也没有数组的方法，比如concat或者slice。为了转换arguments对象为数组，数组的slice方法被用来调用arguments去生成数组。
+下面的partial函数返回了f函数。当它被调用时，会触发fn函数，该函数会被传递剩下的参数。
+<pre><code>function partial(fn /*, args...*/) {
+    // A reference to the Array#slice method.
+    var slice = Array.prototype.slice;
+    // Convert arguments object to an array, removing the first argument.
+    var args = slice.call(arguments, 1);
 
-If you've ever used the ECMAScript 5 Function#bind method, which allows a function to have both its this value and some of its arguments bound, you're already familiar with partial application. Although with Function#bind, it might help to think of the this value as an implicit 0th argument--see the Extra Credit section at the end for a few Function#bind examples.
+    return function() {
+      // Invoke the originally-specified function, passing in all originally-
+      // specified arguments, followed by any just-specified arguments.
+      return fn.apply(this, args.concat(slice.call(arguments, 0)));
+    };
+  }</code></pre>
