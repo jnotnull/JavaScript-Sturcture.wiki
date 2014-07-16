@@ -142,7 +142,12 @@
 
 熟悉么？非常熟悉。这个就是makeAdder函数，只是通过一个更加通用的途径创建了它
 
-现在，bindFirstArg 比以前更加灵活。当然也只是稍微灵活了一点。如果你想去绑定
-What if you want to be able to bind more than just that first argument? What if you have a function that accepts three or more arguments and you want to bind either the first argument or both of the first two arguments or any number of arguments, depending on the circumstance?
+现在，bindFirstArg 比以前更加灵活。当然也只是稍微灵活了一点。如果你想去绑定多个函数怎么办？如果你有一个函数可以接受3个或者更多的参数，但是要根据场景去绑定第一个参数，或者前两个参数或者任何个数的参数，那该怎么办。
+但是毕竟这个方案比之前更加灵活了，能够被通用了。
 
-Even though this solution is more flexible than before, it can be generalized.
+不完全调用
+不完全调用可以概括为：Partial application can be described as taking a function that accepts some number of arguments, binding values to one or more of those arguments, and returning a new function that only accepts the remaining, un-bound arguments.
+
+What this means is that, given any arbitrary function, a new function can be generated that has one or more arguments "bound," or partially applied. And if you've been paying attention, you've realized by now that the previous examples have demonstrated partial application in a practical, albeit somewhat limited way.
+
+If you've ever used the ECMAScript 5 Function#bind method, which allows a function to have both its this value and some of its arguments bound, you're already familiar with partial application. Although with Function#bind, it might help to think of the this value as an implicit 0th argument--see the Extra Credit section at the end for a few Function#bind examples.
