@@ -166,3 +166,30 @@ ECMAScript 5的bind方法允许一个函数同时拥有this和一些绑定的参
       return fn.apply(this, args.concat(slice.call(arguments, 0)));
     };
   }</code></pre>
+下面是使用partial函数的例子
+<pre><code>// Add all arguments passed in by iterating over the `arguments` object.
+  function addAllTheThings() {
+    var sum = 0;
+    for (var i = 0; i < arguments.length; i++) {
+      sum += arguments[i];
+    }
+    return sum;
+  }
+
+  addAllTheThings(1, 2);            // 3
+  addAllTheThings(1, 2, 3);         // 6
+  addAllTheThings(1, 4, 9, 16, 25); // 55
+
+  // More specific functions.
+  var addOne = partial(addAllTheThings, 1);
+  addOne()                          // 1
+  addOne(2);                        // 3
+  addOne(2, 3);                     // 6
+  addOne(4, 9, 16, 25);             // 55
+
+  var addTen = partial(addAllTheThings, 1, 2, 3, 4);
+  addTen();                         // 10
+  addTen(2);                        // 12
+  addTen(2, 3);                     // 15
+  addTen(4, 9, 16, 25);             // 64</code></pre>
+
