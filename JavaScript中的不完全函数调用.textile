@@ -87,3 +87,65 @@
 
 这个例子提供了一个方便的渠道，使你直接调用addOne(2)而不是add(1, 2)，但是这个不是没有代价的。首先，通用增加函数和makeAdder 工厂的实际加逻辑是重复的。这样的代码就不够DRY了。第二，通过这种方式处理的不同函数，你需要手工创建一个工厂。
 
+函数接收函数
+Functions Accepting Functions
+下一步就是创建一个更加通用的工厂函数。这个工厂函数不仅仅可以接收一个参数，而且还可以接收一个函数，并且能够运行改函数。
+(函数当成参数传递给其他函数一般指回调)。
+通过这种方式，你能够创建一个简单的工厂函数去创建一个新的函数。
+注意：原始函数不会被修改，他们行为不会变。他们可以可以被wrapper函数轻松的引用到并且被调用。
+<pre><code>// Relatively flexible, more specific function generator.
+  function bindFirstArg(fn, a) {
+    return function(b) {
+      return fn(a, b);
+    };
+  }
+
+  // More general functions.
+  function add(a, b) {
+    return a + b;
+  }
+
+  add(1, 2);           // 3
+
+  function multiply(a, b) {
+    return a * b;
+  }
+
+  multiply(10, 2);     // 20
+
+  // More specific functions.
+  var addOne = bindFirstArg(add, 1);
+  addOne(2);           // 3
+  addOne(3);           // 4
+  addOne(10);          // 11
+  addOne(9000);        // 9001
+
+  var multiplyByTen = bindFirstArg(multiply, 10);
+  multiplyByTen(2);    // 20
+  multiplyByTen(3);    // 30
+  multiplyByTen(10);   // 100
+  multiplyByTen(9000); // 90000</code></pre>
+  
+
+Where this is especially interesting is that not only can the bindFirstArg function be used to bind any first argument to any arbitrary function, it can be used to bind a function to itself as its own first argument, thus creating a "bindable" function.
+
+Think about it this way: If the bindFirstArg function can bind the first argument to a function that takes two arguments--like 1 to add or 10 to multiply--and the bindFirstArg function itself takes two arguments, it stands to reason that bindFirstArg can bind a function as the first argument to itself.
+
+Here, a more specific version of bindFirstArg is created with its first argument, the add function, bound to itself.
+
+  // More specific function generator.
+  var makeAdder = bindFirstArg(bindFirstArg, add);
+
+  // More specific functions.
+  var addOne = makeAdder(1);
+  addOne(2); // 3
+  addOne(3); // 4
+
+  var addTen = makeAdder(10);
+  addTen(2); // 12
+  addTen(3); // 13
+Does this look familiar? It should. This is the makeAdder function, just created using a significantly more generalized approach than before.
+
+Now, while the bindFirstArg function is more flexible than the previous examples, it's only slightly more flexible. What if you want to be able to bind more than just that first argument? What if you have a function that accepts three or more arguments and you want to bind either the first argument or both of the first two arguments or any number of arguments, depending on the circumstance?
+
+Even though this solution is more flexible than before, it can be generalized.
