@@ -55,5 +55,4 @@
   addTen(2);  // 12
   addTen(3);  // 13</code></pre>
   
-
-While defining a few specialized functions in this manner is very simple and straightforward, if you have enough of them it can add a lot of extra code, which then has to be maintained.
+通过这种方式定义的专有函数非常容易和直观，如果你拥有太多这样的函数，那就需要维护一些额外的代码了。
