@@ -26,3 +26,34 @@
   add(value, 3);    // 4
   add(value, 10);   // 11
   add(value, 9000); // 9001</code></pre>
+如你缩减，使用变量替换使得代码具有更强的可修改性，当然也就更加可维护了。但是，这个代码还是有一些不必要的重复。如果新增一个固定的取值能够被执行无数次，那将需要我们去创建一个具有内置行为的专门函数。
+
+函数调用函数
+无论你是自己写代码，还是提供API，如果创建一个针对通用功能的专有包装函数，将会非常有用的。它可以被传递给到函数中并被执行。
+一个方法就是准对通用功能，手工定义一个更加专有的函数。这在javascript中非常容易，因为函数可以调用其他函数
+
+<pre><code>// More general function.
+  function add(a, b) {
+    return a + b;
+  }
+
+  add(1, 2);  // 3
+  add(10, 3); // 13
+
+  // More specific functions.
+  function addOne(b) {
+    return add(1, b);
+  }
+
+  addOne(2);  // 3
+  addOne(3);  // 4
+
+  function addTen(b) {
+    return add(10, b);
+  }
+
+  addTen(2);  // 12
+  addTen(3);  // 13</code></pre>
+  
+
+While defining a few specialized functions in this manner is very simple and straightforward, if you have enough of them it can add a lot of extra code, which then has to be maintained.
