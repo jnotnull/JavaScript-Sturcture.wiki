@@ -183,6 +183,7 @@ define('component', ['library'], function(lib) {
 !function(){function n(n,e){n in t?e(n,t[n]):i[n]?i[n].push(e):i[n]=[e]}function e(n,e){t[n]=e;var l=i[n];l&&(l.forEach(function(i){i(n,e)}),delete i[n])}var i={},t={};window.require=function(e,i){function t(n,t){l[e.indexOf(n)]=t,++r>=e.length&&i.apply(null,l)}if(0===e.length)i();else{var l=[],r=0;e.forEach(function(e){n(e,t)})}},window.define=function(n,i,t){t?require(i,function(){e(n,t.apply(null,arguments))}):e(n,i)}}();
 
 ## 函数的不完全调用
+（译者注：关于函数的不完全调用，可以参考正在翻译的 [JavaScript中的不完全函数调用 ](https://github.com/jnotnull/JavaScript-Sturcture/wiki/JavaScript%E4%B8%AD%E7%9A%84%E4%B8%8D%E5%AE%8C%E5%85%A8%E5%87%BD%E6%95%B0%E8%B0%83%E7%94%A8)）
 一些匿名函数可以通过使用bind生成不完全调用函数，一个例子就是上面的window.require里面的匿名函数。
 不幸的是，因为bind采取的按照参数的左最多参数原则-首先是listener，然后是name
 原有代码：
