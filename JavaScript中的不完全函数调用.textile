@@ -85,4 +85,5 @@
 
 在JS中可以这么做，因为JS支持闭包。闭包允许函数访问外层变量，甚至是当前运行环境之外的变量。 同时在JS中，函数是一类公民（译者注：first-class是指函数能够被当成参数进行传递到函数中），正因为如此，函数可以接受函数作为参数，也能够返回函数。闭包和函数经常一起配合，返回函数作为参数继续进行运算。
 
-While this example offers the convenience of allowing you to call addOne(2) instead of add(1, 2), it doesn't come without a price. First, the actual adding logic is duplicated in both the more generic add function and makeAdder factory function, which can be problematic since the code is no longer as DRY as it could be. Second, for every different something function you want to handle in this manner, you'd need to manually create a makeSomething factory function.
+这个例子提供了一个方便的渠道，使你直接调用addOne(2)而不是add(1, 2)，但是这个不是没有代价的。首先，通用增加函数和makeAdder 工厂的实际加逻辑是重复的。这样的代码就不够DRY了。第二，通过这种方式处理的不同函数，你需要手工创建一个工厂。
+
