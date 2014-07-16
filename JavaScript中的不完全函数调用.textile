@@ -140,9 +140,9 @@
   addTen(2); // 12
   addTen(3); // 13</code></pre>
 
-  
-Does this look familiar? It should. This is the makeAdder function, just created using a significantly more generalized approach than before.
+熟悉么？非常熟悉。这个就是makeAdder函数，只是通过一个更加通用的途径创建了它
 
-Now, while the bindFirstArg function is more flexible than the previous examples, it's only slightly more flexible. What if you want to be able to bind more than just that first argument? What if you have a function that accepts three or more arguments and you want to bind either the first argument or both of the first two arguments or any number of arguments, depending on the circumstance?
+现在，bindFirstArg 比以前更加灵活。当然也只是稍微灵活了一点。如果你想去绑定
+What if you want to be able to bind more than just that first argument? What if you have a function that accepts three or more arguments and you want to bind either the first argument or both of the first two arguments or any number of arguments, depending on the circumstance?
 
 Even though this solution is more flexible than before, it can be generalized.
