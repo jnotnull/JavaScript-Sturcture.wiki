@@ -3,11 +3,11 @@
 ***
 AMD简化了JS的模块化应用，但是因为它还不是浏览器端内置的机制，因此还是需要一些引导过程。好在写了一个加载器插件，它在优化后不到850个字符。
 这个加载器要实现如下功能：
-> 1. 可以运行在当前任何流行的没有实现ES6的浏览器，例如Promises。
-> 2. 提供最基本的AMD方法：define和require。
-> 3. 被Uglify.js压缩后，应该尽可能的小，但是可读性要强。
-> 4. 能够被其他新的加载插件扩展
-> 5. 和require.js要保持兼容
+> 1. 可以运行在当前任何流行的浏览器。浏览器可以没有实现ES6的规范，例如Promises，
+> 2. 提供最基本的AMD方法：define和require，
+> 3. 被Uglify.js压缩后，应该尽可能的小，但是可读性要强，
+> 4. 能够被其他新的加载插件扩展，
+> 5. 和require.js要保持兼容，
 
 为了验证加载器运行是否正常，设计了如下的单元测试用例：
 <pre><code>
@@ -384,4 +384,3 @@ As dependencies are not used here instead of using empty function (function(){})
 # 关于Loader
 压缩后的loader只有849个字符，但是如果你有更好的方法去减少字符，那就赶紧提交你的建议吧。
 当前这个最小化的loader已经用在了当前blog中（查看本页最后的html代码）
-
