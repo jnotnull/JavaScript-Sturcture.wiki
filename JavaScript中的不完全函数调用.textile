@@ -193,3 +193,56 @@ ECMAScript 5的bind方法允许一个函数同时拥有this和一些绑定的参
   addTen(2, 3);                     // 15
   addTen(4, 9, 16, 25);             // 64</code></pre>
 
+这个能够运行，是因为传递的参数，减去第一个fn参数，都被存储在参数数组中。arguments对象会在函数调用的时候生成。每当返回的函数被调用后，它就会通过apply调用传递过去的fn方法。因为apply()接受一个数组作为参数，这就是的触发fun函数可以带上任意多个参数了。
+
+“全”应用
+值得注意的是，不完全调用只是在函数参数不固定的时候有用，如果传递的参数固定，那就没有必要做不完全调用了。
+<pre><code>function add(a, b) {
+    return a + b;
+  }
+
+  var alwaysNine = partial(add, 4, 5);
+  alwaysNine();     // 9
+  alwaysNine(1);    // 9 - this is just like calling add(4, 5, 1)
+  alwaysNine(9001); // 9 - this is just like calling add(4, 5, 9001)</code></pre>
+ 
+在JS中，如果你传递的参数多于函数定义的，那多余的部分就会被忽略掉（除非通过arguments对象访问）。正因为如此，不论你传递多少个参数，不论你传递多少个参数给alwaysNine函数，结果不会变的。
+
+Partial Application: From the Right
+Until this point, all examples of partial application have only shown one specific variation of partial application, in which the leftmost function arguments are bound. And while this is the most commonly seen variation of partial application, it's not the only one.
+
+Using very similar code as with the partial function, it's easy to make a partialRight function that binds the rightmost function arguments. In fact, all that needs to be changed is the order in which the originally-specified arguments are concatenated with the just-specified arguments.
+
+The following partialRight function returns a function ƒ that, when invoked, invokes the fn function with the arguments passed to ƒ, followed by all the originally-specified (bound) arguments.
+
+  function partialRight(fn /*, args...*/) {
+    // A reference to the Array#slice method.
+    var slice = Array.prototype.slice;
+    // Convert arguments object to an array, removing the first argument.
+    var args = slice.call(arguments, 1);
+
+    return function() {
+      // Invoke the originally-specified function, passing in all just-
+      // specified arguments, followed by any originally-specified arguments.
+      return fn.apply(this, slice.call(arguments, 0).concat(args));
+    };
+  }
+And here's a somewhat silly example of partial application, highlighting the differences between the partial and partialRight functions:
+
+  function wedgie(a, b) {
+    return a + ' gives ' + b + ' a wedgie.';
+  }
+
+  var joeGivesWedgie = partial(wedgie, 'Joe');
+  joeGivesWedgie('Ron');    // "Joe gives Ron a wedgie."
+  joeGivesWedgie('Bob');    // "Joe gives Bob a wedgie."
+
+  var joeReceivesWedgie = partialRight(wedgie, 'Joe');
+  joeReceivesWedgie('Ron'); // "Ron gives Joe a wedgie."
+  joeReceivesWedgie('Bob'); // "Bob gives Joe a wedgie."
+The only problem with this partialRight implementation is that if too many arguments are passed into the partially applied function, the originally-specified (bound) arguments will be displaced, thus rendering them useless.
+
+  joeReceivesWedgie('Bob', 'Fred'); // "Bob gives Fred a wedgie."
+While a more robust example could be written to take the function's arity (the number of arguments a function takes) into consideration, it will add additional complexity.
+
+In JavaScript, partially applying from the left will always be simpler and more robust than partially applying from the right.
