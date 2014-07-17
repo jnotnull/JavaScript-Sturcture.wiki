@@ -35,9 +35,8 @@ $.type: I’m sure we’re all familiar with typeof to determine what data type 
 $.type：我们对typeof判断诗句类型非常熟悉，但是你知道jQuery提供了一个.type()方法么。jQuery这个版本更加智能。举个例子：typeof (new Number(3))得到的是object类型，而$.type(new Number(3))得到的number类型。正如ShirtlessKirk 之处的是，$.type返回的是传递值的.valueOf()属性的类型。因此它会更加准确的判断数据类型。
 
 $.fn.queue: You can inspect an element’s effects queue with the following example code: $(‘div’).queue(). This is useful if you need to know how many effects are remaining on an element. Even more useful, you can directly manipulate the queue to add your own effects. From the jQuery docs:
-$.fn.queue：如果你期望一个元素的效果
-
-$( document.body ).click(function() {
+$.fn.queue：你可以使用如下代码实现元素的效果队列：$(‘div’).queue()。这对于像知道还有多少效果没渲染非常有用。甚至你还可以直接添加效果到这个队列中。jQuery文档中的例子
+`$( document.body ).click(function() {
 $( "div" )
   .show( "slow" )
   .animate({ left: "+=200" }, 2000 )
@@ -49,12 +48,14 @@ $( "div" )
     $( this ).removeClass( "newcolor" ).dequeue();
   })
   .slideUp();
-});
+});`
+
 Click events prohibited on disabled elements: jQuery automatically won’t process click events on disabled elements, a nice optimization to save you from having to write your code to check against this scenario.
+disabled的元素禁止click事件：jQuery不会处理disabled元素的click事件。如果你想支持，则必须自己写代码去实现了。
 
 $.fn.on accepts an object: Did you know that $.fn.on accepts an object to attach multiple events at once? An example from the jQuery docs:
-
-$( "div.test" ).on({
+$.fn.on可以接受一个对象：你知道$.fn.on可以接受一个对象来添加多个事件么？下面是jQuery文档中的例子：
+`$( "div.test" ).on({
 click: function() {
   $( this ).toggleClass( "active" );
 }, mouseenter: function() {
@@ -62,13 +63,19 @@ click: function() {
 }, mouseleave: function() {
   $( this ).removeClass( "inside" );
 }
-});
+});`
+
 $.camelCase: This utility method converts dashed-strings to camelCased strings.
+$.camelCase：这个是一个转换-到骆驼命名的非常有用的方法。
 
 $.active: Calling $.active returns the number of active XHR queries. This can be useful for enforcing limits to how many in-flight AJAX requests you’ll allow at once.
+$.active：调用$.active会获得当前活动的XHR请求个数。这个可以用于限制一次最懂同时请求多少个数的限制。
 
 $.fn.parentsUntil / $.fn.nextUntil / $.fn.prevUntil: I was very familiar with the .parents(), .next(), and .prev() methods, but I didn’t know these other versions existed. Essentially, they’ll match all parents/next elements/previous elements until they encounter your stop-condition element.
+$.fn.parentsUntil / $.fn.nextUntil / $.fn.prevUntil：我对.parents(), .next() 和 .prev()方法非常熟悉，但是我不知道还有这些方法。本质上，他们会匹配所有的元素知道他们碰到停止元素。
 
 $.fn.clone arguments: When you .clone() an element, you can also clone its data attributes and events by passing true as the first argument to clone.
+$.fn.clone参数：当你.clone()一个元素，你可以把把方法的第一个参数置为true，就还可以克隆它的数据属性和事件。
 
 More $.fn.clone arguments: In addition to the above, you can clone its children’s data attributes and events by passing an additional true argument. This is called a "deep clone." That second argument defaults to the value of the first (whose default is false). So if the first is true and you want the second to be true, you can omit the second argument entirely.
+$.fn.clone的其他参数：补充上面说的，你还可以通过传递第二个参数为true，来克隆他的子节点的数据属性和事件。这被称为深度克隆。第二个参数的默认和第一个相同（都是false），所以如果你第一个参数是true，如果你想第二个参数也是true，则你可以不用传递第二个参数的。
