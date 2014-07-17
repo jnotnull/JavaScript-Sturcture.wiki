@@ -1,3 +1,8 @@
+原文链接：http://quickleft.com/blog/18-surprises-from-reading-jquery-s-source-code
+翻译：jnotnull
+
+***
+
 我喜欢JQuery，虽然我自认为自己试JS的高级开发人员，但是之前一直没有从头到尾的度过它的源码。最近有机会读了它的源码，并记录下来我学到的东东。
 
 > 注：我对元素调用方法使用$.fn.method()语法。比如，如果我说$.fn.addClass，则意味着，要使用$(‘div’).addClass(‘blue’) 或者 $(‘a.active’).addClass(‘in-use’)。$.fn是jQuery对象的原型对象。
