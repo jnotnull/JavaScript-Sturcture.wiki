@@ -24,6 +24,7 @@
 
 11. $.fn.queue：你可以使用如下代码实现元素的效果队列：$(‘div’).queue()。这对于像知道还有多少效果没渲染非常有用。甚至你还可以直接添加效果到这个队列中。jQuery文档中的例子
 
+`
 $( document.body ).click(function() {
 $( "div" )
   .show( "slow" )
@@ -37,6 +38,7 @@ $( "div" )
   })
   .slideUp();
 });
+`
 
 12. disabled的元素禁止click事件：jQuery不会处理disabled元素的click事件。如果你想支持，则必须自己写代码去实现了。
 
