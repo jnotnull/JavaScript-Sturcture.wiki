@@ -24,7 +24,7 @@
 
 11. $.fn.queue：你可以使用如下代码实现元素的效果队列：$(‘div’).queue()。这对于像知道还有多少效果没渲染非常有用。甚至你还可以直接添加效果到这个队列中。jQuery文档中的例子
 
-<pre><code>$( document.body ).click(function() {
+$( document.body ).click(function() {
 $( "div" )
   .show( "slow" )
   .animate({ left: "+=200" }, 2000 )
@@ -36,13 +36,13 @@ $( "div" )
     $( this ).removeClass( "newcolor" ).dequeue();
   })
   .slideUp();
-});</code></pre>
+});
 
 12. disabled的元素禁止click事件：jQuery不会处理disabled元素的click事件。如果你想支持，则必须自己写代码去实现了。
 
 13. $.fn.on可以接受一个对象：你知道$.fn.on可以接受一个对象来添加多个事件么？下面是jQuery文档中的例子：
 
-<pre><code>$( "div.test" ).on({
+$( "div.test" ).on({
 click: function() {
   $( this ).toggleClass( "active" );
 }, mouseenter: function() {
@@ -50,7 +50,7 @@ click: function() {
 }, mouseleave: function() {
   $( this ).removeClass( "inside" );
 }
-});</code></pre>
+});
 
 14. $.camelCase：这个是一个转换-到骆驼命名的非常有用的方法。
 
