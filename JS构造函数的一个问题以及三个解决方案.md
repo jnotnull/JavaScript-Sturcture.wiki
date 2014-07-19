@@ -64,7 +64,7 @@ So what can we do?
 solution: auto-instantiation
 解决方案：自动实例化
 In Effective JavaScript, David Herman describes auto-instantiation. When we call a constructor with new, The pseudo-variable this is set to a new instance of our “class,” so-to-speak. We can use this to detect whether our constructor has been called with new:
-在Effective JavaScript中，David Herman描述了自动实例化。
+在Effective JavaScript中，David Herman描述了自动实例化。当我们使用new去调用构造函数的时候，this变量就指向了我们类的实例。我们可以使用this去验证我们的构造函数是否被new调用。
 
 function Fubar (foo, bar) {
   "use strict"
@@ -84,6 +84,7 @@ Fubar("Situation Normal", "All Fsked Up");
     { _foo: 'Situation Normal',
       _bar: 'All Fsked Up' }
 Why bother making it work without new? One problem this solves is that new Fubar(...) does not compose. Consider:
+为何要这么麻烦而不用new呢？因为这个方案解决了不能使用new Fubar(...)来构造对象的问题。
 
 function logsArguments (fn) {
   return function () {
