@@ -4,7 +4,7 @@
 ***
 
 # 前言
-大家都知道，我们可以使用构造函数来创建对象，想这样：
+大家都知道，我们可以使用构造函数来创建对象，像这样：
 <pre><code>function Fubar (foo, bar) {
   this._foo = foo;
   this._bar = bar;
