@@ -1,4 +1,4 @@
-前言
+# 前言
 大家都知道，我们可以使用构造函数来创建对象，想这样：
 <pre><code>function Fubar (foo, bar) {
   this._foo = foo;
@@ -23,7 +23,7 @@ snafu.concatenated()
 snafu instanceof Fubar
   //=> true
 </code></pre>
-问题
+# 问题
 
 如果我们有时不带有new去调用构造函数的话会发生什么呢？
 
@@ -53,7 +53,7 @@ Fubar("Situation Normal", "All Fsked Up");
 
 那我们该如何做呢？
 
-解决方案：自动实例化
+# 解决方案：自动实例化
 
 在Effective JavaScript中，David Herman描述了自动实例化。当我们使用new去调用构造函数的时候，this变量就指向了我们类的实例。我们可以使用this去验证我们的构造函数是否被new调用。
 
@@ -150,7 +150,7 @@ snafu.concatenated()
 
 现在它可以实现了，但是显然snafu是Fubar的一个实例，而不是LoggingFubar的。那是你想要的吗？谁知道呢！这不是标准的模式，只能解释为他是一个有用的但是有漏洞的抽象化。
 
-解决方案：重载
+# 解决方案：重载
 
 如果能有一个方法去判断对象的类型，那将非常的方便。如果我们赞成一个方法能做两个不同事情，我们就可以让我们的构造函数拥有自己的instanceof验证功能。
 
@@ -181,7 +181,7 @@ Fubar(snafu)
 
 <pre><code>var arrayOfSevereProblems = problems.filter(Fubar);</code></pre>
 
-解决方案：抛出异常
+# 解决方案：抛出异常
 
 如果你不需要自动实例化和函数重载，那我们建议你不要直接不带new去调用构造函数。我们看到“use strict”有帮助，但是它不是万能的。如果我们不把变量设定到global环境中，它不会抛出错误。我们应该尽可能的在赋值之前做好事情。
 
