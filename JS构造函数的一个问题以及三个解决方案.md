@@ -1,3 +1,8 @@
+原文链接：http://raganwald.com/2014/07/09/javascript-constructor-problem.html
+翻译：jnotnull
+
+***
+
 # 前言
 大家都知道，我们可以使用构造函数来创建对象，想这样：
 <pre><code>function Fubar (foo, bar) {
