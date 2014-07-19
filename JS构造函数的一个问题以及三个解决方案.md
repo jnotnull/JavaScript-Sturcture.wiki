@@ -104,6 +104,8 @@ logsSum(2, 2)
     2 2
     4
 logsArguments decorates a function by returning a version of the function that logs its arguments. Let’s try it on the original Fubar:
+logsArguments封装了一个方法，这个方法在输出参数后返回。让我们在原始Fubar上做下试验。
+logsArguments通过返回一个记录了参数的新函数封装了一个方法。我们在原本的Fubar上做下验证。
 
 function Fubar (foo, bar) {
   this._foo = foo;
@@ -121,7 +123,7 @@ var snafu = new LoggingFubar("Situation Normal", "All Fsked Up");
 snafu.concatenated()
   //=> TypeError: Object [object Object] has no method 'concatenated'
 This doesn’t work because snafu is actually an instance of LoggingFubar, not of Fubar. But if we use the auto-instantiating version of Fubar:
-
+这个没有用，因为snafu事实上是LoggingFubar而不是Fubar的实例。但是，如果我们使用Fubar的自动初始化
 function Fubar (foo, bar) {
   "use strict"
 
@@ -152,6 +154,7 @@ var snafu = new LoggingFubar("Situation Normal", "All Fsked Up");
 snafu.concatenated()
   //=> 'Situation Normal All Fsked Up'
 Now it works, but of course snafu is an instance of Fubar, not of LoggingFubar. Is that what you want? Who knows!? This isn’t a justification for the pattern, as much as an explanation that it is a useful, but leaky abstraction. It’s doesn’t “just work,” but it can make certain things possible (like decorating constructors) that are otherwise even more awkward to implement.
+现在它可以实现了，但是显然snafu是Fubar的一个实例，而不是LoggingFubar的。那是你想要的吗？谁知道呢！这不是
 
 solution: overload its meaning
 It can be very handy to have a function that tests for an object being an instance of a particular class. If we can stomach the idea of one function doing two different things, we can make the constructor its own instanceof test:
