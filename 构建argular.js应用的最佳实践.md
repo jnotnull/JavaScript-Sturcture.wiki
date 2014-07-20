@@ -1,16 +1,25 @@
 Burke Holland had a fantastic post explaining how Angular loads an application and comparing the merits of browserify vs require.js in an Angular app.
+Burke Holland之前发了一篇文章解释了Angular如何构建应用，并且比较了browserify和require.js在Angular中的优点。
 
 I’ve worked with Angular on quite a few apps at this point, and have seen many different ways to structure them. I’m writing a book on architecting Angular apps right now with the MEAN stack and as such have researched heavily into this specific topic. I think I’ve set on a pretty specific structure I’m very happy with. It’s a simpler approach than what Burke Holland has proposed.
+关于这点，其实我已经在好多项目中也涉及到了，我也找到了好多方法构建他们。我正在写一本如何通过MEAN来构建Angular应用的书，因此对这个课题研究的也不叫多。我想我已经找到了一个非常具体的框架。它比Burke Holland提议的简单的多。
 
 I must note that if I was on a project with his structure, I would be content. It’s good.
+特别说明的是，如果我在一个使用他的框架的项目中，我也会很满足的。它还是很不错的选择的。
 
 Before we start though, the concept of modules in the world of Angular can be a bit confusing, so let me lay out the current state of affairs.
+然而在我们开始之前，Angular中的模块概念还是有点扑朔迷离，让我们花点时间来澄清一下。
 
 What modules are in JavaScript
+JS中的模块是什么
 JavaScript comes with no ability to load modules. A “module” means different things to different people. For this article, let’s use this definition:
+JS本身没有加载模块的能力。模块的含义就是不同的人做不同的事情。在本文中，我们使用如下定义：
 
 Modules allow code to be compartmentalized to provide logical separation for the developers. In JavaScript, it also prevents the problem of conflicting globals.
+模块允许我们按照不同的逻辑把代码切割成不同的部分。在JS中，它还可以阻止global中的变量冲突问题。
+
 People new to JavaScript get a little confused about why we make such a big deal about modules. I want to make one thing clear: Modules are NOT for lazy-loading JavaScript components when needed. Require.js does have this functionality, but that is not the reason it is important. Modules are important to due the language not having support for it, and JavaScript desperately needing it.
+JS开发新手可能会认为我们对模块有点小题大做。我想澄清一件问题：模块不是为了懒加载时候需要加载的模块。Require.js确实有这个功能，但是这个不是它重要的原因。模块之所以重要是因为语言没有提供这个功能，但是JS确实很需要这个功能。
 
 A module can be different things. It could be Angular, lodash (you’re not still using underscore, are you?), shared code in your organization, some gist you found online, or separating features out inside your codebase.
 
