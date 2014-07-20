@@ -348,37 +348,72 @@ gulp.task('js', function () {
 })
 
 But we have a problem! It has munged the function argument names Angular needs to do dependency injection! Now our app doesn’t work. If you’re not familiar with this problem, read up.
-但是我们有一个问题！
+但是我们有一个问题！它弄脏了Angrular需要依赖的函数参数。这个代码不会工作了，如果你对这个问题不了解，那接着读。
 
 We can either use the ugly array syntax in your code, or we can introduce ng-gulp-annotate.
+我们能够使用guly数组语法，也可以看下我们的ng-gulp-annotate。
 
 NPM install:
-
 $ npm install -D gulp-ng-annotate
 And here’s the new gulpfile:
+下面是最新的代码：
 
+var gulp = require('gulp')
+var concat = require('gulp-concat')
+var uglify = require('gulp-uglify')
+var ngAnnotate = require('gulp-ng-annotate')
+ 
+gulp.task('js', function () {
+  gulp.src(['src/**/module.js', 'src/**/*.js'])
+    .pipe(concat('app.js'))
+    .pipe(ngAnnotate())
+    .pipe(uglify())
+    .pipe(gulp.dest('.'))
+})
 
-Gulp minification with ng-annotate
 I hope you’re starting to see the value in Gulp here. How I can use a conventional format of Gulp plugins to quickly solve each of these build problems I am running into.
+我希望你认真看我传递的值。我如何通过使用转换Gulp插件格式的方法去快速解决构建中我遇到的各种问题。
 
 Sourcemaps
+Sourcemaps
 Everyone loves their debugger. The issue with what we’ve built so far is that it’s now this minified hunk of JavaScript. If you want to console.log in chrome, or run a debugger, it won’t be able to show you relevant info.
+每个人都喜欢调试。我们已经构建了一个JS文件，当前也该讨论这个话题了。如果你想在chrome中使用console.log或者运行debugger，它不会展示你想要的信息。
 
 Here’s a Gulp task that will do just that! (Install gulp-sourcemaps)
+下面就是Gulp任务要做的东东（install gulp-sourcemaps）
 
-
-Sourcemaps!
+var gulp = require('gulp')
+var concat = require('gulp-concat')
+var sourcemaps = require('gulp-sourcemaps')
+var uglify = require('gulp-uglify')
+var ngAnnotate = require('gulp-ng-annotate')
+ 
+gulp.task('js', function () {
+  gulp.src(['src/**/module.js', 'src/**/*.js'])
+    .pipe(sourcemaps.init())
+      .pipe(concat('app.js'))
+      .pipe(ngAnnotate())
+      .pipe(uglify())
+    .pipe(sourcemaps.write())
+    .pipe(gulp.dest('.'))
+})
 
 
 Why Concat is Better
+为啥合并是更好呢
 Concat works better here because it’s simpler. Angular is handling all of the code loading for us, we just need to assist it with the files. So long as we get that module setter before the getters, we have nothing to worry about.
+合并文件因为简单所以更好。Angular 已经提供了代码加载给我们，我们只需要管理下文件。到目前我们知道的模块setter和getters，我们没有啥可以担心的。
 
 It’s also great because any new files we just add into the directory. No manifest like we would need in browserify. No dependencies like we would need in require.js.
+同样任何新的文件都可以被探知。没有动作表明我们需要browserify，我们也不需要require.js来管理依赖。
 
 It’s also just generally one less moving part, one less thing to learn.
+这就使得我们少操心一件事了，也不用学习多余的东西了。
 
 What we built
+我们构建了什么
 Here is the final code. It’s an awesome starting point to build out your Angular app.
+这是我们最终的代码。这是一个相当完美的开局。
 
 It’s got structure.
 It’s got a dev server.
@@ -388,25 +423,44 @@ It’s got style. (The Vincent Chase kind, not the CSS kind)
 It doesn’t have globals.
 It doesn’t have shitloads of <script> tags.
 It doesn’t have a complex build setup.
+一个框架
+一个开发服务器
+一个压缩工具
+一个代码映射
+一个样式
+没有全局变量
+没有过多的script标签
+没有复杂的构建步骤
+
 I tried to make this not about Gulp, but as you can tell: I freaking love the thing. As I mentioned earlier, you could achieve a similar setup with anything that can concat.
+我列出这些无关Gulp，但是你可能听说：我实在太喜欢这个东东了。正如我之前提到的，你可以实现一个类似的合并工具。
 
 If there is interest, I could easily extend this to add testing/css/templates/etc. I already have the code.
+如果感兴趣，我可以轻松的扩展去增加测试/CSS/模板等等。我已经实现了代码
 
 Third-party code
+第三方代码
 For third-party code: if it’s something available on a CDN (Google CDN, cdnjs, jsdelivr, etc), use that. If the user has already loaded it from another site, the browser will reuse it. They also have very long cache times.
+对于第三方代码：如果它在CDN上，那就使用它。如果用户已经从网上加载了代码，因为有缓存，浏览器会重用它。
 
 If it’s something not available on a CDN, I would still probably use a new script tag but load it off the same server as the app code. Bower is good for keeping these sorts of things in check.
 
 If you have a lot of third-party code, you should look into minifying and concatenating them like above, but I would keep it separate from your app code so you don’t have just one huge file.
+如果你有很多第三方代码，你应该合并和压缩它们，但是我可能会在我们的代码中分开存放，防止有一个巨型文件。
 
 ES6 Modules — The real solution
 The next version of JavaScript will solve this problem with built-in modules. They worked hard to ensure that it works well for both fans of CommonJS (browserify) and AMD (require.js). This version is a ways out, and you probably won’t be able to depend on the functionality without a shim of some kind for at least a year, probably a few. When it does come out, however, this post will be a relic explaining things you won’t need to worry about (or at least it’ll be horrifically incorrect).
 
 Angular 2.0
+Angular 2.0
 It’s worth mentioning that Angular 2.0 will use ES6 modules, and at that point we’ll be in bliss. It’s nowhere close to release though, so for now, if you want to use Angular, you need a different option. Angular 2.0 will be a dream. It’s going to look a lot more like a series of useful packages than a framework, allowing you to pick and choose functionality, or bake them into an existing framework (like Ember or Backbone).
+值得一说的是，Angular2.0将会使用ES6的模块机制，到那个时候我们就彻底解放了。当前如果你使用Angular，你需要不同的选择。 Angular 2.0还是值得期待的，它将带来一系列有用的包机制。
 
 Angular 2.0 will use a separate library di.js that will handle all of this. It’s way simpler, and it’s only a light layer on top of ES6 modules. We should be able to easily use it in all apps, not just Angular apps. The unfortunate thing for you is that you will need to deal with the crufty state of affairs with JavaScript modules until then.
+Angular 2.0会使用一个独立的库di.js来处理这些。它非常简单，它只是基于ES6模块上的轻量级的层。我们可以在项目中很容易的使用它。但是在这之前你不得这样来使用JS模块来处理这些问题。
 
 Man. I love all these great ways JavaScript is improving, but god damn is it a lot to keep learning.
+同志们，我为JS在进步赶到高兴，但是我们不得不学习更多的东西。
 
 P.S. I have some code samples you can use to asynchronously load an Angular app. Any interest in reading about that?
+PS 我有这些例子的异步实现，你有兴趣么？
