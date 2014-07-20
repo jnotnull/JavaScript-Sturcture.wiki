@@ -203,83 +203,152 @@ It doesn’t matter what order we create the service or the controller. Angular 
 是创建service在先还是创建controller在先都无所谓。Angular会自己管理它们的依赖关系。这就为我们通过mocking service提供了方便。确实很棒，这是我推崇的第一个特性。
 
 Having said that, with this method, we do need to declare the module first to use that ‘app’ object. It’s the only place that order of declarations matter in Angular, but it’s important.
-之前已经说了，
+强调一点，对于这个方法，我们必须首先定义模块，然后才能使用app对象。这是Angular中为一个一个注意声明顺序的地方，但是非常重要。
 
 What I want to do, is simply concatenate all the files together into one, then require just that JavaScript file in our HTML. Because the app object has to be declared first, we just need to make sure that it’s declared before anything else.
+我想要做的就是简单的把所有文件串联到一个文件，然后加载这个文件到HTML中。因为app对象必须首先被声明，因此我们只需要确定它是在其他东东之前就可以了。
 
 Gulp Concat
+Gulp合并
 To do this, I will be using Gulp. Don’t worry about learning a newfangled tool though, I’m going to use it in a very simple way and you can easily port this over to Grunt, Make, or whatever build tool you want (shockingly, even asset pipeline). You just need something that can concat files.
+我将使用Gulp来完成这项工作。不要担心使用新的工具，我会用一个非常简单的方式使用它，你也会非常方便的把它集成到Grunt、Make或者其他任何编译工具中。你只需要他来和并文件。
 
 I’ve played around with all the popular build systems and Gulp is far and away my favorite. When it comes to building css and javascript, specifically, it’s bliss.
+我已经在所有流行的编译系统中做了尝试，Gulp远远超出我的期望。用它来编译CSS和JS，就是个福音。
 
 You might be thinking I’m just replacing one build tool (browserify) with another (gulp), and you would be correct. Gulp, however, is much more general purpose. You can compose this Gulp config with other tools like minification, CoffeeScript precompilation (if you’re into that sort of thing), sourcemaps, rev hash appending, etc. Yes it’s nothing browserify can’t do, but once you learn how to do it with Gulp you can do the same on any other asset (like css). Ultimately it’s much less to learn.
+你可能会想，我只是替换一个编译工具为另一个工具，你可能是对的。但是Gulp不仅仅如此。你还能够合并Gulp和其他工具，比如minification, CoffeeScript precompilation，sourcemaps, rev hash appending等等。诚然这些工作browserify也能做，但是一旦你学会如何使用Gulp来做的话，你能够用它来做一切东东。你只需要学习一点点东东。
 
 You can use it to process png’s, compile your sass, start a dev node server, or running any code you can write in node. It’s easy to learn, and will provide a consistent interface to your other developers. It provides us a platform to extend on later.
+你可以使用它来处理png，编译你的sass，开启一个开发环境Node服务器，或者运行任何你在node中写的代码。非常容易学习，它提供了一个接口给其他开发者。它提供给我们一个平台方便以后扩展。
 
 I would much rather just type ‘gulp watch’ and have that properly watch all my static assets in dev mode than have to run ‘watchify’, a separate node server, a separate sass watcher, and whatever else you need to keep your static files up to date.
+我宁愿只要使用gulp watch就可以监视我所有的开发模式下的静态断言，而不用运行一个独立的node服务器，一个独立的sass监视器，还有其他需要管理文件的工具。
 
 First I’ll install Gulp and gulp-concat (gotta be in the project and global):
+首先我将安装Gulp和gulp-concat
 
 $ npm install --global gulp
 $ npm install --save-dev gulp gulp-concat
 By the way, you’ll need a package.json in your app and have Node installed. Here’s a little trick I do to start my Node apps (npm init is too whiny):
+要说的是你需要在你的应用中存在一个package.json文件并且安装了Node。下面是我启动Node应用的小招：
 
 $ echo '{}' > package.json
+
 Then toss in this gulpfile.js:
+然后我们进入gulpfile.js文件做些改动：
 
+var gulp = require('gulp')
+var concat = require('gulp-concat')
+ 
+gulp.task('js', function () {
+  gulp.src(['src/**/module.js', 'src/**/*.js'])
+    .pipe(concat('app.js'))
+    .pipe(gulp.dest('.'))
+})
 
-gulpfile.js
 This is a simple task that takes in the JavaScript files in src/ and concatenates them into app.js. Because it expects this array, any file named module.js will be included first. Don’t worry too much about understanding this code, when we get to minification I’ll clear it up.
+这是个任务非常简单，他把src下的所有js文件合并到appljs文件中。因为参数是一个数组，所以名称为module.js的文件会被优先合并。不要太担心这段代码，当我把它压缩后我就会删除它。
 
 If you want to play along at home, use these files, then run ‘gulp js’ to build the assets. Donezo.
+如果你想一个人在家玩，你可以运行gul js去编译即可。
 
 For more on Gulp, read my article on setting up a full project with it.
+关于Gulp的更多诶荣，你可以阅读我的文章，它会介绍如何使用它构建一个项目。
 
 Icky Globals
+Icky全局变量
 We can do better. You know how you create that ‘app’ variable? That’s a global. Probably not a problem to have one ‘app’ global, but it might be a problem when we grow to have more and more modules, they may conflict.
+你可以做的更好。你知道你如何创建了一个app变量么？它是一个全局变量。也许只有一个app全局变量不会有啥问题，但是如果我们用于太多的模块，将会产生冲突的问题。
 
 Luckily Angular can solve this for us very easily. The function angular.module() is both a getter and a setter. If you call it with 2 arguments:
+幸运的是Angular能够非常容易的解决这些问题。angular.module()既是一个getter也是一个setter，如果你使用两个参数来调用：
 
+angular.module('app', ['ngRoute'])
 
-angular.module as a setter
 That’s a setter. You just created a module ‘app’ that has ‘ngRoute’ as a dependency. (I won’t be using ngRoute here, but I wanted to show what it looks like with a dependent module)
+这个是一个setter。你创建了一个依赖ngRoute的模块app。（在这里我不会使用ngRoute，我只是想告诉大家这个看起来很像一个依赖的模块）
 
 Calling that setter will also return the module as an object (that’s what we put into var app). Unfortunately you can only call it once. Disappointingly, getting this stuff wrong throws nasty error messages that can be frustrating to newbies. Stick to the xxx method and all will be good though.
-
+调用这个setter将获得一个模块对象，不幸的是你只能调用它一次。更令人失望的是，调用失败产生的错误信息可能会迷惑新手。
 If we call angular.module() with a single argument:
+如果我们调用angular.module()只用一个参数：
 
+angular.module('app')
 
-angular.module getter
 It’s a getter and also returns the module as an object, but we can call it as many times as we want. For this reason, we can rewrite our components from this:
+这十个设置方法同时也返回了一个模块对象，但是我们可以我们我可以无限制的访问。基于这个原因，我们重写下我们的代码：
 
+app.factory('GithubSvc', function ($http) {
+  return {
+    fetchStories: function () {
+      return $http.get('https://api.github.com/users')
+    }
+  }
+})
+重写为
+angular.module('app')
+.factory('GithubSvc', function ($http) {
+  return {
+    fetchStories: function () {
+      return $http.get('https://api.github.com/users')
+    }
+  }
+})
 
-Global module service
-Into this:
-
-
-No globals involved
 The difference is subtle and might seem innocuous to new JavaScript developers. The advanced ones are nodding along now though. To maintain a large JavaScript codebase is to prevent the usage of globals.
+这里微妙的不同对于JS入门者来说可能没有什么。但是后者更加符合大众需求。对于大型项目来说我们要禁止使用全局变量。
 
 To you pedants: I realize that there is still a global ‘angular’ object, but there’s almost certainly no point in avoiding that.
+对于深究者：我知道这里仍有一个全局对象angular，但是再避免它也没有啥意义了。
 
 Here we have a pretty well functioning way to build the assets, but there are a few more steps we need to get to the point of a fine-tuned build environment. Namely, it’s a pain to have to run ‘gulp js’ every time we want to rebuild ‘app.js’.
+这里我们拥有了一个非常好的方法去构建原始文件。但是仍有基本才能构建一个运行良好的环境。比如，如果每次都不得不运行gulp js会变的非常痛苦。
 
 Gulp Watch
+Gulp Watch
 This is really easy, and I think the code speaks for itself (Lines 10-12):
+这非常简单
 
+var gulp = require('gulp')
+var concat = require('gulp-concat')
+ 
+gulp.task('js', function () {
+  gulp.src(['src/**/module.js', 'src/**/*.js'])
+    .pipe(concat('app.js'))
+    .pipe(gulp.dest('.'))
+})
+ 
+gulp.task('watch', ['js'], function () {
+  gulp.watch('src/**/*.js', ['js'])
+})
 
-Gulp with watching
 This just defines a ‘gulp watch’ task we can call that will fire off the ‘js’ task every time a file matching ‘src/**/*.js’ changes. Blammo.
+这里定义了一个gulp watch任务，如果js文件发生ianhua，那就能被他检视到。
 
 Minification
+Minification
 Alright, let’s talk minification. In Gulp we create streams from files (gulp.src), then pipe them through various tools (minification, concatenation, etc), and finally output them to a gulp.dest pipe. If you know unix pipes, this is the same philosophy.
+下面我们来谈下压缩。在Gulp中，我们能够冲文件中创建一个流（gulp.src），然后把它们传递到其他工具中（minification, concatenation等等），然后输出到gulp.dest管道中。如果你知道unix管道，那就是相同的道理。
 
 In other words, we just need to add minification as a pipe. First, install gulp-uglify to minify:
+总之我们只需要把minification添加到管道中，首先我们安装gulp-uglify去压缩：
 
 $ npm install -D gulp-uglify
 
-Gulp minification
+var gulp = require('gulp')
+var concat = require('gulp-concat')
+var uglify = require('gulp-uglify')
+ 
+gulp.task('js', function () {
+  gulp.src(['src/**/module.js', 'src/**/*.js'])
+    .pipe(concat('app.js'))
+    .pipe(uglify())
+    .pipe(gulp.dest('.'))
+})
+
 But we have a problem! It has munged the function argument names Angular needs to do dependency injection! Now our app doesn’t work. If you’re not familiar with this problem, read up.
+但是我们有一个问题！
 
 We can either use the ugly array syntax in your code, or we can introduce ng-gulp-annotate.
 
