@@ -167,29 +167,43 @@ In any case, it’s a bad solution and I won’t show you how to do it. I bring 
 Browserify — A much better module loader
 Browserify-一个更好的模块加载器
 Where require.js has the browser load the modules, browserify runs on the server before it runs in the browser. You can’t take a browserify file and run it in a browser, you have to ‘bundle’ it first.
+require.js用于在浏览器端加载模块，而browserify则运行于服务端。你不能把browserify文件运行于浏览器端。
 
 It uses a similar format (and is almost 100% compatible with) the Node.js module loading. It looks like this:
+它使用了类似于Node.js的模块加载方式，我们看下代码：
+var moduleA = require('my-module')
+var moduleB = require('your-module')
+ 
+moduleA.doSomething(moduleB)
 
-
-Browserify example
 It’s a really pretty, easy to read format. You simply declare a variable and ‘require()’ your module into it. Writing code that exports a module is very easy too.
+这看起来非常完美，格式很容易月度。你就简单的定义一个变量，然后"require()"你的模块。导出模块也很容易写。
 
 In Node, it’s great. The reason it can’t work in the browser, however, is that it’s synchronous. The browser would have to wait when hitting one of those require sections, then make an http call to load the code in. Synchronous http in a browser is an absolute no-no.
+在Node中，这确实非常棒。但是它不能运行于浏览器端，因为它是同步的。如果需要某个资源，http会去下载，而这整过过程浏览器都必须在等待。
 
 It works in Node since the files are on the local filesystem, so the time it takes to do one of those ‘requires()’ is very fast.
+在Node中非常好用是因为这些文件都在本地文件系统中，因此加载一个模块非常的快。
 
 So with browserify, you can take code like this and run it with browserify and it will combine all the files together in a bundle that the browser can use. Once again, Burke’s article covers using browserify with Angular very well.
+对于browserify，你可以这样写，它会合并所有的文件打包成一个文件供浏览器使用。同样，Burke的文章也说明了这一点。
 
 By the way, if everything I just said about browserify is confusing, don’t worry about it. It’s certainly more confusing than the solution I’m about to propose.
+另外，如果我刚才关于browserify的一些东东有些懵懂的话，不要担心，后面我说的建议肯定会比这个简单。
 
 It is a great tool I would jump to use on a non-Angular project. With Angular, however, we can do something simpler.
+如果在非Angular项目中使用这个，确实非常棒。但是对于Angular，我们可以更加简单。
 
 Angular Dependency Injection — Solves most of our problems
+Angular依赖注入-解决我们的大部分问题
 Go back and look at our sample app’s app.js. I want to point out a couple of things:
+回到之前我们的例子，我想说下两点：
 
 It doesn’t matter what order we create the service or the controller. Angular handles that for us with its built-in Dependency Injection. It also allows us to do things like mocking out the service in a unit test. It’s great, and my number one favorite feature inside Angular.
+是创建service在先还是创建controller在先都无所谓。Angular会自己管理它们的依赖关系。这就为我们通过mocking service提供了方便。确实很棒，这是我推崇的第一个特性。
 
 Having said that, with this method, we do need to declare the module first to use that ‘app’ object. It’s the only place that order of declarations matter in Angular, but it’s important.
+之前已经说了，
 
 What I want to do, is simply concatenate all the files together into one, then require just that JavaScript file in our HTML. Because the app object has to be declared first, we just need to make sure that it’s declared before anything else.
 
