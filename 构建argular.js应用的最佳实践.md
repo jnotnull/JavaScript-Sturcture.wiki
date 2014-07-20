@@ -22,68 +22,121 @@ People new to JavaScript get a little confused about why we make such a big deal
 JS开发新手可能会认为我们对模块有点小题大做。我想澄清一件问题：模块不是为了懒加载时候需要加载的模块。Require.js确实有这个功能，但是这个不是它重要的原因。模块之所以重要是因为语言没有提供这个功能，但是JS确实很需要这个功能。
 
 A module can be different things. It could be Angular, lodash (you’re not still using underscore, are you?), shared code in your organization, some gist you found online, or separating features out inside your codebase.
+模块可能由不同的框架组成。它可以是Angular，也可能是lodash，抑或是你项目中别人分享的代码，一些你冲网上找到的礼物，或者中你代码中分离出来的特性。
 
 JavaScript doesn’t support modules, so we’ve traditionally had a few various approaches. (Feel free to skip this next section if you understand JavaScript modules)
+JS没有模块，因此我们必须通过一些途径去解决没有模块带来的问题（如果你理解了JS模块那你可以忽略掉接下来的章节）
 
 .noConflict()
+.noConflict()
 Let me illustrate the problem. Let’s say you want to include jQuery in your project. jQuery will define the global variable ‘$’. If, in your code, you have an existing variable ‘$’ those variables will conflict. For years, we got around this problem with a .noConflict() function. Basically .noConflict() allows you to change the variable name of the library you’re using.
+让我们来描述下问题。加入你想在你的项目中使用jQuery。jQuery会定义一个全局变量$。而恰好在你的代码中已经存在了这个变量，那么就会导致冲突。多年来，我们都考.noConfict()方法来解决这个问题。确实.noConfict()允许我们去改变你引用库的名称。
 
 If you had this problem, you would use it like this:
+如果你有这个问题，你可以这样使用：
+<script>
+var $ = 'myobject that jquery will conflict with'
+</script>
+<script src='//ajax.googleapis.com/ajax/libs/jquery/1.11.1/jquery.min.js'></script>
+<script>
+// $ is jQuery since we added that script tag
+var jq = jQuery.noConflict();
+// $ is back to 'myobject that jquery will conflict with'
+// jq is now jQuery
+</script>
 
 
-using .noConflict()
 This has been a common practice in most JavaScript libraries, but it’s not a fantastic solution. It doesn’t provide very good compartmentalizing of code, it forces you to declare things before you use them, and it requires the imported code (either a library or your own code) to actually implement a .noConflict() function.
+这已经成为大多数JS中最常见的解决方案，但却不是最优的解决方案。它没有很好的划分你的代码，它强制你在使用之前定义了一些东西，它要求导入的代码都要去实现一个.noConfict()方法。
 
 If that’s confusing, read up on it. It’s important to understand the problem before you continue onto the solutions below.
+如果你感觉有点疑惑，那接着向下读。在看下面的解决方案之前，去了解问题是非常重要的。
 
 Nobody was happy with .noConflict(), so they started looking into other ways to solve the problem. We have 4 solutions worth mentioning in this context:
+没人会喜欢使用.noConfict()，因此他们寻找了一些其他方法去解决问题。我们在这里提供了四种方案：
 
 Require.js (Implementation of AMD)
 Browserify (Implementation of CommonJS)
 Angular dependency injection
 ES6 modules
+Require.js (AMD标准实现)
+Browserify (CommonJS标准实现)
+Angular dependency injection（Angular的依赖注入）
+ES6 modules（ES6的模块）
+
 Each one has its pros and cons, and each works quite a bit differently. You can even use 1 or 2 in tandem (Burke used 2). I’ll cover what each does, how they work with Angular, and which one I suggest.
+每个方案都有它的优点和缺点，他们每个都有所不同。你甚至一起使用他们。我将讲述他们每一个都提供了什么，如何配合Angular，我建议选择哪一个。
 
 Sample App
+样例
 Let’s get a little Angular app together so we can talk about it.
+让我们开始一个简单的Angular应用。
 
 Here is a simple app that lists users off Github.
+这里是获得Github用户李彪的简单实现。
+
 The code is here, but it’s the completed version we will build in this post. Read through for no spoilers!
-
+代码在这里，但是它是一个完整版本了。认真读完别剧透！
 All the JavaScript could be in this one file:
+所有的代码可以在一个文件中：
+var app = angular.module('app', [])
+ 
+app.factory('GithubSvc', function ($http) {
+  return {
+    fetchStories: function () {
+      return $http.get('https://api.github.com/users')
+    }
+  }
+})
+ 
+app.controller('GithubCtrl', function ($scope, GithubSvc) {
+  GithubSvc.fetchStories().success(function (users) {
+    $scope.users = users
+  })
+})
 
-
-Initial Angular app with all code in one file
 First we declare an ‘app’ object that is our module. We then define a service ‘GithubSvc’ with one function that can serve us users from Github.
+首先我们定义了一个app对象，也就是我们的模块。然后我们定义了一个能提供github上用户离别的服务GithubSvc。
 
 After that, we define a controller that uses the service to load that array into $scope. (This is the HTML page that renders it)
+后面我们定义了一个控制器用来通过调用service去获得用户数组并加载到$scope中。
 
 Splitting into separate files
+把代码切割刀不同文件中
 The trouble is that this code is all in one file. Totally unreasonable for a real app. Maybe I’m a curmudgeon, but when I first started looking at Angular and the code samples all showed how to do this, all I wanted to see was a real world solution with proper separation.
+这里的代码都在一个文件中，这太糟糕了。这对于一个app来说绝对不可以的。也许我是一个倔老头，但是当我第一次看Angular和它的样例都解释是这样做的，我想说的是合理的去分割代码真的很有必要。
 
 I would like to have this code in a structure like this:
-
+我想我的代码有下面这样的结构：
 src/module.js
 src/github/github.svc.js
 src/github/github.ctrl.js
+
 Note: If this app got large, it might make sense to have a separate ‘github’ module as well.
-
+注：如果应用变得很大，我们还需要分解gitbub模块
 The alternate way to do this would be to split things out by functionality rather than part of the codebase:
-
+一个可行的办法就是按照功能去分解。
 src/module.js
 src/services/github.svc.js
 src/controllers/github.ctrl.js
+
 I don’t have a strong preference either way. Probably very large apps would benefit from the former, and smaller ones the latter.
+无论哪种我都能能接受。一个大的应用可能倾向于前者，而小的引用则倾向于后者。
 
 Regardless, without using a module loader like browserify or require.js, we would have to add a script tag for every one of these files. That’s a no go. That could easily grow to hundreds of files.
+但是，如果我们不使用browserify或者require.js加载器，那我们必须通过添加script标签去加载每个文件，这可能很快增长到上百个文件。
 
 There are performance reasons why you don’t want to have tons of script tags too. The browser does pipeline them, but it can only do so many at a time. They have overhead, and the latency would be killer to our friends outside of California.
+因为有性能原因，我们不能游泳太多的script标签，浏览器是链式加载的，但是在一个时间点只能加载一个。糟糕的速度可能会让我们的用户流失。
 
 So here is the goal:
+因此这是目标：
 
 We need a way to have many Angular files in dev, but they need to be loaded into the browser in bulk (not a script tag for each one).
+我们需要在开发的时候拥有多个文件，但是在浏览器运行时候可以按需加载（不是通过script标签去一个一个加载）
 
 This is why people look to module loaders like require.js or browserify. Angular allows you to logically separate out code, but not files. I’m going to show an easier way, but first let’s examine the available module loaders.
+这就是为啥我们研究诸如
 
 Require.js — Too complicated
 Require.js was the first major push towards coming up with a consistent way to have modules inside of JavaScript. Require.js allows you to define dependencies inside a JavaScript file that you depend on. It runs inside the browser and is capable of loading modules as needed.
