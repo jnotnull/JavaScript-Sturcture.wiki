@@ -3,7 +3,7 @@
 
 ***
 
-Burke Holland之前发了一篇文章解释了Angular如何构建应用，并且比较了browserify和require.js在Angular中的优点。
+Burke Holland之前发了一篇[文章](http://developer.telerik.com/featured/requiring-vs-browerifying-angular/)解释了Angular如何构建应用，并且比较了browserify和require.js在Angular中的优点。
 
 关于这点，其实我已经在好多项目中也涉及到了，我也找到了好多方法构建他们。我正在写一本如何通过MEAN来构建Angular应用的书，因此对这个课题研究的也比较多。我想我已经找到了一个非常具体的框架。它比Burke Holland提议的简单的多。
 
