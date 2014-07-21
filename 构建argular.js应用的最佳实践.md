@@ -29,7 +29,7 @@ JS没有模块，因此我们必须通过一些途径去解决没有模块带来
 
 如果你有这个问题，你可以这样使用：
 
-<pre><code><script>
+<pre><code>
 var $ = 'myobject that jquery will conflict with'
 </script>
 <script src='//ajax.googleapis.com/ajax/libs/jquery/1.11.1/jquery.min.js'></script>
@@ -38,7 +38,7 @@ var $ = 'myobject that jquery will conflict with'
 var jq = jQuery.noConflict();
 // $ is back to 'myobject that jquery will conflict with'
 // jq is now jQuery
-</script></code></pre>
+</code></pre>
 
 这已经成为大多数JS中最常见的解决方案，但却不是最优的解决方案。这种解决方案没有很好的划分你的代码，它强制你在使用之前定义了一些东西，就想上面的代码，要求导入的代码都要去实现一个.noConfict()方法。
 
