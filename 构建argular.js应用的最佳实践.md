@@ -1,5 +1,5 @@
 原文链接：
-"[Best Practices for Building Angular.js Apps](https://medium.com/@dickeyxxx/best-practices-for-building-angular-js-apps-266c1a4a6917)" 翻译：jnotnull
+[Best Practices for Building Angular.js Apps](https://medium.com/@dickeyxxx/best-practices-for-building-angular-js-apps-266c1a4a6917) 翻译：jnotnull
 
 ***
 
