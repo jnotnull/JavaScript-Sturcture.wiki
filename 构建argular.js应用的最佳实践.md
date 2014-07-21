@@ -3,11 +3,11 @@
 
 ***
 
-Burke Holland之前发了一篇[文章](http://developer.telerik.com/featured/requiring-vs-browerifying-angular/)解释了Angular如何构建应用，并且比较了browserify和require.js在Angular中的优点。
+Burke Holland之前发了一篇[文章](http://developer.telerik.com/featured/requiring-vs-browerifying-angular/)解释了Angular如何构建应用，并且比较了browserify和require.js在Angular中的各自优缺点。
 
-关于这点，其实我已经在好多项目中也涉及到了，我也找到了好多方法构建他们。我正在写一本如何通过MEAN来构建Angular应用的书，因此对这个课题研究的也比较多。我想我已经找到了一个非常具体的框架。它比Burke Holland提议的简单的多。
+关于这两个工具的比较，其实我已经在好多项目中也涉及到了，我也找到了好多方法来使用他们。我正在写一本如何通过MEAN来构建Angular应用的书，因此对这个课题研究的也比较多。我想我已经找到了一个非常具体的框架。它比Burke Holland提议的简单的多。
 
-特别说明的是，如果我在一个使用他的框架的项目中，我也会很满足的。它还是很不错的选择的。
+> 特别说明的是，如果我在一个使用他的框架的项目中，我也会很满足的。它还是很不错的选择的。
 
 然而在我们开始之前，Angular中的模块概念还是有点扑朔迷离，让我们花点时间来澄清一下。
 
