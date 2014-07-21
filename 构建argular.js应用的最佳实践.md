@@ -28,6 +28,7 @@ JS没有模块，因此我们必须通过一些途径去解决没有模块带来
 让我们来描述下问题。假如你想在你的项目中使用jQuery，那jQuery会定义一个全局变量$。而恰好在你的代码中已经存在了这个变量，那么就会导致冲突。多年来，我们都靠.noConfict()方法来解决这个问题。确实.noConfict()允许我们去改变你引用库的名称。
 
 如果你有这个问题，你可以这样使用：
+
 <pre><code><script>
 var $ = 'myobject that jquery will conflict with'
 </script>
