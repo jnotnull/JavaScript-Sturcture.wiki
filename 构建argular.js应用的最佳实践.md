@@ -351,17 +351,19 @@ gulp.task('js', function () {
 对于第三方代码：如果它在CDN上，那就使用它。如果用户已经从网上加载了代码，因为有缓存，浏览器会重用它。
 
 If it’s something not available on a CDN, I would still probably use a new script tag but load it off the same server as the app code. Bower is good for keeping these sorts of things in check.
+不过不是在CDN上，我仍然建议你使用一个新的script标签，但是建议下载到自己代码的服务器上。Bower对于管理文件分类非常棒。
 
 如果你有很多第三方代码，你应该合并和压缩它们，但是我可能会在我们的代码中分开存放，防止有一个巨型文件。
 
-ES6 Modules — The real solution
-The next version of JavaScript will solve this problem with built-in modules. They worked hard to ensure that it works well for both fans of CommonJS (browserify) and AMD (require.js). This version is a ways out, and you probably won’t be able to depend on the functionality without a shim of some kind for at least a year, probably a few. When it does come out, however, this post will be a relic explaining things you won’t need to worry about (or at least it’ll be horrifically incorrect).
+# ES6 Modules — 真正的解决方案
 
-Angular 2.0
-值得一说的是，Angular2.0将会使用ES6的模块机制，到那个时候我们就彻底解放了。当前如果你使用Angular，你需要不同的选择。 Angular 2.0还是值得期待的，它将带来一系列有用的包机制。
+JS下一代版本会内置模块系统。它们的目标是让CommonJS (browserify) 和 AMD (require.js)的粉丝们都能用上。这个版本是一个出路，你将不会再去依赖没有shim的库。当它真正来到来的时候，这篇文章就不再需要了。
+
+# Angular 2.0
+值得一说的是，Angular2.0将会使用ES6的模块机制，到那个时候我们就彻底解放了。当前如果你使用Angular，你还需要不同的选择。 Angular 2.0还是值得期待的，它将带来一系列有用的包机制。
 
 Angular 2.0会使用一个独立的库di.js来处理这些。它非常简单，它只是基于ES6模块上的轻量级的层。我们可以在项目中很容易的使用它。但是在这之前你不得这样来使用JS模块来处理这些问题。
 
 同志们，我为JS在进步赶到高兴，但是我们不得不学习更多的东西。
 
-PS 我有这些例子的异步实现，你有兴趣么？
+> PS 我有这些例子的异步实现，你有兴趣么？
