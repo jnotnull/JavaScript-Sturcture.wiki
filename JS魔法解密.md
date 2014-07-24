@@ -1,29 +1,21 @@
 http://www.sitepoint.com/revealing-magic-javascript/
 
 We use tons of tools every day. Different libraries and frameworks are a part of our daily job. We use them because we don’t want to reinvent the wheel for every project, even if we don’t understand what’s going on under the hood. In this article, we will reveal some of the magical processes happening in the most popular libraries. We’ll also see if we can replicate their behaviour.
-我们每天都在使用大量的工具。不同的库和框架已经成为我们日常工作的一部分。我们
+我们每天都在使用大量的工具。不同的库和框架已经成为我们日常工作的一部分。我们使用他们是因为我们不想重新造轮子，虽然我们可能并不知道这些框架的原理。在这篇文章中，我们将揭开当前流行框架中那些魔法处理机制。
 
 Creating DOM Elements From a String
+通过字符串来创建DOM节点
 
 With the rise of single page applications, we are doing a lot of things with JavaScript. A big part of our application’s logic has been moved to the browser. It is a common task to generate or replace elements on the page. Code similar to what is shown below has become very common.
+随着单页应用的兴起，我们已经可以使用JS来做越来越多的事情了。我们业务的部分逻辑已经移到前台。我们以下面创建页面元素为例：
 
-1
-2
-3
 var text = $('<div>Simple text</div>');
  
 $('body').append(text);
-The result is a new <div> element added to the body of the document. This simple operation is done with only one line of jQuery. Without jQuery, the code is a little more complex, but not much:
 
-1
-2
-3
-4
-5
-6
-7
-8
-9
+The result is a new <div> element added to the body of the document. This simple operation is done with only one line of jQuery. Without jQuery, the code is a little more complex, but not much:
+运行结果是在当前页面中新增了一个div元素。使用jquery，这个只需要一行代码就搞定了，如果不用jquery，可能会多几行代码。
+
 var stringToDom = function(str) {
   var temp = document.createElement('div');
  
