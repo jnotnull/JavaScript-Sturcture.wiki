@@ -1,3 +1,5 @@
+http://www.sitepoint.com/revealing-magic-javascript/
+
 We use tons of tools every day. Different libraries and frameworks are a part of our daily job. We use them because we don’t want to reinvent the wheel for every project, even if we don’t understand what’s going on under the hood. In this article, we will reveal some of the magical processes happening in the most popular libraries. We’ll also see if we can replicate their behaviour.
 我们每天都在使用大量的工具。不同的库和框架已经成为我们日常工作的一部分。我们
 
