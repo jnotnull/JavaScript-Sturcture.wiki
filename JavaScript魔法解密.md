@@ -25,40 +25,27 @@ var stringToDom = function(str) {
 var text = stringToDom('<div>Simple text</div>');
  
 document.querySelector('body').appendChild(text);
-We defined our own utility method stringToDom that creates a temporary <div> element. We changed its innerHTML property and in the end we simply returned the first child which in practice is what we needed. It worked the same way. However, we will observe different results with the following code:
 
-1
-2
-3
-4
-5
+We defined our own utility method stringToDom that creates a temporary <div> element. We changed its innerHTML property and in the end we simply returned the first child which in practice is what we needed. It worked the same way. However, we will observe different results with the following code:
+我们定义了一个自己的工具方法stringToDom，这个方法做了如下事情：首先创建一个临时div元素，然后设定它的innerTHML属性，然后返回该DIV元素的第一个节点。同样的写法，下面的代码会获得不同的结果：
+
 var tableRow = $('<tr><td>Simple text</td></tr>');
 $('body').append(tableRow);
  
 var tableRow = stringToDom('<tr><td>Simple text</td></tr>');
 document.querySelector('body').appendChild(tableRow);
-Visually, on the page, there are no differences. However, if we check the generated markup with Chrome’s developer tools we will get an interesting result:
 
-Creating a DOM element from a string
+Visually, on the page, there are no differences. However, if we check the generated markup with Chrome’s developer tools we will get an interesting result:
+从这个页面的表面上看，没有什么不同。但是我们通过chrome的开发工具查看生成的标记的话，会得到一个有趣的结果：
+
+//img
 
 It looks like our stringToDom function created just a text node and not the actual <tr> tag. But at the same time, jQuery somehow managed to do it. The problem is that the string containing the HTML element is run through a parser in the browser. That parser ignores the tags that are not placed in the right context, and we get only a text node. A table row without a table is not valid for the browser.
+貌似我们的stringToDom 只创建了一个文本节点而不是tr标签。但是jquery却不知何故可以正常运行。问题的原因是在浏览器端是通过解析器来解析含有HTML元素的字符串的。解析器会忽略掉那些放错上下文位置的标记，因此我们只获得了文本节点。row标签没有包含在正确的table标签中，这对浏览器来说就是不合法的。
 
 jQuery successfully solves the problem by creating the right context and extracts only the needed part. If we dig a bit into the code of the library we will see a map like this one:
+jquery通过创建正确的上下文后然后做些转换，可以成功的解决这个问题。如果我们深入到源码中可以看到下面的一个映射：
 
-1
-2
-3
-4
-5
-6
-7
-8
-9
-10
-11
-12
-13
-14
 var wrapMap = {
   option: [1, '<select multiple="multiple">', '</select>'],
   legend: [1, '<fieldset>', '</fieldset>'],
@@ -73,51 +60,19 @@ var wrapMap = {
 wrapMap.optgroup = wrapMap.option;
 wrapMap.tbody = wrapMap.tfoot = wrapMap.colgroup = wrapMap.caption = wrapMap.thead;
 wrapMap.th = wrapMap.td;
+
 Every element that requires special treatment has an array assigned. The idea is to construct the right DOM element and to depend on the level of nesting to fetch what we need. For example, for the <tr> element we need to create a table with a <tbody> child. So, we have two levels of nesting.
+任何一个需要特殊处理的元素都对应到一个数组中，目的就是为了构建一个正确的DOM节点。例如，对于tr元素，我们要创建一个带有<tbody>的table中，我们包裹了两层。
 
 Having a map, we have to find out what kind of tag we want in the end. The following code extracts the tr from <tr><td>Simple text</td></tr>
+虽然有了map，但是我们还是得先去查找到字符串中的结束标签是啥。下面的代码可以从<tr><td>Simple text</td></tr>抽取出tr标签。
 
-1
-2
 var match = /&lt;\s*\w.*?&gt;/g.exec(str);
 var tag = match[0].replace(/&lt;/g, '').replace(/&gt;/g, '');
-The rest is finding the proper context and returning the DOM element. Here is the final variant of the function stringToDom:
 
-1
-2
-3
-4
-5
-6
-7
-8
-9
-10
-11
-12
-13
-14
-15
-16
-17
-18
-19
-20
-21
-22
-23
-24
-25
-26
-27
-28
-29
-30
-31
-32
-33
-34
-35
+The rest is finding the proper context and returning the DOM element. Here is the final variant of the function stringToDom:
+剩下来要做的就是找到属性上下文，然后返回DOM元素。下面是stringToDom方法的最终版本：
+
 var stringToDom = function(str) {
   var wrapMap = {
     option: [1, '<select multiple="multiple">', '</select>'],
@@ -154,38 +109,32 @@ var stringToDom = function(str) {
   return element;
 }
 Notice that we are checking if there is a tag in the string – match != null. If not we simply return a text node. There is still usage of a temporary <div>, but this time we are passing the right tags so the browser can create a valid DOM tree. In the end by using a while loop we are going deeper and deeper till we reach the wanted tag.
+注意下，我们有个判断 match != null条件用于判断string中是否有tag标签，如果没有我们只是简单的返回文本节点。这里我们传入了正确的标签，所以浏览器能够创建一个正常的DOM节点了。在代码的最后部分可以看到，通过使用一个while循环，我们一直深入到我们想要的那个tag节点后返回给了调用者。
 
 Here is a CodePen showing our implementation:
-
+下面是CodePen的代码实现
 
 Let’s continue by exploring the wonderful AngularJS dependency injection.
+下面让我们窥探下AngularJS中经常的依赖注入
 
 Revealing AngularJS Dependency Injection
+界面AngularJS中的依赖注入
 
 When we start using AngularJS it impresses with its two-way data binding. The second thing which we notice is its magical dependency injection. Here is a simple example:
+当我们第一次使用AngularJS的时候，我们肯定对它的双向数据绑定留下了深刻的影响，那第二个值得关注的就是它那魔法般的依赖注入。下面看下简单的例子：
 
-1
-2
-3
-4
-5
 function TodoCtrl($scope, $http) {
   $http.get('users/users.json').success(function(data) {
     $scope.users = data;
   });
 }
+
 That’s a typical AngularJS controller. It performs an HTTP request, fetches data from a JSON file, and passes it to the current scope. We don’t execute the TodoCtrl function – we don’t have a chance to pass any arguments. The framework does. So, where do these $scope and $http variables came from? It’s a super cool feature, that highly resembles black magic. Let’s see how it is done.
+这是非常经典的AngularJS控制器。它通过一个http请求来获取一个json文件中的数据，然后放把数据放到当前的scope中。我们不只是TodoCtrl 方法-我们也没有任何机会去传递参数。但是框架做到了。那$scope和$http变量时从哪里来的呢？这真实一个超级酷的特性，简直就是一场黑色魔法。让我们来看下它的工作原理。
 
 We have a JavaScript function that displays the users in our system. The same function needs access to a DOM element to put the generated HTML, and an Ajax wrapper to get the data. In order to simplify the example, we will mock-up the data and the HTTP requesting.
+加入我们系统中需要一个展示用户的JS函数。我们需要一个可以访问DOM节点的方法，一个获得数据的Ajax请求封装。为了简化例子，我们mock了数据和http请求。
 
-1
-2
-3
-4
-5
-6
-7
-8
 var dataMockup = ['John', 'Steve', 'David'];
 var body = document.querySelector('body');
 var ajaxWrapper = {
@@ -194,17 +143,10 @@ var ajaxWrapper = {
     cb(dataMockup);
   }
 }
-We will use the <body> tag as a content holder. ajaxWrapper is the object simulating the request and dataMockup is an array containing our users. Here is the function that we will use:
 
-1
-2
-3
-4
-5
-6
-7
-8
-9
+We will use the <body> tag as a content holder. ajaxWrapper is the object simulating the request and dataMockup is an array containing our users. Here is the function that we will use:
+我们将使用body标签来承载内容。ajaxWrapper是一个触发请求的对象，dataMockup 是包含数据的数组。看下我们怎么使用它：
+
 var displayUsers = function(domEl, ajax) {
   ajax.get('/api/users', function(users) {
     var html = '';
@@ -215,24 +157,19 @@ var displayUsers = function(domEl, ajax) {
   });
 }
 And of course, if we run displayUsers(body, ajaxWrapper) we will see the three names displayed on the page and /api/users requested in our console. We could say that our method has two dependencies – body and ajaxWrapper. So, now the idea is to make the function working without passing arguments, i.e. we have to get the same result by calling just displayUsers(). If we do that with the code so far the result will be:
+按照常理，如果我们运行displayUsers(body, ajaxWrapper)我们应该可以看到3个名字展示在页面上，同时在控制台上应该会输出/api/users这个log。我们可以说我们的方法依赖两个东东：body和ajaxWrapper。但是现在我们的目标是在不传递参数的情况下也能正常工作，我们希望的只通过调用displayUsers()也能得到相同的结果。如果我们直接使用如上的方法进行调用，会看到如下结果：
 
-1
 Uncaught TypeError: Cannot read property 'get' of undefined
+
 And that’s normal because ajax parameter is not defined.
+这是因为ajax参数没有被定义。
 
 Most of the frameworks that provide mechanisms for dependency injecting have a module, usually named injector. To use a dependency we need to register it there. Later, at some point, our resource is provided to the application’s logic by the same module.
+大多数提供依赖注入机制的框架都会有一个注入器模块。如果使用了那个依赖，那我们需要在注入模块中注册下。
 
 Let’s create our injector:
+让我们来床架我们自己的注入器：
 
-1
-2
-3
-4
-5
-6
-7
-8
-9
 var injector = {
   storage: {},
   register: function(name, resource) {
@@ -243,7 +180,7 @@ var injector = {
   }
 };
 We need only two methods. The first one, register, accepts our resources (dependencies) and stores them internally. The second one accepts the target of our injection – the function that has dependencies and needs to receive them as parameters. The key moment here is that the injector should not call our function. That’s our job and we should be able to control that. What we can do in the resolve method is to return a closure that wraps the target and invokes it. For example:
-
+我们只需要两个方法。第一个就是register，他接受依赖然后存储起来。第二个方法接受注入的目标
 1
 2
 3
