@@ -432,9 +432,10 @@ You’ve probably heard about Facebook’s framework React. It’s built around 
   });
 </script>;
 The first thing that we start thinking about is that this is a JavaScript, but it is an invalid one. There is a render function, and it will probably throw an error. However, the trick is that this code is put in <script> tag with custom type attribute. The browser doesn’t process it which means that we are safe from errors. React has its own parser that translates the code written by us to a valid JavaScript. The developers at Facebook called the XML like language JSX. Their JSX transformer is 390K and contains roughly 12000 lines of code. So, it is a bit complex. In this section, we will create something way simple, but still quite powerful. A JavaScript class that parses HTML templates in the style of React.
-我看看到这段代码的时候我们会想到这是JS，但是不是合法的，这里的render方法可能会报错。但是这里的手段是这段代码放在了script标签中，同时赋值给了定义的属性中。浏览器不会处理它意味着我们的代码是安全的。React有它自己的解析器，会把定义好的代码转换成合法的JS代码。
+我看看到这段代码的时候我们会想到这是JS，但是不是合法的，这里的render方法可能会报错。但是这里的手段是这段代码放在了script标签中，同时赋值给了定义的属性中。浏览器不会处理它意味着我们的代码是安全的。React有它自己的解析器，会把定义好的代码转换成合法的JS代码。Facebook的开发者称这种解析器为JSX。JSX机械器大约390k、12000行代码。因此它还是比较复杂的。在本节中，我们将创建一个非常简单，但是功能强大的东东：一个可以以React风格解析HTML模板的JS类。
 
 The approach that Facebook took is to mix JavaScript code with HTML markup. So, lets say that we have the following template:
+Facebook采取的方式是混合使用JS代码和HTML标签。现在加入我们有如下的模板：
 
 <script type="text/template" id="my-content">;
   <div class="content">;
@@ -442,12 +443,14 @@ The approach that Facebook took is to mix JavaScript code with HTML markup. So, 
   </div>;
 </script>;
 And a component that uses it:
+增加一个组件：
 
 var Component = {
   title: 'Awesome template',
   render: '#my-content'
 }
 The idea is that we point out the id of the template and define the data that should be applied. The last piece of our implementation is the actual engine that merges the two elements. Let’s call it Engine and start it like that:
+想法是我们指定template id，然后定义要被应用的数据。剩下的就是我们的实现了：连接两个元素的引擎。我们称之为Engine，它应该是这样的：
 
 var Engine = function(comp) {
   var parse = function(tplHTML) {
@@ -460,9 +463,12 @@ var Engine = function(comp) {
   }
 }
 var el = Engine(Component);
+
 We are getting the content of the <script type="text/template" id="my-content"> tag. Parse it and generate HTML string. Just after that convert that HTML to a valid DOM element and return it as a result of the whole process. Notice that we are using the stringToDom function. The one that we wrote in the first section of this article.
+我们将获得<script type="text/template" id="my-content"> 标签里面的内容，然后解析它后生成HTML字符串。在转换HTML为DOM元素之后，把它作为结果返回结束。注意我们用了stringToDom函数，我们在第一节中已经写过了。
 
 Now, let’s write our parse function. Our first task is to distinguish the HTML from the expressions. By expressions, we mean strings put between <% and %>. We will use a RegEx to find them and a simple while loop to go through all the matches:
+现在让我们开始写parse函数。我们首要任务是从表达式中区分出HTML标记。表达式中我们要查找<%和%>之间的字符串。我们使用正则表达式去遍历查找他们：
 
 var parse = function(tplHTML) {
   var re = /<%([^%>]+)?%>/g;
@@ -471,7 +477,7 @@ var parse = function(tplHTML) {
   }
 }
 The result of the above code is as follows:
-
+上述代码的之行结果如下：
 [
     "<% title %>", 
     "title", 
@@ -479,6 +485,7 @@ The result of the above code is as follows:
     input: "<div class="content"><h1><% title %></h1></div>"
 ]
 There is only one expression and its content is title. The first intuitive approach that we can take is to use the JavaScript’s replace function and replace <% title %> with the data from the passed comp object. However, this will work only with the simple properties. What if we have nested objects or even if we want to use a function. Like for example:
+这里只有一个表达式，里面的内容是title。比较直观的方法是我们使用JS的replace函数去替换<% title %>为comp 对象中的数据。但是，这种方式只能运行于简单的属性。如果有嵌套对象甚至要使用函数，比如下面的例子：
 
 var Component = {
   data: {
@@ -490,10 +497,13 @@ var Component = {
   render: '#my-content'
 }
 Instead of creating a complex parser and almost invent a new language we may use pure JavaScript. The only one thing that we have to do is to use the new Function syntax.
+我们不用复杂的解析器，也不用发明一种新的语言，我们只用原生JS。我们要用的就是只有new Function语法。
 
 var fn = new Function('arg', 'console.log(arg + 1);');
 fn(2); // outputs 3
+
 We are able to construct the body of a function that is later executed. So, we know the position of our expressions and what exactly stands behind them. If we use a temporary array and a cursor our while cycle will look like that:
+我们能够通过它来创建函数体，而且可以在以后去之行。因此我们知道表达式的位置以及它前面的元素。如果我们使用一个临时的数组和一个游标，那代码应该是这样的：
 
 var parse = function(tplHTML) {
   var re = /<%([^%>]+)?%>/g;
@@ -507,16 +517,19 @@ var parse = function(tplHTML) {
   console.log(code);
 }
 The output in the console shows that we are on the right track:
-
+代码的输出结果如下：
 [
   "<div class="content"><h1>", 
   { code: "title" },
   "</h1></div>"
 ]
 The code array should be transformed to a string that will be a body of a function. For example:
+代码数据数组将会被转换成字符串来作为函数体。举例：
 
 return "<div class=\"content\"><h1>" + title + "</h1></div>";
+
 It’s quite easy to achieve this result. We may write a loop that goes through all the elements of code array and checks if the item is a string or object. However, this again covers only part of the cases. What if we have the following template:
+输出这个结果还是非常容易的。我们可以写一个循环来遍历代码数据的元素来判断它是字符串还是对象。但是这只能覆盖部分情况。如果我们有如下的模板该咋办呢：
 
 // component
 var Component = {
@@ -535,6 +548,7 @@ var Component = {
     </div>
 </script>
 We can’t just concatenate the expressions and expect to have the colors listed. So, instead of appending a string to string we will collect them in an array. Here is the updated version of the parse function:
+我们不能只是连接表达式就能获得颜色列表。因此，我们不用字符串连接字符串，我们要把它们手机起来放到数组中。下面是更新版本的parse函数：
 
 var parse = function(tplHTML) {
   var re = /<%([^%>]+)?%>/g;
@@ -565,6 +579,7 @@ var parse = function(tplHTML) {
   console.log(body);
 }
 Once the code array is filled we start constructing the body of the function. Every line of the template will be stored in an array r. If the line is a string, we are clearing it a bit by escaping the quotes and removing the new lines and tabs. It’s added to the array via the push method. If we have a code snippet then we check if it is not a valid JavaScript operator. If yes then we are not adding it to the array but simply dropping it as a new line. The console.log at the end outputs:
+一旦代码数组被填充玩我们就开始构建函数体了。末班的每行都会被存储到一个数组r中。如果这行是字符串，我们会引号进行转义并且去除掉换行符、回车符和tab符，然后增加到数组中。如果是代码，则需要校验是否是合法的JS操作符，如果是JS语法则不会添加到数组中。console.log会有如下输出：
 
 var r=[];
 r.push("<div class=\"content\"><h1>");
@@ -580,18 +595,24 @@ while(c = colors.shift()) {
 r.push("</div>");
 return r.join("");
 Nice, isn’t it? Properly formatted working JavaScript, which executed in the context of our Component will produce the desired HTML markup.
+非常好，不是么？这个JS的属性格式化工具，将会获得到我们想要的结果。
 
 The last thing that is left is the actual running of our virtually created function:
+剩下要做的事情就是运行我们创建的函数：
 
 body = 'with(component) {' + body + '}';
 return new Function('component', body).apply(comp, [comp]);
 We wrapped our code in a with statement in order to run it in the context of the component. Without that we need use this.title and this.colors instead of title and colors.
+我们通过使用with语句来把上下文设定为component，如果不适用它我们需要使用this.title和this.colors而不是title和colors。
 
 Here is a CodePen demonstrating the final result:
-
+img
 
 Summary
+总结
 
 Behind the big frameworks and libraries are smart developers. They found and use tricky solutions that are not trivial, and even kinda magical. In this article, we revealed some of that magic. It’s nice that in the JavaScript world we are able to learn from the best and use their code.
+在一个大的框架和库函数背后都集中了非常聪明的开发这。他们找到的各种招数都非常的琐细的，甚至是神奇的。在这篇文章中，我们结论了这些魔法。在JS世界中，我们可以从它们并且使用他们的代码是非常棒的事情。
 
 The code from this article is available for download from GitHub
+这篇文章的代码都可以从GitHub中下载到。
