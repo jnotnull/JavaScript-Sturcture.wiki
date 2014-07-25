@@ -112,10 +112,10 @@ Notice that we are checking if there is a tag in the string – match != null. I
 注意下，我们有个判断 match != null条件用于判断string中是否有tag标签，如果没有我们只是简单的返回文本节点。这里我们传入了正确的标签，所以浏览器能够创建一个正常的DOM节点了。在代码的最后部分可以看到，通过使用一个while循环，我们一直深入到我们想要的那个tag节点后返回给了调用者。
 
 Here is a CodePen showing our implementation:
-下面是CodePen的代码实现
+下面是CodePen的代码实现：
 
 Let’s continue by exploring the wonderful AngularJS dependency injection.
-下面让我们窥探下AngularJS中经常的依赖注入
+下面让我们窥探下AngularJS中经常的依赖注入。
 
 Revealing AngularJS Dependency Injection
 界面AngularJS中的依赖注入
@@ -196,7 +196,7 @@ Of course, passing the displayUsers function to the resolve method doesn’t hel
 displayUsers = injector.resolve(displayUsers);
 displayUsers();
 We still get the same error. The next step is to find out what the passed target needs. What are its dependencies? And here is the tricky part that we can adopt from AngularJS. I, again, dug a bit into the code of the framework and found this:
-还是报错。下一步就是找出
+还是报错。下一步就是找出target参数到底需要什么，是否都是它的依赖？这里我们可以参考下AngularJS。同样我自己深入看了下源码找到了下面这段代码：
 
 var FN_ARGS = /^function\s*[^\(]*\(\s*([^\)]*)\)/m;
 var STRIP_COMMENTS = /((\/\/.*$)|(\/\*[\s\S]*?\*\/))/mg;
@@ -208,6 +208,7 @@ function annotate(fn) {
   ...
 }
 We purposely skipped some parts, because they are more like implementation details. That’s the code which is interesting for us. The annotate function is something like our resolve method. It converts the passed target function to a string, removes the comments (if any), and extracts the arguments. Let’s use that and see the results:
+我们忽略掉一些细节代码，只看我们需要的。annotate方法和我们的resolve方法很像。它转换传递过去的target为字符串，删除掉注释代码，然后抽取其中的参数。让我们看下它的执行结果：
 
 resolve: function(target) {
   var FN_ARGS = /^function\s*[^\(]*\(\s*([^\)]*)\)/m;
@@ -220,10 +221,13 @@ resolve: function(target) {
   }
 }
 Here is the output in the console:
+下面是输出结果
 
 Revealing the AngularJS dependency injection
+//IMG
 
 If we get the second element of argDecl array we will find the names of the needed dependencies. That’s exactly what we need, because having the names we will be able to deliver the resources from the storage of the injector. Here is the version that works and successfully covers our goals:
+如果我们去查看第二个元素argDecl数组的话，我们会看到它所需要依赖对象。这正是我们需要的，因为通过名字我们就能从storage中查到依赖的资源了。下面的这个版本能够完成我们的目标：
 
 resolve: function(target) {
   var FN_ARGS = /^function\s*[^\(]*\(\s*([^\)]*)\)/m;
@@ -241,27 +245,35 @@ resolve: function(target) {
   }
 }
 Notice that we are using .split(/, ?/g) to convert the string domEl, ajax to an array. After that we are checking if the dependencies are registered and if yes we are passing them to the target function. The code outside the injector looks like that:
+注意我们使用了.split(/, ?/g)把字符串domEl, ajax转换成了数组。接下来我们来校验依赖是否注册了，如果注册的话我们把它传递给target函数作为参数。注入器的代码应该是这样的：
 
 injector.register('domEl', body);
 injector.register('ajax', ajaxWrapper);
  
 displayUsers = injector.resolve(displayUsers);
 displayUsers();
+
 The benefit of such an implementation is that we can inject the DOM element and the Ajax wrapper in many functions. We could even distribute the configuration of our application like that. There is no need to pass objects from class to class. It’s just the register and resolve methods.
+这样实现的好处是我们能够可以吧DOM和ajaxWrapper注入到更多的方法中。这不需要把一个对象从一个类传递到另一个类，它只有register和resolve方法。
 
 Of course our injector is not perfect. There is still some room for improvements, like for example the supporting of scope definition. The target function right now is invoked with a newly created scope, but normally we will want to pass our own. We should support also sending custom arguments along with the dependencies.
+当然我们的注入器还不够完美，还有提升的空间，比如支持scope定义。target函数当前是一旦掉时候就会穿件一个新的scope，但是通常我们希望可以传递我们自己的scope。我们还可以让依赖支持用户自定义的参数。
 
 The injector becomes even more complicated if we want to keep our code working after minification. As we know the minifiers replace the names of the functions, variables and even the arguments of the methods. And because our logic relies on these names we need to think about workaround. One possible solution is again coming from AngularJS:
+如果想我们的代码在最小化之后也能正常工作的话，那会变的更加复杂。我们知道，最小化工具会替换函数、变量甚至方法参数的名字。而我们的逻辑都是依赖这些名字的，所以我们应该考虑下。我们从AngularJS中找到了一个解决方案：
 
 displayUsers = injector.resolve(['domEl', 'ajax', displayUsers]);
 Instead of only the displayUsers we are passing the actual dependencies’ names.
+我们不只传递displayUsers，我们还传递依赖对象的名字。
 
 Our example in action:
 
 
 Adopting Ember’s Computed Properties
+使用Ember的计算属性
 
 Ember is one of the most popular frameworks nowadays. It has tons of useful features. There is one which is particularly interesting – computed properties. In summary, computed properties are functions that act as properties. Let’s see a simple example taken from the Ember’s documentation:
+Ember是当前最流行框架之一。它有很多有用的特性。其中计算属性非常有趣。计算属性就是用一个函数来充当属性。让我们来看下Ember文档中的一个简单例子：
 
 App.Person = Ember.Object.extend({
   firstName: null,
@@ -276,6 +288,7 @@ var ironMan = App.Person.create({
 });
 ironMan.get('fullName') // "Tony Stark"
 There is a class that has firstName and lastName properties. The computed property fullName returns the concatenated string containing the full name of the person. The strange thing is the part where we use .property method against the function applied to fullName. I personally didn’t see that anywhere else. And, again, quick look of the framework’s code reveals the magic:
+这里有一个类定义了firstName和lastName属性。计算属性fullName返回一个组装后的人的全名字符串。这里比较陌生的的地方时我们使用.property方法跟着函数后面复制给fullName。我个人从没有在哪里看到过这种写法。同样，我从源码中找到了答案：
 
 Function.prototype.property = function() {
   var ret = Ember.computed(this);
@@ -284,8 +297,10 @@ Function.prototype.property = function() {
   return ret.property.apply(ret, arguments);
 };
 The library tweaks the prototype of the global Function object by adding a new property. It’s a nice approach to run some logic during the definition of a class.
+这里我们看到它在Function的原型对象中增加了一个新的属性property。这对于定义一个类来说，是一个非常好的运行逻辑的途径。
 
 Ember uses getters and setters to operate with the data of the object. That simplifies the implementation of the computed properties because we have one more layer before to reach the actual variables. However, it will be even more interesting if we are able to use computed properties with the plain JavaScript objects. Like for example:
+Ember使用getterhe setter来操作对象属性。这简化了计算属性的实现，因为在我们操作中再这中间忽略掉了一个封装层。但是更加有趣的是我们是否可以在JS原生对象上使用计算属性呢。看下面的例子：
 
 var User = {
   firstName: 'Tony',
@@ -300,8 +315,10 @@ User.name = 'John Doe';
 console.log(User.firstName); // John
 console.log(User.lastName); // Doe
 name is used as a regular property but in practice is a function that gets or sets firstName and lastName.
+name是一个普通的对象属性，但是这里被赋予了一个方法，可以设定或者获取到firstName和lastName。
 
 There is a build-in feature of JavaScript that could help us realize the idea. Have a look at the following snippet:
+JS值有个内置的特性可以帮助我们实现我们的想法。接着看下面的代码：
 
 var User = {
   firstName: 'Tony',
@@ -318,12 +335,14 @@ Object.defineProperty(User, "name", {
   }
 });
 The Object.defineProperty method could accept a scope, name of a property, getter, and setter. All we have to do is to write the body of the two methods. And that’s it. We will be able to run the code above and we will get the expected results:
+Object.defineProperty方法接受一个上下文，属性名称已经get/set方法。我们要做的就是实现里面的两个方法，仅此而已。我们将运行上面的代码并且能够获得到期望的结果：
 
 console.log(User.name); // Tony Stark
 User.name = 'John Doe';
 console.log(User.firstName); // John
 console.log(User.lastName); // Doe
 Object.defineProperty is exactly what we need, but we don’t want to force the developer to write it every time. We may need to provide a polyfill, run additional logic, or something like that. In the ideal case we want to provide an interface similar to Ember’s. Only one function is part of the class definition. In this section, we will write a utility function called Computize that will process our object and somehow will convert the name function to a property with the same name.
+Object.defineProperty确实是我们需要的，但是我们不想强制每个开发者每次都重写这个方法。我们需要提供一个原生支持的逻辑代码，就类似于Ember的接口。我们只需要一个定义类的方法，在这里，我们会写一个使用函数Computize用来把对象中的函数中传递的名称转换成对象中属性的名称。
 
 var Computize = function(obj) {
   return obj;
@@ -336,18 +355,22 @@ var User = Computize({
   }
 });
 We want to use the name method as a setter, and at the same time as a getter. This is similar to Ember’s computed properties.
+我们想使用set来设定名称，同时使用get来获取名称。这和Ember的计算属性非常类似。
 
 Now let’s add our own logic into the prototype of the Function object:
+现在就让我们增加我们的逻辑代码到函数的原型中吧：
 
 Function.prototype.computed = function() {
   return { computed: true, func: this };
 };
 Once we add the above lines, we will be able to add .computed() to the end of every function definition:
+一旦我们增加了上面的代码，我们就会为每个函数增加了一个.computed()方法了。
 
 name: function() {
   ...
 }.computed()
 As a result, the name property doesn’t contain function anymore, but an object that has computed property equal to true and func property filled with the old function. The real magic happens in the implementation of the Computize helper. It goes through all the properties of the object and uses Object.defineProperty where we have computed properties:
+结果就是name属性不在是函数了，而是一个一个拥有computed为true的属性和一个func属性。真正的魔法发生在自定义辅助方法的实现上，它贯穿于整个对象的属性上。我们会在计算属性上使用Object.defineProperty：
 
 var Computize = function(obj) {
   for(var prop in obj) {
@@ -363,8 +386,10 @@ var Computize = function(obj) {
   return obj;
 }
 Notice that we are deleting the original property name. In some browser Object.defineProperty works only on properties that are not defined yet.
+注意我们删除了原生的属性名称。在一些浏览器中Object.defineProperty只运行于还没有存在的属性上。
 
 Here is the final version of the User object that uses .computed() function.
+下面是一个使用.computed()方法的最终版本User对象。
 
 var User = Computize({
   firstName: 'Tony',
@@ -379,8 +404,10 @@ var User = Computize({
   }.computed()
 });
 A function that returns the full name is used for changing firstName and lastName. That is the idea behind the checking of passed arguments and processing the first one. If it exists we split it and apply the values to the normal properties.
+在这个返回全名的函数中可以观察到firstName和lastName的变化。通过我们还判断了参数，如果存在则把他们分设到firstName和lastName中。
 
 We already mentioned the desired usage, but let’s see it one more time:
+我们已经提过期望的接口，但是我们再来看下：
 
 console.log(User.name); // Tony Stark
 User.name = 'John Doe';
@@ -388,9 +415,10 @@ console.log(User.firstName); // John
 console.log(User.lastName); // Doe
 console.log(User.name); // John Doe
 The following CodePen shows our work in practice:
-
+下面是CodePen中运行的结果：
 
 The Crazy React Templates
+//img
 
 You’ve probably heard about Facebook’s framework React. It’s built around the idea that everything is a component. What is interesting is the definition of component. Let’s take a look at the following example:
 
