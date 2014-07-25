@@ -418,9 +418,10 @@ The following CodePen shows our work in practice:
 下面是CodePen中运行的结果：
 
 The Crazy React Templates
-//img
+疯狂的React模板
 
 You’ve probably heard about Facebook’s framework React. It’s built around the idea that everything is a component. What is interesting is the definition of component. Let’s take a look at the following example:
+你可能听说过Facebook的框架React。它的构建思想就是万事都是组件。其中感兴趣的就是关于组件的定义。让我们看下如下例子：
 
 <script type="text/jsx">;
   /** @jsx React.DOM */
@@ -431,6 +432,7 @@ You’ve probably heard about Facebook’s framework React. It’s built around 
   });
 </script>;
 The first thing that we start thinking about is that this is a JavaScript, but it is an invalid one. There is a render function, and it will probably throw an error. However, the trick is that this code is put in <script> tag with custom type attribute. The browser doesn’t process it which means that we are safe from errors. React has its own parser that translates the code written by us to a valid JavaScript. The developers at Facebook called the XML like language JSX. Their JSX transformer is 390K and contains roughly 12000 lines of code. So, it is a bit complex. In this section, we will create something way simple, but still quite powerful. A JavaScript class that parses HTML templates in the style of React.
+我看看到这段代码的时候我们会想到这是JS，但是不是合法的，这里的render方法可能会报错。但是这里的手段是这段代码放在了script标签中，同时赋值给了定义的属性中。浏览器不会处理它意味着我们的代码是安全的。React有它自己的解析器，会把定义好的代码转换成合法的JS代码。
 
 The approach that Facebook took is to mix JavaScript code with HTML markup. So, lets say that we have the following template:
 
