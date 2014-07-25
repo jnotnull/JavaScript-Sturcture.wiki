@@ -180,36 +180,24 @@ var injector = {
   }
 };
 We need only two methods. The first one, register, accepts our resources (dependencies) and stores them internally. The second one accepts the target of our injection – the function that has dependencies and needs to receive them as parameters. The key moment here is that the injector should not call our function. That’s our job and we should be able to control that. What we can do in the resolve method is to return a closure that wraps the target and invokes it. For example:
-我们只需要两个方法。第一个就是register，他接受依赖然后存储起来。第二个方法接受注入的目标
-1
-2
-3
-4
-5
+我们只需要两个方法。第一个就是register，他接受依赖然后存储起来。第二个方法接受一个有依赖模块的函数target作为参数。这里的一个关键点是我们要控制好不能让注入器调用我们的方法。resolve方法中返回了一个包含target()的闭包。看下代码：
+
 resolve: function(target) {
   return function() {
     target();
   };
 }
 Using that approach we will have the chance to call the function with the needed dependencies. And at the same time we are not changing the workflow of the application. The injector is still something independent and doesn’t hold logic related functionalities.
+这样我们就有可以在不改变应用流程的情况下去访问函数了。注入器injector 当前还是一个独立的而且不包含任何逻辑的方法。
 
 Of course, passing the displayUsers function to the resolve method doesn’t help.
+当然，把displayUsers 传递给resove函数还是不行
 
-1
-2
 displayUsers = injector.resolve(displayUsers);
 displayUsers();
 We still get the same error. The next step is to find out what the passed target needs. What are its dependencies? And here is the tricky part that we can adopt from AngularJS. I, again, dug a bit into the code of the framework and found this:
+还是报错。下一步就是找出
 
-1
-2
-3
-4
-5
-6
-7
-8
-9
 var FN_ARGS = /^function\s*[^\(]*\(\s*([^\)]*)\)/m;
 var STRIP_COMMENTS = /((\/\/.*$)|(\/\*[\s\S]*?\*\/))/mg;
 ...
@@ -221,16 +209,6 @@ function annotate(fn) {
 }
 We purposely skipped some parts, because they are more like implementation details. That’s the code which is interesting for us. The annotate function is something like our resolve method. It converts the passed target function to a string, removes the comments (if any), and extracts the arguments. Let’s use that and see the results:
 
-1
-2
-3
-4
-5
-6
-7
-8
-9
-10
 resolve: function(target) {
   var FN_ARGS = /^function\s*[^\(]*\(\s*([^\)]*)\)/m;
   var STRIP_COMMENTS = /((\/\/.*$)|(\/\*[\s\S]*?\*\/))/mg;
@@ -247,21 +225,6 @@ Revealing the AngularJS dependency injection
 
 If we get the second element of argDecl array we will find the names of the needed dependencies. That’s exactly what we need, because having the names we will be able to deliver the resources from the storage of the injector. Here is the version that works and successfully covers our goals:
 
-1
-2
-3
-4
-5
-6
-7
-8
-9
-10
-11
-12
-13
-14
-15
 resolve: function(target) {
   var FN_ARGS = /^function\s*[^\(]*\(\s*([^\)]*)\)/m;
   var STRIP_COMMENTS = /((\/\/.*$)|(\/\*[\s\S]*?\*\/))/mg;
@@ -279,11 +242,6 @@ resolve: function(target) {
 }
 Notice that we are using .split(/, ?/g) to convert the string domEl, ajax to an array. After that we are checking if the dependencies are registered and if yes we are passing them to the target function. The code outside the injector looks like that:
 
-1
-2
-3
-4
-5
 injector.register('domEl', body);
 injector.register('ajax', ajaxWrapper);
  
@@ -295,7 +253,6 @@ Of course our injector is not perfect. There is still some room for improvements
 
 The injector becomes even more complicated if we want to keep our code working after minification. As we know the minifiers replace the names of the functions, variables and even the arguments of the methods. And because our logic relies on these names we need to think about workaround. One possible solution is again coming from AngularJS:
 
-1
 displayUsers = injector.resolve(['domEl', 'ajax', displayUsers]);
 Instead of only the displayUsers we are passing the actual dependencies’ names.
 
@@ -306,18 +263,6 @@ Adopting Ember’s Computed Properties
 
 Ember is one of the most popular frameworks nowadays. It has tons of useful features. There is one which is particularly interesting – computed properties. In summary, computed properties are functions that act as properties. Let’s see a simple example taken from the Ember’s documentation:
 
-1
-2
-3
-4
-5
-6
-7
-8
-9
-10
-11
-12
 App.Person = Ember.Object.extend({
   firstName: null,
   lastName: null,
@@ -332,12 +277,6 @@ var ironMan = App.Person.create({
 ironMan.get('fullName') // "Tony Stark"
 There is a class that has firstName and lastName properties. The computed property fullName returns the concatenated string containing the full name of the person. The strange thing is the part where we use .property method against the function applied to fullName. I personally didn’t see that anywhere else. And, again, quick look of the framework’s code reveals the magic:
 
-1
-2
-3
-4
-5
-6
 Function.prototype.property = function() {
   var ret = Ember.computed(this);
   // ComputedProperty.prototype.property expands properties; no need for us to
@@ -348,18 +287,6 @@ The library tweaks the prototype of the global Function object by adding a new p
 
 Ember uses getters and setters to operate with the data of the object. That simplifies the implementation of the computed properties because we have one more layer before to reach the actual variables. However, it will be even more interesting if we are able to use computed properties with the plain JavaScript objects. Like for example:
 
-1
-2
-3
-4
-5
-6
-7
-8
-9
-10
-11
-12
 var User = {
   firstName: 'Tony',
   lastName: 'Stark',
@@ -376,20 +303,6 @@ name is used as a regular property but in practice is a function that gets or se
 
 There is a build-in feature of JavaScript that could help us realize the idea. Have a look at the following snippet:
 
-1
-2
-3
-4
-5
-6
-7
-8
-9
-10
-11
-12
-13
-14
 var User = {
   firstName: 'Tony',
   lastName: 'Stark'
@@ -406,26 +319,12 @@ Object.defineProperty(User, "name", {
 });
 The Object.defineProperty method could accept a scope, name of a property, getter, and setter. All we have to do is to write the body of the two methods. And that’s it. We will be able to run the code above and we will get the expected results:
 
-1
-2
-3
-4
 console.log(User.name); // Tony Stark
 User.name = 'John Doe';
 console.log(User.firstName); // John
 console.log(User.lastName); // Doe
 Object.defineProperty is exactly what we need, but we don’t want to force the developer to write it every time. We may need to provide a polyfill, run additional logic, or something like that. In the ideal case we want to provide an interface similar to Ember’s. Only one function is part of the class definition. In this section, we will write a utility function called Computize that will process our object and somehow will convert the name function to a property with the same name.
 
-1
-2
-3
-4
-5
-6
-7
-8
-9
-10
 var Computize = function(obj) {
   return obj;
 }
@@ -440,35 +339,16 @@ We want to use the name method as a setter, and at the same time as a getter. Th
 
 Now let’s add our own logic into the prototype of the Function object:
 
-1
-2
-3
 Function.prototype.computed = function() {
   return { computed: true, func: this };
 };
 Once we add the above lines, we will be able to add .computed() to the end of every function definition:
 
-1
-2
-3
 name: function() {
   ...
 }.computed()
 As a result, the name property doesn’t contain function anymore, but an object that has computed property equal to true and func property filled with the old function. The real magic happens in the implementation of the Computize helper. It goes through all the properties of the object and uses Object.defineProperty where we have computed properties:
 
-1
-2
-3
-4
-5
-6
-7
-8
-9
-10
-11
-12
-13
 var Computize = function(obj) {
   for(var prop in obj) {
     if(typeof obj[prop] == 'object' && obj[prop].computed === true) {
@@ -486,18 +366,6 @@ Notice that we are deleting the original property name. In some browser Object.d
 
 Here is the final version of the User object that uses .computed() function.
 
-1
-2
-3
-4
-5
-6
-7
-8
-9
-10
-11
-12
 var User = Computize({
   firstName: 'Tony',
   lastName: 'Stark',
@@ -514,11 +382,6 @@ A function that returns the full name is used for changing firstName and lastNam
 
 We already mentioned the desired usage, but let’s see it one more time:
 
-1
-2
-3
-4
-5
 console.log(User.name); // Tony Stark
 User.name = 'John Doe';
 console.log(User.firstName); // John
@@ -531,14 +394,6 @@ The Crazy React Templates
 
 You’ve probably heard about Facebook’s framework React. It’s built around the idea that everything is a component. What is interesting is the definition of component. Let’s take a look at the following example:
 
-1
-2
-3
-4
-5
-6
-7
-8
 <script type="text/jsx">;
   /** @jsx React.DOM */
   var HelloMessage = React.createClass({
@@ -551,11 +406,6 @@ The first thing that we start thinking about is that this is a JavaScript, but i
 
 The approach that Facebook took is to mix JavaScript code with HTML markup. So, lets say that we have the following template:
 
-1
-2
-3
-4
-5
 <script type="text/template" id="my-content">;
   <div class="content">;
     <h1>;<% title %>;</h1>;
@@ -563,27 +413,12 @@ The approach that Facebook took is to mix JavaScript code with HTML markup. So, 
 </script>;
 And a component that uses it:
 
-1
-2
-3
-4
 var Component = {
   title: 'Awesome template',
   render: '#my-content'
 }
 The idea is that we point out the id of the template and define the data that should be applied. The last piece of our implementation is the actual engine that merges the two elements. Let’s call it Engine and start it like that:
 
-1
-2
-3
-4
-5
-6
-7
-8
-9
-10
-11
 var Engine = function(comp) {
   var parse = function(tplHTML) {
     // ... magic
@@ -599,12 +434,6 @@ We are getting the content of the <script type="text/template" id="my-content"> 
 
 Now, let’s write our parse function. Our first task is to distinguish the HTML from the expressions. By expressions, we mean strings put between <% and %>. We will use a RegEx to find them and a simple while loop to go through all the matches:
 
-1
-2
-3
-4
-5
-6
 var parse = function(tplHTML) {
   var re = /<%([^%>]+)?%>/g;
   while(match = re.exec(tplHTML)) {
@@ -613,12 +442,6 @@ var parse = function(tplHTML) {
 }
 The result of the above code is as follows:
 
-1
-2
-3
-4
-5
-6
 [
     "<% title %>", 
     "title", 
@@ -627,15 +450,6 @@ The result of the above code is as follows:
 ]
 There is only one expression and its content is title. The first intuitive approach that we can take is to use the JavaScript’s replace function and replace <% title %> with the data from the passed comp object. However, this will work only with the simple properties. What if we have nested objects or even if we want to use a function. Like for example:
 
-1
-2
-3
-4
-5
-6
-7
-8
-9
 var Component = {
   data: {
     title: 'Awesome template',
@@ -647,23 +461,10 @@ var Component = {
 }
 Instead of creating a complex parser and almost invent a new language we may use pure JavaScript. The only one thing that we have to do is to use the new Function syntax.
 
-1
-2
 var fn = new Function('arg', 'console.log(arg + 1);');
 fn(2); // outputs 3
 We are able to construct the body of a function that is later executed. So, we know the position of our expressions and what exactly stands behind them. If we use a temporary array and a cursor our while cycle will look like that:
 
-1
-2
-3
-4
-5
-6
-7
-8
-9
-10
-11
 var parse = function(tplHTML) {
   var re = /<%([^%>]+)?%>/g;
   var code = [], cursor = 0;
@@ -677,11 +478,6 @@ var parse = function(tplHTML) {
 }
 The output in the console shows that we are on the right track:
 
-1
-2
-3
-4
-5
 [
   "<div class="content"><h1>", 
   { code: "title" },
@@ -689,26 +485,9 @@ The output in the console shows that we are on the right track:
 ]
 The code array should be transformed to a string that will be a body of a function. For example:
 
-1
 return "<div class=\"content\"><h1>" + title + "</h1></div>";
 It’s quite easy to achieve this result. We may write a loop that goes through all the elements of code array and checks if the item is a string or object. However, this again covers only part of the cases. What if we have the following template:
 
-1
-2
-3
-4
-5
-6
-7
-8
-9
-10
-11
-12
-13
-14
-15
-16
 // component
 var Component = {
   title: 'Awesome template',
@@ -727,34 +506,6 @@ var Component = {
 </script>
 We can’t just concatenate the expressions and expect to have the colors listed. So, instead of appending a string to string we will collect them in an array. Here is the updated version of the parse function:
 
-1
-2
-3
-4
-5
-6
-7
-8
-9
-10
-11
-12
-13
-14
-15
-16
-17
-18
-19
-20
-21
-22
-23
-24
-25
-26
-27
-28
 var parse = function(tplHTML) {
   var re = /<%([^%>]+)?%>/g;
   var code = [], cursor = 0;
@@ -785,19 +536,6 @@ var parse = function(tplHTML) {
 }
 Once the code array is filled we start constructing the body of the function. Every line of the template will be stored in an array r. If the line is a string, we are clearing it a bit by escaping the quotes and removing the new lines and tabs. It’s added to the array via the push method. If we have a code snippet then we check if it is not a valid JavaScript operator. If yes then we are not adding it to the array but simply dropping it as a new line. The console.log at the end outputs:
 
-1
-2
-3
-4
-5
-6
-7
-8
-9
-10
-11
-12
-13
 var r=[];
 r.push("<div class=\"content\"><h1>");
 r.push(title);
@@ -815,8 +553,6 @@ Nice, isn’t it? Properly formatted working JavaScript, which executed in the c
 
 The last thing that is left is the actual running of our virtually created function:
 
-1
-2
 body = 'with(component) {' + body + '}';
 return new Function('component', body).apply(comp, [comp]);
 We wrapped our code in a with statement in order to run it in the context of the component. Without that we need use this.title and this.colors instead of title and colors.
