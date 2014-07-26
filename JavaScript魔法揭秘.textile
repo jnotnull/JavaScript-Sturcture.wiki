@@ -1,5 +1,5 @@
 "编辑":https://github.com/jnotnull/JavaScript-Sturcture/wiki/JavaScript魔法揭秘
-原文："Revealing the Magic of JavaScript":http://www.sitepoint.com/revealing-magic-javascript/
+原文链接："Revealing the Magic of JavaScript":http://www.sitepoint.com/revealing-magic-javascript/
 
 我们每天都在使用大量的工具，不同的库和框架已经成为我们日常工作的一部分。我们使用他们是因为我们不想重新造轮子，虽然我们可能并不知道这些框架的原理。在这篇文章中，我们将揭开当前流行框架中那些魔法处理机制。
 
