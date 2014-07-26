@@ -482,7 +482,7 @@ fn(2); // outputs 3</code></pre>
 
 代码数据数组将会被转换成字符串来作为函数体。举例：
 
-> return "<div class=\"content\"><h1>" + title + "</h1></div>";
+<pre><code>return "<div class=\"content\"><h1>" + title + "</h1></div>";</code></pre>
 
 输出这个结果还是非常容易的。我们可以写一个循环来遍历代码数据的元素来判断它是字符串还是对象。但是这只能覆盖部分情况。如果我们有如下的模板该咋办呢：
 
