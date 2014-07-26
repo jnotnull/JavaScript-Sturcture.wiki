@@ -555,16 +555,12 @@ return r.join("");</code></pre>
 剩下要做的事情就是运行我们创建的函数：
 
 body = 'with(component) {' + body + '}';
-return new Function('component', body).apply(comp, [comp]);``
+return new Function('component', body).apply(comp, [comp]);
 
 我们通过使用with语句来把上下文设定为component，如果不适用它我们需要使用this.title和this.colors而不是title和colors。
 
 # 总结
 
-Behind the big frameworks and libraries are smart developers. They found and use tricky solutions that are not trivial, and even kinda magical. In this article, we revealed some of that magic. It’s nice that in the JavaScript world we are able to learn from the best and use their code.
-
 在一个大的框架和库函数背后都集中了非常睿智的开发着。他们找到的很多招数都非常的琐细的，甚至是神奇的。在这篇文章中，我们结论了这些魔法。在JS世界中，我们可以从它们并且使用他们的代码是非常棒的事情。
-
-The code from this article is available for download from GitHub
 
 这篇文章的代码都可以从GitHub中下载到。
