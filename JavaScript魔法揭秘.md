@@ -37,20 +37,20 @@ document.querySelector('body').appendChild(tableRow);</code></pre>
 
 jquery通过创建正确的上下文后然后做些转换，可以成功的解决这个问题。如果我们深入到源码中可以看到下面的一个映射：
 
-<pre><code>var wrapMap = {
-  option: [1, '<select multiple="multiple">', '</select>'],
-  legend: [1, '<fieldset>', '</fieldset>'],
-  area: [1, '<map>', '</map>'],
-  param: [1, '<object>', '</object>'],
-  thead: [1, '<table>', '</table>'],
-  tr: [2, '<table><tbody>', '</tbody></table>'],
-  col: [2, '<table><tbody></tbody><colgroup>', '</colgroup></table>'],
-  td: [3, '<table><tbody><tr>', '</tr></tbody></table>'],
-  _default: [1, '<div>', '</div>']
-};
-wrapMap.optgroup = wrapMap.option;
-wrapMap.tbody = wrapMap.tfoot = wrapMap.colgroup = wrapMap.caption = wrapMap.thead;
-wrapMap.th = wrapMap.td;</code></pre>
+> var wrapMap = {
+>   option: [1, '<select multiple="multiple">', '</select>'],
+>   legend: [1, '<fieldset>', '</fieldset>'],
+>   area: [1, '<map>', '</map>'],
+>   param: [1, '<object>', '</object>'],
+>   thead: [1, '<table>', '</table>'],
+>   tr: [2, '<table><tbody>', '</tbody></table>'],
+>   col: [2, '<table><tbody></tbody><colgroup>', '</colgroup></table>'],
+>   td: [3, '<table><tbody><tr>', '</tr></tbody></table>'],
+>   _default: [1, '<div>', '</div>']
+> };
+> wrapMap.optgroup = wrapMap.option;
+> wrapMap.tbody = wrapMap.tfoot = wrapMap.colgroup = wrapMap.caption = wrapMap.thead;
+> wrapMap.th = wrapMap.td;
 
 任何一个需要特殊处理的元素都对应到一个数组中，目的就是为了构建一个正确的DOM节点。例如，对于tr元素，我们要创建一个带有<tbody>的table中，需要包裹两层。
 
