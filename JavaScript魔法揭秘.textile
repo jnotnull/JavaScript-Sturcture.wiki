@@ -422,7 +422,7 @@ Facebook采取的方式是混合使用JS代码和HTML标签。现在假如我们
 }
 var el = Engine(Component);</code></pre>
 
-我们将获得<script type="text/template" id="my-content"> 标签里面的内容，然后解析它后生成HTML字符串。在转换HTML为DOM元素之后，把它作为结果返回结束。注意我们用了stringToDom函数，我们在第一节中已经见过了。
+我们将获得script标签里面的内容，然后解析它后生成HTML字符串。在转换HTML为DOM元素之后，把它作为结果返回结束。注意我们用了stringToDom函数，我们在第一节中已经见过了。
 
 现在让我们开始写parse函数。我们首要任务是从表达式中区分出HTML标记。表达式中我们要查找<%和%>之间的字符串。我们使用正则表达式去遍历查找他们：
 
