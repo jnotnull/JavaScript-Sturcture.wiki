@@ -199,8 +199,7 @@ function annotate(fn) {
 }</code></pre>
 
 下面是输出结果
-
-![Revealing the AngularJS dependency injection](http://dab1nmslvvntp.cloudfront.net/wp-content/uploads/2014/06/1402717102di-1.jpg)
+!http://dab1nmslvvntp.cloudfront.net/wp-content/uploads/2014/06/1402717102di-1.jpg!
 
 如果我们去查看第二个元素argDecl数组的话，我们会看到它所需要依赖对象。这正是我们需要的，因为通过名字我们就能从storage中查到依赖的资源了。下面的这个版本能够完成我们的目标：
 
