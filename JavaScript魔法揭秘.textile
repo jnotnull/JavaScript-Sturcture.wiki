@@ -55,7 +55,9 @@ jquery通过创建正确的上下文后然后做些转换，可以成功的解�
 
 任何一个需要特殊处理的元素都对应到一个数组中，目的就是为了构建一个正确的DOM节点。例如，对于tr元素，我们要创建一个带有<tbody>的table中，需要包裹两层。
 
-虽然有了map，但是我们还是得先去查找到字符串中的结束标签是啥。下面的代码可以从<tr><td>Simple text</td></tr>抽取出tr标签。
+虽然有了map，但是我们还是得先去查找到字符串中的结束标签是啥。下面的代码可以从
+<pre><code><tr><td>Simple text</td></tr></code></pre>
+抽取出tr标签。
 
 <pre><code>var match = /&lt;\s*\w.*?&gt;/g.exec(str);
 var tag = match[0].replace(/&lt;/g, '').replace(/&gt;/g, '');
