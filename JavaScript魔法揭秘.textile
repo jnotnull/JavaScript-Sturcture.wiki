@@ -554,8 +554,8 @@ return r.join("");</code></pre>
 
 剩下要做的事情就是运行我们创建的函数：
 
-body = 'with(component) {' + body + '}';
-return new Function('component', body).apply(comp, [comp]);
+<pre><code>body = 'with(component) {' + body + '}';
+return new Function('component', body).apply(comp, [comp]);</code></pre>
 
 我们通过使用with语句来把上下文设定为component，如果不适用它我们需要使用this.title和this.colors而不是title和colors。
 
