@@ -102,7 +102,7 @@ var tag = match[0].replace(/&lt;/g, '').replace(/&gt;/g, '');
 
 下面让我们窥探下AngularJS中经常的依赖注入。
 
-# 揭秘AngularJS中的依赖注入
+*揭秘AngularJS中的依赖注入*
 
 当我们第一次使用AngularJS的时候，我们肯定对它的双向数据绑定留下了深刻的影响，那第二个值得关注的就是它那魔法般的依赖注入。下面看下简单的例子：
 
@@ -237,7 +237,7 @@ displayUsers();</code></pre>
 
 我们不只传递displayUsers，我们还传递依赖对象的名字。
 
-# 使用Ember的计算属性
+*使用Ember的计算属性*
 
 Ember是当前最流行框架之一。它有很多有用的特性。其中计算属性非常有趣。计算属性就是用一个函数来充当属性。让我们来看下Ember文档中的一个简单例子：
 
@@ -378,7 +378,7 @@ console.log(User.name); // John Doe</code></pre>
 
 下面是CodePen中运行的结果：
 
-# 疯狂的React模板
+*疯狂的React模板*
 
 你可能听说过Facebook的框架React。它的构建思想就是一切都是组件。其中感兴趣的就是关于组件的定义。让我们看下如下例子：
 
