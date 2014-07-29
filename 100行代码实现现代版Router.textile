@@ -64,7 +64,7 @@ router应该是这样的：
     return this.clearSlashes(fragment);
 } </code></pre>
 
-两种条件下我们都是用了全局对象window.location。在history模式下我们需要删除掉URL中的root部分，同时还需要通过正则(/\?(.*)$/)去删除所有get的参数。hash模式下比较简单。注意下接口clearSlashes，它是用来删除斜线的。这非常有必要，因为我们不想强制开发者使用固定格式的URL。所有他传递进去后都转换为一个值。
+两种条件下我们都是用了全局对象window.location。在history模式下我们需要删除掉URL中的root部分，同时还需要通过正则(/\?(.*)$/)去删除所有get的参数。hash模式下比较简单。注意下方法clearSlashes，它是用来删除斜线的。这非常有必要，因为我们不想强制开发者使用固定格式的URL。所有他传递进去后都转换为一个值。
 
 <pre><code>clearSlashes: function(path) {
     return path.toString().replace(/\/$/, '').replace(/^\//, '');
@@ -295,6 +295,6 @@ Router.navigate('/about');</code></pre>
 
 router类大概有90行代码。它支持散列输入的RUL和History API。如果你不想用整个框架的话我想这个还是非常有用的。
 
-这个类是AbsurdJS类的一部分，你可以在这里查看到这个类的说明。
+这个类是AbsurdJS类的一部分，你可以在"这里":http://absurdjs.com/pages/api/build-in-components/#router查看到这个类的说明。
 
-源代码可以在这里下载到。
+源代码可以在"这里":https://github.com/jnotnull/Revealing-Magic-JavaScript/blob/master/Router下载到。
