@@ -21,7 +21,7 @@ listen for changes only if we want to
 The Singleton
 
 少于100行代码
-支持散列输入的网址，比如http://site.com#products/list
+支持散列输入的URL，比如http://site.com#products/list
 能够支持History API
 提供简单可用的API
 不会自动运行
@@ -107,6 +107,8 @@ Adding and removing routes
 
 While I'm working on AbsurdJS I'm always trying to give as much control as possible to the developers. In almost every router implementation the routes are defined as strings. However I prefer to pass directly a regular expression. It's much more flexible, because we may do really crazy matches.
 
+设计AbsurdJS的时候，我是尽量把控制权交给开发者。在大多数router实现中，路由一般被涉及成字符串，但是我倾向于正则表达式。这样通过传递疯狂的正则表达式，可以使系统的可扩展性更强。
+
 add: function(re, handler) {
     if(typeof re == 'function') {
         handler = re;
@@ -115,7 +117,10 @@ add: function(re, handler) {
     this.routes.push({ re: re, handler: handler});
     return this;
 }
+
 The function fills the routes array. If only a function is passed then it is considered as a handler of the default route which is just an empty string. Notice that most of the functions return this. This will help us to chain the methods of the class.
+
+这个方法用来填充routes数组。如果只传递了一个方法，那我们就把它当成一个默认路由处理器，并且把它当成一个空字符串。注意这里大多数方法返回了this，这是为了方便级联调用。
 
 remove: function(param) {
     for(var i=0, r; i<this.routes.length, r = this.routes[i]; i++) {
@@ -126,7 +131,10 @@ remove: function(param) {
     }
     return this;
 }
+
 The deletion of a route could happen only if we pass a matching regular expression or the handler passed to add method.
+
+如果我们传递一个合法的正则表达式或者handler给删除方法，那就可以执行删除了。
 
 flush: function() {
     this.routes = [];
@@ -134,10 +142,17 @@ flush: function() {
     this.root = '/';
     return this;
 }
+
 Sometimes we may need to reinitialize the class. So the flush method above could be used in such cases.
 
+有时候我们需要重置类，那我们就需要一个flush方法来执行重置。
+
 Check-in
+
+check-in
+
 Ok, we have an API for adding and removing URLs. We are also able to get the current address. So, the next logical step is to compare the registered entries.
+当前我们已经有增加和删除URL的API了，同时也要可以获得当前的地址。那么接下来的逻辑就是去比对注册了的实体。
 
 check: function(f) {
     var fragment = f || this.getFragment();
@@ -151,10 +166,12 @@ check: function(f) {
     }
     return this;
 }
+
 We are getting the fragment by using the getFragment method or accepting it as a parameter to the function. After that we perform a normal loop through the routes and try to find a match. There is a variable match which value is null if the regular expression doesn't match. Otherwise its value is something like
 
 ["products/12/edit/22", "12", "22", index: 1, input: "/products/12/edit/22"]
 It's array-like object, which contains the matched string and all remembered substrings. This means that if we shift the first element we will get an array of the dynamic parts. For example:
+我们使用getFragment来创建fragment或者直接把函数的参数赋值给fragment。然后我们使用了一个循环来查找这个路由。如果没有匹配上，那match就为null，否则match的只应该是下面这样的["products/12/edit/22", "12", "22", index: 1, input: "/products/12/edit/22"]。他是一个对象数组，包含了匹配上的字符串和子字符串。这意味着如果我们能够匹配第一个元素的话，我们就可以通过正则匹配动态的URL。例如：
 
 Router
 .add(/about/, function() {
@@ -170,10 +187,18 @@ Router
 This script outputs:
 
 products ["12", "22"]
+
 That's how we could handle dynamic URLs.
 
+这就是我们能够处理动态URL的原因。
+
 Monitoring for changes
+
+监控变化
+
 Of course we can't run the check method all the time. We need a logic which will notify us for changes in the address bar. And by changes I mean even hitting the back button of the browser. Those of you which play with the History API know that there is a popstate event. It is triggered when the URL is changed. However I found that some browser dispatch this event on page load. This with some other differences makes me think for another solution. And because I wanted to have monitoring even if the mode is set to hash I decided to use setInterval
+
+我们不能一直运行check方法。我们需要一个在地址栏发生变化的时候通知我们的逻辑。我这里说的变化包括触发浏览器的返回按钮。如果你接触过History API的话你肯定会知道这里有个popstate 事件。它是当URL发生变化时候执行的一个回调。但是我发现一些浏览器在页面加载时候不会触发这个事件。这个浏览器处理不同让我不得不去寻找另一个解决方案。及时在mode被设定为hash的时候我也去执行监控，所以我决定使用setInterval。
 
 listen: function() {
     var self = this;
@@ -188,10 +213,14 @@ listen: function() {
     this.interval = setInterval(fn, 50);
     return this;
 }
+
 We need to keep the latest URL so we are able to compare it to the new one.
+我需要保存一个最新的URL用于执行比较。
 
 Changing the URL
+改变URL
 At the end our router needs a function which changes the current address and of course fires the route's handler.
+在我们router的最后，我们需要一个方法可以改变当前的地址，同时也可以触发路由的回调。
 
 navigate: function(path) {
     path = path ? path : '';
@@ -204,9 +233,14 @@ navigate: function(path) {
     return this;
 }
 Again, we are doing different things depending on the mode property. If the History API is available we are using pushState. Otherwise the good old window.location is on the line.
+同样，我么能这对不同的模式做了分支判断。如果History API当前可用的话，我们就是用pushState，否则我们我们就是用window.location。
 
 Final source code
+
+最终代码
+
 And here is the finished version of the router with a little example:
+下面是最终版本的router，并附了一个小例子：
 
 var Router = {
     routes: [],
@@ -314,9 +348,18 @@ Router
 
 // forwarding
 Router.navigate('/about');
+
 Summary
+
+总结
+
 The router is around 90 lines. It supports hash typed URLs and the new History API. It could be really helpful if you don't want to use a whole framework only because of the routing capabilities.
 
+router大概有90行代码。它支持散列输入的RUL和History API。如果你不想用整个框架的话我想这个是非常有用的。
+
 This class is part of AbsurdJS library. Checkout the documentation page of the class here.
+这个累世AbsurdJS类的一部分，你可以在这里查看到这个类的说明。
+
 
 The original source for this post can be found here.
+源代码可以在这里下载到
