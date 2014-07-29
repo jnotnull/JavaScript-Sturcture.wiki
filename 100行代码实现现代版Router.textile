@@ -1,4 +1,5 @@
-原文：http://tech.pro/tutorial/1889/a-modern-javascript-router-in-100-lines
+"编辑":https://github.com/jnotnull/JavaScript-Sturcture/wiki/100行代码实现现代版Router
+原文链接：http://tech.pro/tutorial/1889/a-modern-javascript-router-in-100-lines
 
 当前到处可见单页应用。对于单页应用来说我们必须有一个坚固的路由机制。像Emberjs就是建立在一个Router类上的框架。虽然我不是太确信这个是不是我喜欢的东东，但是肯定的是AbsurdJS必须有一个内置的Router。和这个框架中的其他功能一样，这个Router应该非常小巧简单的。让我们看下这个模块应该是什么样子呢。
 
