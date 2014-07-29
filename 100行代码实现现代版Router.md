@@ -1,24 +1,10 @@
 原文：http://tech.pro/tutorial/1889/a-modern-javascript-router-in-100-lines
 
-Nowadays the popular single page applications are everywhere. Having such application means that you need a solid routing mechanism. Frameworks like Emberjs are truly build on top of a Router class. I'm still not sure that this is a concept which I like, but I'm absolutely sure that AbsurdJS should have a build-in Router. And, as with everything in this little library, it should be small, simple class. Let's see how such a module may look like.
-
 当前到处可见单页应用。对于单页应用来说我们必须有一个坚固的路由机制。像Emberjs就是建立在一个Router类上的框架。虽然我不是太确信这个是不是我喜欢的东东，但是肯定的是AbsurdJS必须有一个内置的Router。和这个框架中的其他功能一样，这个Router应该非常小巧简单的。让我们看下这个模块应该是什么样子呢。
-
-Requirements
 
 需求
 
-The router should ...
-
 router应该是这样的：
-
-be less then 100 lines
-supports hash typed URLs like http://site.com#products/list
-work with the History API
-provide easy-to-use API
-not run automatically
-listen for changes only if we want to
-The Singleton
 
 少于100行代码
 支持散列输入的URL，比如http://site.com#products/list
@@ -28,8 +14,6 @@ The Singleton
 可以监听变化
 采用单例模式
 
-I decided to have only one instance of the router. This may be a bad choice, because I had project where I need several routers, but this was unusual application. If we implement the Singleton pattern we will not need to pass the router from object to object and we don't have to worry about creating it. We want only one instance, so we may create it automatically.
-
 我决定只用一个router实例。这个可能是一个糟糕的选择，因为我曾经做过需要几个router的项目，但是反过来说着毕竟不常见。如果我们采用单例模式来实现我们将不用再对象和对象之间传递router，同时我们也不担心创建它。我们只需要一个实例，那我们就自然而然这样创建了：
 
 var Router = {
@@ -37,8 +21,6 @@ var Router = {
     mode: null,
     root: '/'
 }
-
-There are three properties which we need.
 
 这里有3个属性。
 
