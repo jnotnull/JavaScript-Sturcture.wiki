@@ -1,11 +1,15 @@
 原文：http://tech.pro/tutorial/1889/a-modern-javascript-router-in-100-lines
 
 Nowadays the popular single page applications are everywhere. Having such application means that you need a solid routing mechanism. Frameworks like Emberjs are truly build on top of a Router class. I'm still not sure that this is a concept which I like, but I'm absolutely sure that AbsurdJS should have a build-in Router. And, as with everything in this little library, it should be small, simple class. Let's see how such a module may look like.
+
 当前到处可见单页应用。对于单页应用来说我们必须有一个坚固的路由机制。像Emberjs就是建立在一个Router类上的框架。虽然我不是太确信这个是不是我喜欢的东东，但是肯定的是AbsurdJS必须有一个内置的Router。和这个框架中的其他功能一样，这个Router应该非常小巧简单的。让我们看下这个模块应该是什么样子呢。
 
 Requirements
+
 需求
+
 The router should ...
+
 router应该是这样的：
 
 be less then 100 lines
@@ -15,6 +19,7 @@ provide easy-to-use API
 not run automatically
 listen for changes only if we want to
 The Singleton
+
 少于100行代码
 支持散列输入的网址，比如http://site.com#products/list
 能够支持History API
@@ -24,6 +29,7 @@ The Singleton
 采用单例模式
 
 I decided to have only one instance of the router. This may be a bad choice, because I had project where I need several routers, but this was unusual application. If we implement the Singleton pattern we will not need to pass the router from object to object and we don't have to worry about creating it. We want only one instance, so we may create it automatically.
+
 我决定只用一个router实例。这个可能是一个糟糕的选择，因为我曾经做过需要几个router的项目，但是反过来说着毕竟不常见。如果我们采用单例模式来实现我们将不用再对象和对象之间传递router，同时我们也不担心创建它。我们只需要一个实例，那我们就自然而然这样创建了：
 
 var Router = {
@@ -31,7 +37,9 @@ var Router = {
     mode: null,
     root: '/'
 }
+
 There are three properties which we need.
+
 这里有3个属性。
 
 routes - it keeps the current registered routes
@@ -43,8 +51,11 @@ mode-取值有hash和history两个选项，用来判断是否使用History API
 root-应用的根路径。只有当我们使用pushState我们才需要它。
 
 Configuration
+
 配置
+
 We need a method which will set up the router. We have only two things to pass, but it is good to do this within a function.
+
 我们需要一个方法去启动router。虽然只要设定两个属性，但是我们最好还是使用一个方法来封装下。
 
 var Router = {
@@ -59,11 +70,14 @@ var Router = {
     }
 }
 The mode is equal to 'history' only if we want to and of course only if the pushState is supported. Otherwise we are going to work with the hash in the URL. The root by default is set to a single slash '/'.
+
 只有在支持pushState的情况下才会支持history模式，否则我们就运行于hash模式下。root默认被设定为‘/’。
 
 Getting the current URL
+
 获得当前URL
 This is an important part of our router, because it will tell us where we are at the moment. We have two modes so we need a if statement.
+
 这是rooter中非常重要的一部分，因为它告诉我们当前我们在哪里。因为我们有两个模式，所以我们要一个if判断。
 
 getFragment: function() {
@@ -78,6 +92,7 @@ getFragment: function() {
     }
     return this.clearSlashes(fragment);
 } 
+
 In both cases we are using the global window.location object. In the 'history' mode version we need to remove the root part of the URL. We should also delete all the GET parameters and this is done with a regex (/\?(.*)$/). The getting of the hash value is a little bit more easier. Notice the usage of the clearSlashes function. It's job is to remove the slashes from the beginning and from the end of the string. This is necessary, because we don't want to force the developer to use a specific format of the URLs. Whatever he passes it is translated to a same value.
 
 clearSlashes: function(path) {
