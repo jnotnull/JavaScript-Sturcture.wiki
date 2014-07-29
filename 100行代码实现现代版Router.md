@@ -95,10 +95,16 @@ getFragment: function() {
 
 In both cases we are using the global window.location object. In the 'history' mode version we need to remove the root part of the URL. We should also delete all the GET parameters and this is done with a regex (/\?(.*)$/). The getting of the hash value is a little bit more easier. Notice the usage of the clearSlashes function. It's job is to remove the slashes from the beginning and from the end of the string. This is necessary, because we don't want to force the developer to use a specific format of the URLs. Whatever he passes it is translated to a same value.
 
+两种条件下我们都是用了全局对象window.location。在history模式下我们需要删除掉URL中的root部分，同时还需要通过正则(/\?(.*)$/)去删除所有get的参数。hash模式下比较简单。注意下接口clearSlashes，它是用来删除斜线的。这非常有必要，因为我们不想强制开发者使用固定格式的URL。所有他传递进去后都转换为一个值。
+
 clearSlashes: function(path) {
     return path.toString().replace(/\/$/, '').replace(/^\//, '');
 }
+
 Adding and removing routes
+
+增加和删除route
+
 While I'm working on AbsurdJS I'm always trying to give as much control as possible to the developers. In almost every router implementation the routes are defined as strings. However I prefer to pass directly a regular expression. It's much more flexible, because we may do really crazy matches.
 
 add: function(re, handler) {
