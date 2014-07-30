@@ -49,7 +49,7 @@ router应该是这样的：
 
 *获得当前URL*
 
-这是rooter中非常重要的一部分，因为它告诉我们当前我们在哪里。因为我们有两个模式，所以我们要一个if判断。
+这是router中非常重要的一部分，因为它告诉我们当前我们在哪里。因为我们有两个模式，所以我们要一个if判断。
 
 <pre><code>getFragment: function() {
     var fragment = '';
