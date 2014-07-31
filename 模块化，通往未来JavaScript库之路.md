@@ -42,17 +42,26 @@ Inspiration for a First Module
 
 One modern API that I’ve always been interested in since its inception is the classList API. Inspired from libraries such as jQuery, we’ve now got a native way to add classes to an element without a library or utility functions.
 
-
+从现代版API出现的时候，我就对classList产生了很大的兴趣。受到诸如jQuery库的启发，我们现在将使用一个原生的方法去为元素增加class。
 
 The classList API has been around a few years now, but not many developers know about it. This inspired me to go and create a module that utilised the classList API, and for those browsers less fortunate to support it, provide some form of fallback implementation.
 
+classList已经出现有一段时间了，但是知道的人并不是很多，这就启发我去创建一个模块来封装这个API。
+
 Before we dive into the code, let’s look at what jQuery brought to the scene for adding a class to an element:
+在我们深入代码之前，我们先看下jQuery是如何给一个元素增加class的。
 
 $(elem).addClass(‘myclass’);
+
 When this manipulation landed natively, we ended up with the aforementioned classList API - a DOMTokenList Object (space separated values) which represents the values stored against an element’s className. The classList API provides us a few methods to interact with this DOMTokenList, all very “jQuery-like”. Here’s an example of how the classList API adds a class, which uses the classList.add() method:
 
+当这个代码被加载的时候，我们不在关心之前讨论的classList API，取而代之的是DOMTokenList对象，它存储了对应元素的className（空格隔开取值）。classList API提供了一些和DOMTokenList对象交互的方法，这和jQuery很像。下面是一个如果通过classListadd()增加class的例子：
+
 elem.classList.add(‘myclass’);
+
 What can we learn from this? A library feature making its way into a language is a pretty big deal (or at least inspiring it). This is what is so great about the open web platform, we can all have some insight as to how things progress.
+
+从这里我们能学到什么呢？
 
 So, what next? We know about modules, and we kind of like the classList API, but unfortunately, not all browsers support it yet. We could write a fallback, though. Sounds like a good idea for a module that uses classList when supported or automatic fallbacks if not.
 
@@ -491,4 +500,3 @@ And importing:
 
 import {myModule} from ‘myModule’;
 You can read more on ES6 and the modules specification here.
-
