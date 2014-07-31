@@ -30,13 +30,19 @@ These modules then become project dependencies, and the dependencies become easy
 
 Modern APIs are a huge booster for module inspiration, now that browser implementations have drastically improved, we can start to create small utility modules to help us do our most common tasks.
 
-
+现代版的API助推了模块化灵感的出现，因为当前浏览器实现已经大幅改进，我们只要创建一个很小的工具型模块就可以帮组我们做最普通的任务了。
 
 The module era is here, and it’s here to stay.
 
+模块化时代已经来临，准确的说是已经到来。
+
 Inspiration for a First Module
 
+第一个模块的启发
+
 One modern API that I’ve always been interested in since its inception is the classList API. Inspired from libraries such as jQuery, we’ve now got a native way to add classes to an element without a library or utility functions.
+
+
 
 The classList API has been around a few years now, but not many developers know about it. This inspired me to go and create a module that utilised the classList API, and for those browsers less fortunate to support it, provide some form of fallback implementation.
 
