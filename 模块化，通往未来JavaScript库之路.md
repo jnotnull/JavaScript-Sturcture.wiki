@@ -61,18 +61,27 @@ elem.classList.add(‘myclass’);
 
 What can we learn from this? A library feature making its way into a language is a pretty big deal (or at least inspiring it). This is what is so great about the open web platform, we can all have some insight as to how things progress.
 
-从这里我们能学到什么呢？一个库的特性如果能够融入到一个语言中是一个非常棒的事情。这就是开放WEB平台的伟大，对于事情的处理，我们可以拥有自己的想法。
+从这里我们能学到什么呢？一个库的特性如果能够融入到一个语言中是一个非常棒的事情。这就是开放WEB平台的伟大，对于代码的处理，我们可以拥有自己的想法。
 
 So, what next? We know about modules, and we kind of like the classList API, but unfortunately, not all browsers support it yet. We could write a fallback, though. Sounds like a good idea for a module that uses classList when supported or automatic fallbacks if not.
 
+那下一步呢？我们知道了模块，而且我们喜欢这个classList API，但是不幸的是，当前并不是所有的浏览器都支持它，不过我们可以写个后备方法。这听起来是个不错的想法：如果支持则使用classList，否则自动转到后备方法中。
 
 Creating a First Module: Apollo.js
 
+创建第一个模块：Apollo.js
+
 Around six months ago, I built a standalone and very lightweight module for adding classes to an Element in plain JavaScript - I ended up calling it apollo.js.
+
+大约6个月前，我写了一个非常独立而且轻量级的模块用来对一个元素增加class，而且是原生js代码，最后我将它命名为apollo.js。
 
 The main goal for the module was to start using the brilliant classList API and break away from needing a library to do a very simple and common task. jQuery wasn’t (and still doesn’t) use the classList API, so I thought it’d be a great way to experiment with the new technology.
 
+这个模块的主要目的就是在不依赖其他库的情况下使用classList API去做一些简答的事情。jQuery还没有使用classList API，因此我想去试验这个新技术是非常值得的。
+
 We’ll walk through how I made it as well and the thinking behind each piece that makes up the simple module.
+
+
 
 Using classList
 
