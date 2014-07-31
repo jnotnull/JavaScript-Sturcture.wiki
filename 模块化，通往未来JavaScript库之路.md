@@ -146,12 +146,17 @@ Now we’re got classList working, we can think about legacy browser support. Th
 
 The easy way to test feature presence for classList is this:
 
-if ('classList' in document.documentElement) {
-    // you’ve got support
-}
+测试classList特性的最简单方法就是下面这样：
+
+    if ('classList' in document.documentElement) {
+        // you’ve got support
+    }
+
 We’re using the in operator which evaluates the presence of classList to Boolean. The next step would be to conditionally provide the API to classList supporting users only:
 
-(function () {
+我们使用in操作符来判断classList是否存在，如果存在，则使用它来提供给用户：
+
+    (function () {
     
     var apollo = {};
     var hasClass, addClass, removeClass, toggleClass;
@@ -178,10 +183,15 @@ We’re using the in operator which evaluates the presence of classList to Boole
     
     window.apollo = apollo;
     
-})();
+    })();
+
 Legacy support can be done in a few ways, reading the className String and looping through all the names, replace them, add them and so forth. jQuery uses a lot of code for this, utilising long loops and complex structure, I don’t want to completely bloat out this fresh and lightweight module, so set out to use a Regular Expression matching and replaces to achieve the exact same effect with next to no code at all. 
 
+判断class是否存在有不少方法，可以读取className然后循环遍历所有的name，然后可以替换它或者新增它。jQuery经常这样做，使用长循环或者复杂的结构，但是我不想弄坏我这个轻量级模块的味道，因此使用正则表达式去匹配和替换，这样能达到同样的效果。
+
 Here’s the cleanest implementation I could come up with:
+
+下面是我想到的最简洁的实现了：
 
 function hasClass (elem, className) {
     return new RegExp('(^|\\s)' + className + '(\\s|$)').test(elem.className);
@@ -202,7 +212,10 @@ function removeClass (elem, className) {
 function toggleClass (elem, className) {
     (hasClass(elem, className) ? removeClass : addClass)(elem, className);
 }
+
 Let’s integrate them into the module, adding the else part for non-supporting browsers:
+
+现在让我们把这些集成到模块中，同时把浏览器兼容性代码也加进去：
 
 (function () {
     
@@ -249,6 +262,7 @@ Let’s integrate them into the module, adding the else part for non-supporting 
     window.apollo = apollo;
     
 })();
+
 A working jsFiddle of what we’ve done so far.
 
 Let’s leave it there, the concept has been delivered. The apollo module has a few more features such as adding multiple classes at once, you can check that here, if interested.
