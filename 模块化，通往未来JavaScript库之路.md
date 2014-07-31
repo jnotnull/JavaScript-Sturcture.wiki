@@ -114,7 +114,7 @@ So where do we begin? First, we need an Object to add our methods to, and some f
 
 那我们从那里开始呢？首先我们需要一个添加我们方法的对象，一些掌控内部运行变量或者方法的函数闭包。使用IIFE，我包装了一个对象apollo来创建我们的模块定义。
 
-  (function () {
+    (function () {
     
     var apollo = {};
     
@@ -136,13 +136,13 @@ So where do we begin? First, we need an Object to add our methods to, and some f
     
     window.apollo = apollo;
     
-  })();
+    })();
 
-apollo.addClass(document.body, 'test');
+    apollo.addClass(document.body, 'test');
 
 Now we’re got classList working, we can think about legacy browser support. The aim for the apollomodule is to provide a tiny and standalone consistent API implementation for class manipulation, regardless of the browser. This is where simple feature detection comes into play.
 
-
+现在classList可以工作了，我们该思考浏览器兼容问题了。apollo模块的目标就是提供一个独立小巧的API，而不管是啥浏览器。
 
 The easy way to test feature presence for classList is this:
 
