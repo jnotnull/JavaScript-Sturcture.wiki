@@ -61,9 +61,10 @@ elem.classList.add(‘myclass’);
 
 What can we learn from this? A library feature making its way into a language is a pretty big deal (or at least inspiring it). This is what is so great about the open web platform, we can all have some insight as to how things progress.
 
-从这里我们能学到什么呢？
+从这里我们能学到什么呢？一个库的特性如果能够融入到一个语言中是一个非常棒的事情。这就是开放WEB平台的伟大，对于事情的处理，我们可以拥有自己的想法。
 
 So, what next? We know about modules, and we kind of like the classList API, but unfortunately, not all browsers support it yet. We could write a fallback, though. Sounds like a good idea for a module that uses classList when supported or automatic fallbacks if not.
+
 
 Creating a First Module: Apollo.js
 
