@@ -114,7 +114,7 @@ So where do we begin? First, we need an Object to add our methods to, and some f
 
 那我们从那里开始呢？首先我们需要一个添加我们方法的对象，一些掌控内部运行变量或者方法的函数闭包。使用IIFE，我包装了一个对象apollo来创建我们的模块定义。
 
-(function () {
+  (function () {
     
     var apollo = {};
     
@@ -136,7 +136,7 @@ So where do we begin? First, we need an Object to add our methods to, and some f
     
     window.apollo = apollo;
     
-})();
+  })();
 
 apollo.addClass(document.body, 'test');
 
