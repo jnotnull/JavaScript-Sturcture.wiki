@@ -1,10 +1,13 @@
 原文：http://code.tutsplus.com/articles/modules-a-future-approach-to-javascript-libraries--cms-21800
 
 JavaScript libraries such as jQuery have been the go-to approach for writing JavaScript in the browser for nearly a decade. They’ve been a huge success and necessary intervention for what was once a browser land full of discrepancies and implementation issues. jQuery seamlessly glossed over browser bugs and quirks and made it a no brainer approach to getting things done, such as event handling, Ajax and DOM manipulation.
+JS库在过去的十年里已经发展到了顶峰，比如jQuery在浏览器端的贡献，它在处理浏览器兼容方面取得了非常巨大的成功，比如时间处理,Ajax和DOM操作。
 
 At the time, jQuery solved all our problems, we include its almighty power and get to work straight away. It was, in a way, a black box that the browser “needed” to function properly.
+当时，jQuery几乎解决了我们所有的问题，我们带着这股超强能量一路披荆斩棘。
 
 But the web has evolved, APIs are improving, standards are being implemented, the web is a very fast moving scene and I’m not sure giant libraries have a place in the future for the browser. It’s becoming a module-oriented environment.
+但是web在发展，API在改进，标准在被不断的实现，web技术正在你来我往的进行快速更新，我不确定当前的巨人是否可以在将来的浏览器端找到属于自己的位置。未来生态正在被面向模块所主导。
 
 Enter the Module
 
