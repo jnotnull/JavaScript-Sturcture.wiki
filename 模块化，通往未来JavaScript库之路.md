@@ -81,24 +81,38 @@ The main goal for the module was to start using the brilliant classList API and 
 
 We’ll walk through how I made it as well and the thinking behind each piece that makes up the simple module.
 
-
+我当前的任务就是尽可能好的设计它、组装它。
 
 Using classList
 
+使用classList
+
 As we’ve seen already, classList is a very elegant API and “jQuery developer-friendly”, the transition to it is easy. One thing I don’t like about it, however, is the fact we have to keep referring to the classList Object to use one of its methods. I aimed to remove this repetition when I wrote apollo, deciding on the following API design:
 
+正如我们所见，classList是一个非常优雅的API，并且对jQuery开发者来说也很友好，上手会很快。但是有一点不是我喜欢的，就是必须每次调用classList 对象来使用它的方法。我决定移除掉这些重复部分，使用下面的API进行设计：
+
 apollo.addClass(elem, ‘myclass’);
+
 A good class manipulation module should contain hasClass, addClass, removeClass and toggleClass methods. All these methods will ride off the “apollo” namespace.
+
+一个号的class操作模块应该包含 hasClass, addClass, removeClass 和 toggleClass方法。这些方法都是在apollo命名空间下。
 
 Looking closely at the above “addClass” method, you can see I pass in the element as the first argument. Unlike jQuery, which is a huge custom Object which you’re bound into, this module will accept a DOM element, how it’s fed that element is up to the developer, native methods or a selector module. The second argument is a simple String value, any class name you like.
 
+自己看上面的addClass方法，你会发现我把元素节点传递给了它作为第一个参数。和jQuery不一样，jQuery采用的是在对象上绑定这些方法，这就很容易形成大对象。而这里我要设计的模块只是接收一个DOM节点，我们要做的就是使用开发者定义的元素、很原生的方法。第二个参数是一个字符串，就是class名字。
+
 Let’s walk through the rest of the class manipulation methods that I wanted to create to see what they look like:
+
+让我们过下剩下的class操作方法：
 
 apollo.hasClass(elem, ‘myclass’);
 apollo.addClass(elem, ‘myclass’);
 apollo.removeClass(elem, ‘myclass’);
 apollo.toggleClass(elem, ‘myclass’);
+
 So where do we begin? First, we need an Object to add our methods to, and some function closure to house any internal workings/variables/methods. Using an immediate-invoked function expression (IIFE), I wrap an Object named apollo (and some methods containing classList abstractions) to create our module definition.
+
+那我们从那里开始呢？首先我们需要一个添加我们方法的对象，一些掌控内部运行的变量或者方法的函数
 
 (function () {
     
