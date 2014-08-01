@@ -267,34 +267,53 @@ A working jsFiddle of what we’ve done so far.
 
 Let’s leave it there, the concept has been delivered. The apollo module has a few more features such as adding multiple classes at once, you can check that here, if interested.
 
+好，功能我们就谈到这里。apollo模块还有一些其他功能，比如一次可以增加多个class，如果你有兴趣你可以试下。
+
 So, what have we done? Built an encapsulated piece of functionality dedicated to doing one thing, and one thing well. The module is very simple to read through and understand, and changes can be easily made and validated alongside unit tests. We also have the ability to pull in apollo for projects where we don’t need jQuery and its huge offering, and the tiny apollo module will suffice.
+
+那我们到现在为止都做了哪些事情呢？我们创建了多个函数的包装，这个包装用来去做一件事，而且一件事就够了。这个模块非常简单易读，而且很容易做单元测试。后面我们可以把apollo引入到项目中，它的小巧远胜jQuery。
 
 Dependency Management: AMD and CommonJS
 
+依赖管理：AMD和CommonJS
+
 The concept of modules isn’t new, we use them all the time. You’re probably aware that JavaScript isn’t just about the browser anymore, it’s running on servers and even TV’s.
 
+模块的概念并不新颖，我们经常使用他们。你可能知道JS可不仅仅只用于浏览器端，它可以运行于服务端甚至是TV。
+
 What patterns can we adopt when creating and using these new modules? And where can we use them? There are two concepts called “AMD” and “CommonJS”, let’s explore them below.
+
+对于这个新创建的模块我们应该采用哪个模式呢？我们能在什么地方使用它呢？当前有两个概念：AMD和CommonJS，下面让我们深入剖析下。
+
+AMD
 
 AMD
 
 Asynchronous Module Definition (usually referred to as AMD) is a JavaScript API for defining modules to be asynchronously loaded, these typically run in the browser as synchronous loading incurs performance costs as well as usability, debugging, and cross-domain access problems. AMD can aid development, keeping JavaScript modules encapsulated in many different files.
 
+异步模块定义（AMD）是一个用来定义异步加载模块的JS API，它一般用于浏览器端因为在调试和跨域访问中需要异步加载。AMD可以再开发阶段把各个模块分散在各个不同的文件中。
+
 AMD uses a function called define, which defines a module itself and any export Objects. Using AMD, we can also refer to any dependencies to import other modules. A quick example taken from the AMD GitHub project:
 
-define([‘alpha’], function (alpha) {
-  return {
-    verb: function () {
-      return alpha.verb() + 2;
-    }
-  };
-});
+AMD使用了define方法，用来定义一个模块并导出对象。使用AMD，我们可以引用任何依赖。下面是一个简单的例子：
+
+    define([‘alpha’], function (alpha) {
+      return {
+        verb: function () {
+          return alpha.verb() + 2;
+        }
+      };
+    });
+
 We might do something like this for apollo if we were to use an AMD approach:
 
-define([‘apollo’], function (alpha) {
-  var apollo = {};
-    var hasClass, addClass, removeClass, toggleClass;
+如果你想用AMD的话你也可以这样做：
+
+    define([‘apollo’], function (alpha) {
+      var apollo = {};
+        var hasClass, addClass, removeClass, toggleClass;
     
-    if ('classList' in document.documentElement) {
+        if ('classList' in document.documentElement) {
         hasClass = function () {
             return elem.classList.contains(className);
         };
@@ -307,7 +326,7 @@ define([‘apollo’], function (alpha) {
         toggleClass = function (elem, className) {
             elem.classList.toggle(className);
         };
-    } else {
+        } else {
         hasClass = function (elem, className) {
             return new RegExp('(^|\\s)' + className + '(\\s|$)').test(elem.className);
         };
@@ -318,7 +337,7 @@ define([‘apollo’], function (alpha) {
         };
         removeClass = function (elem, className) {
             if (hasClass(elem, className)) {
-                elem.className = elem.className.replace(new RegExp('(^|\\s)*' + className + '(\\s|$)*', 'g'), '');
+                elem.className = elem.className.replace(new RegExp('(^|\\s)*' + className + '(\\s|$)*', 'g'),       '');
             }
         };
         toggleClass = function (elem, className) {
@@ -332,24 +351,38 @@ define([‘apollo’], function (alpha) {
     apollo.toggleClass = toggleClass;
     
     window.apollo = apollo;
-});
+    });
+
+
+CommonJS
+
 CommonJS
 
 Node.js has been rising for the last few years, as well as dependency management tools and patterns. Node.js utilises something called CommonJS, which uses an “exports” Object to define a module’s contents. A really basic CommonJS implementation might look like this (the idea of “exporting” something to be used elsewhere):
 
-// someModule.js
-exports.someModule = function () {
-  return "foo";
-};
+这几年依赖管理工具盒模式已经伴随着Nodejs迅速发展起来了。NodeJS使用了CommonJS，后者通过一个esports对象来定义一个模块的内容。下面看一个最简单的CommonJS实现：
+
+    // someModule.js
+    exports.someModule = function () {
+      return "foo";
+    };
+
 The above code would sit in it’s own file, I’ve named this one someModule.js. To import it elsewhere and be able to use it, CommonJS specifies that we need to use a function called “require” to fetch individual dependencies:
+
+上面的代码我把它放在了someModele.js文件中。在其他地方只要引用它就可以使用它了，按照CommonJS的描述，我们只要调用require就可以了：
 
 // do something with `myModule`
 var myModule = require(‘someModule’);
+
 If you’ve used Grunt/Gulp as well, you’re used to seeing this pattern.
+
+如果你使用过Grunt或者Gulp，那么你可能会习惯这种模式了。
 
 To use this pattern with apollo, we would do the following and reference the exports Object instead of the window (see last line exports.apollo = apollo):
 
-(function () {
+为了在apollo中使用这个模式，我们不在使用window对象来引用他，而是使用了exports对象（看最后一行exports.apollo = apollo）。
+
+    (function () {
     
     var apollo = {};
     var hasClass, addClass, removeClass, toggleClass;
@@ -393,8 +426,11 @@ To use this pattern with apollo, we would do the following and reference the exp
     
     exports.apollo = apollo;
     
-})();
+    })();
+
 Universal Module Definition (UMD)
+
+统一模块定义(UMD)
 
 AMD and CommonJS are fantastic approaches, but what if we were to create a module that we wanted to work across all environments: AMD, CommonJS and the browser?
 
