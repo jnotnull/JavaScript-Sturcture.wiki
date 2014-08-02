@@ -434,9 +434,13 @@ Universal Module Definition (UMD)
 
 AMD and CommonJS are fantastic approaches, but what if we were to create a module that we wanted to work across all environments: AMD, CommonJS and the browser?
 
+AMD和CommonJS都不是非常完美的解决方案，因为我我们想创建一个可以运行于任何地方的模块。
+
 Initially, we did some if and else trickery to pass a function to each definition type based on what was available, we’d sniff out for AMD or CommonJS support and use it if it was there. This idea was then adapted and a universal solution began, dubbed “UMD”. It packages this if/else trickery for us and we just pass in a single function as reference to either module type that was supported, here’s one example from the project’s repository:
 
-(function (root, factory) {
+诚然，我们可以通过If else来判断当前哪个方案可用，如果支持AMD或者CommonJS，那就可以直接使用它，这个解决方案被称为UMD。UMD包装了If else分支，我们只要传入一个函数给它就可以了，下面是一个例子：
+
+    (function (root, factory) {
     if (typeof define === 'function' && define.amd) {
         // AMD. Register as an anonymous module.
         define(['b'], factory);
@@ -444,7 +448,7 @@ Initially, we did some if and else trickery to pass a function to each definitio
         // Browser globals
         root.amdWeb = factory(root.b);
     }
-}(this, function (b) {
+    }(this, function (b) {
     //use b in some fashion.
 
     // Just return a value to define the module export.
@@ -452,9 +456,12 @@ Initially, we did some if and else trickery to pass a function to each definitio
     // can return a function as the exported value.
     return {};
 }));
+
 Whoa! Lots happening here. We are passing in a function as the second argument to the IIFE block, which under a local variable name factory is dynamically assigned as AMD or globally to the browser. Yep, this doesn’t support CommonJS. We can, however, add that support (removing comments this time too):
 
-(function (root, factory) {
+哇！这里还差了东东。我们把一个函数传递给了IIFE风格的函数第二个参数factory，这个factory被设定在AMD和全局变量中。注意，这里不支持CommonJS，但是我们可以让它支持下：
+
+    (function (root, factory) {
     if (typeof define === 'function' && define.amd) {
         define(['b'], factory);
     } else if (typeof exports === 'object') {
@@ -462,12 +469,17 @@ Whoa! Lots happening here. We are passing in a function as the second argument t
     } else {
         root.amdWeb = factory(root.b);
     }
-}(this, function (b) {
+    }(this, function (b) {
     return {};
-}));
+    }));
+
 The magic line here is module.exports = factory which assigns our factory to CommonJS.
 
+这里巧妙的module.exports = factory这行代码，使用它可以支持CommonJS。
+
 Let’s wrap apollo in this UMD setup so it can be used in CommonJS environments, AMD and the browser! I’ll include the full apollo script, from the latest version on GitHub, so things will look a little more complex than what I covered above (some new features have been added but weren’t purposely included in the above examples):
+
+让我们把apollo填充到这个UMD结构中，这样它就可以不仅运行于CommonJS环境中，同时也可以运行于AMD和浏览器端。
 
 /*! apollo.js v1.7.0 | (c) 2014 @toddmotto | https://github.com/toddmotto/apollo */
 (function (root, factory) {
@@ -552,28 +564,53 @@ Let’s wrap apollo in this UMD setup so it can be used in CommonJS environments
   return apollo;
 
 });
+
 We’ve created, a packaged our module to work across many environments, this gives us huge flexibility when bringing new dependencies into our work - something a JavaScript library can’t provide us without breaking it into little functional pieces to begin with.
+
+我们已经创建了一个跨多个环境的模块，这对于项目中增加一个新特性到我们项目中就非常灵活-我们不需要分成好几块来分别支持一个功能。
 
 Testing
 
+测试
+
 Typically, our modules are accompanied by unit tests, small bite size tests that make it easy for other developers to join your project and submit pull requests for feature enhancements, it’s a lot less daunting as well than a huge library and working out their build system! Small modules are often rapidly updated whereas larger libraries can take time to implement new features and fix bugs.
+
+很明显，我们的模块是支持单元测试的，而且只需要很少的测试用例，这样开发者就能很容易的把它集成到项目中了，并做功能增强。和巨型库需要花好长时间去实现新特性和修复bug相比，小模块可以很快速的更新。
 
 Wrapping Up
 
+包装
+
 It was great to create our own module and know we’re supporting many developers across many development environments. This makes developing more maintainable, fun and we understand the tools we’re using a lot better. Modules are accompanied by documentation that we can get up to speed with fairly quickly and integrate into our work. If a module doesn’t suit, we could either find another one or write our own - something we couldn’t do as easily with a large library as a single dependency, we don’t want to tie ourselves into a single solution.
+
+我们自己创建我们自己的模块并且可以支持多个开发环境，这是一件很棒的事情。这是的开发更加可控、有趣，同时我们可以更加了解我们的工具，从而用的更好。模块都附有说明文档，我们可以很快的把它应用到我们的项目中。如果一个模块不可用，我们可以可以找个其他的模块，当然也可以自己写。我们最好不要直接依赖一个库。
 
 Bonus: ES6 Modules
 
+惊喜：ES6模块
+
 A nice note to finish on, wasn’t it great to see how JavaScript libraries had influenced native languages with things like class manipulation?A Well, with ES6 (the next generation of the JavaScript language), we’ve struck gold! We have native imports and exports!
 
+最后，一个可喜的结果就是，JS库已经影响了原生JS语言了，比如类管理。下一代JS语言ES6会支持import和export。
+
 Check it out, exporting a module:
+
+看下export代码：
 
 /// myModule.js
 function myModule () {
   // module content
 }
 export myModule;
+
+
 And importing:
 
+import代码：
+
 import {myModule} from ‘myModule’;
+
+
 You can read more on ES6 and the modules specification here.
+
+你可以点击这里读更懂关于ES6和模块化的说明。
