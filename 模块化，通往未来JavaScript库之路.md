@@ -27,11 +27,11 @@ classList已经出现有一段时间了，但是知道的人并不是很多，�
 
 在我们深入代码之前，我们先看下jQuery是如何给一个元素增加class的。
 
-$(elem).addClass(‘myclass’);
+    $(elem).addClass(‘myclass’);
 
 当这个代码被加载的时候，我们不在关心之前讨论的classList API，取而代之的是DOMTokenList对象，它存储了对应元素的className（空格隔开取值）。classList API提供了一些和DOMTokenList对象交互的方法，这和jQuery很像。下面是一个如果通过classListadd()增加class的例子：
 
-elem.classList.add(‘myclass’);
+    elem.classList.add(‘myclass’);
 
 从这里我们能学到什么呢？一个库如果能够融入一个语言的特性是一件非常棒的事情。这就是开放WEB平台的伟大，对于代码的处理，我们可以拥有自己的想法。
 
@@ -57,10 +57,10 @@ apollo.addClass(elem, ‘myclass’);
 
 让我们过下剩下的class操作方法：
 
-apollo.hasClass(elem, ‘myclass’);
-apollo.addClass(elem, ‘myclass’);
-apollo.removeClass(elem, ‘myclass’);
-apollo.toggleClass(elem, ‘myclass’);
+* apollo.hasClass(elem, ‘myclass’);
+* apollo.addClass(elem, ‘myclass’);
+* apollo.removeClass(elem, ‘myclass’);
+* apollo.toggleClass(elem, ‘myclass’);
 
 那我们从哪里开始呢？首先我们需要一个添加这些方法的对象。使用IIFE，我包装了一个对象apollo来创建我们的模块定义。
 
@@ -133,73 +133,73 @@ apollo.toggleClass(elem, ‘myclass’);
 
 下面是我想到的最简洁的实现了：
 
-function hasClass (elem, className) {
-    return new RegExp('(^|\\s)' + className + '(\\s|$)').test(elem.className);
-}
-
-function addClass (elem, className) {
-    if (!hasClass(elem, className)) {
-        elem.className += (elem.className ? ' ' : '') + className;
+    function hasClass (elem, className) {
+        return new RegExp('(^|\\s)' + className + '(\\s|$)').test(elem.className);
     }
-}
 
-function removeClass (elem, className) {
-    if (hasClass(elem, className)) {
-        elem.className = elem.className.replace(new RegExp('(^|\\s)*' + className + '(\\s|$)*', 'g'), '');
+    function addClass (elem, className) {
+        if (!hasClass(elem, className)) {
+            elem.className += (elem.className ? ' ' : '') + className;
+        }
     }
-}
 
-function toggleClass (elem, className) {
-    (hasClass(elem, className) ? removeClass : addClass)(elem, className);
-}
+    function removeClass (elem, className) {
+        if (hasClass(elem, className)) {
+            elem.className = elem.className.replace(new RegExp('(^|\\s)*' + className + '(\\s|$)*', 'g'), '');
+        }
+    }
+
+    function toggleClass (elem, className) {
+        (hasClass(elem, className) ? removeClass : addClass)(elem, className);
+    }
 
 现在让我们把这些集成到模块中，同时把浏览器兼容性代码也加进去：
 
-(function () {
+    (function () {
     
-    var apollo = {};
-    var hasClass, addClass, removeClass, toggleClass;
+        var apollo = {};
+        var hasClass, addClass, removeClass, toggleClass;
     
-    if ('classList' in document.documentElement) {
-        hasClass = function () {
-            return elem.classList.contains(className);
-        };
-        addClass = function (elem, className) {
-            elem.classList.add(className);
-        };
-        removeClass = function (elem, className) {
-            elem.classList.remove(className);
-        };
-        toggleClass = function (elem, className) {
-            elem.classList.toggle(className);
-        };
-    } else {
-        hasClass = function (elem, className) {
-            return new RegExp('(^|\\s)' + className + '(\\s|$)').test(elem.className);
-        };
-        addClass = function (elem, className) {
-            if (!hasClass(elem, className)) {
-                elem.className += (elem.className ? ' ' : '') + className;
-            }
-        };
-        removeClass = function (elem, className) {
-            if (hasClass(elem, className)) {
-                elem.className = elem.className.replace(new RegExp('(^|\\s)*' + className + '(\\s|$)*', 'g'), '');
-            }
-        };
-        toggleClass = function (elem, className) {
-            (hasClass(elem, className) ? removeClass : addClass)(elem, className);
-        };
-    }
+        if ('classList' in document.documentElement) {
+            hasClass = function () {
+                return elem.classList.contains(className);
+            };
+            addClass = function (elem, className) {
+                elem.classList.add(className);
+            };
+            removeClass = function (elem, className) {
+                elem.classList.remove(className);
+            };
+            toggleClass = function (elem, className) {
+                elem.classList.toggle(className);
+            };
+        } else {
+            hasClass = function (elem, className) {
+                return new RegExp('(^|\\s)' + className + '(\\s|$)').test(elem.className);
+            };
+            addClass = function (elem, className) {
+                if (!hasClass(elem, className)) {
+                    elem.className += (elem.className ? ' ' : '') + className;
+                }
+            };
+            removeClass = function (elem, className) {
+                if (hasClass(elem, className)) {
+                    elem.className = elem.className.replace(new RegExp('(^|\\s)*' + className + '(\\s|$)*', 'g'), '');
+                }
+            };
+            toggleClass = function (elem, className) {
+                (hasClass(elem, className) ? removeClass : addClass)(elem, className);
+            };
+        }
     
-    apollo.hasClass = hasClass;
-    apollo.addClass = addClass;
-    apollo.removeClass = removeClass;
-    apollo.toggleClass = toggleClass;
+        apollo.hasClass = hasClass;
+        apollo.addClass = addClass;
+        apollo.removeClass = removeClass;
+        apollo.toggleClass = toggleClass;
     
-    window.apollo = apollo;
+        window.apollo = apollo;
     
-})();
+    })();
 
 好，功能我们就谈到这里。apollo模块还有一些其他特性，比如一次可以增加多个class，如果你有兴趣你可以试下。
 
@@ -283,8 +283,8 @@ AMD使用了define方法，用来定义一个模块并导出对象。使用AMD�
 
 上面的代码我把它放在了someModele.js文件中。在其他地方只要引用它就可以使用它了，按照CommonJS的描述，我们只要调用require就可以了：
 
-// do something with `myModule`
-var myModule = require(‘someModule’);
+    // do something with `myModule`
+    var myModule = require(‘someModule’);
 
 如果你使用过Grunt或者Gulp，那么你可能会习惯这种模式了。
 
@@ -377,89 +377,89 @@ AMD和CommonJS都不是非常完美的解决方案，因为我我们想创建一
 
 让我们把apollo填充到这个UMD结构中，这样它就可以不仅运行于CommonJS环境中，同时也可以运行于AMD和浏览器端。
 
-/*! apollo.js v1.7.0 | (c) 2014 @toddmotto | https://github.com/toddmotto/apollo */
-(function (root, factory) {
-  if (typeof define === 'function' && define.amd) {
-    define(factory);
-  } else if (typeof exports === 'object') {
-    module.exports = factory;
-  } else {
-    root.apollo = factory();
-  }
-})(this, function () {
-
-  'use strict';
-
-  var apollo = {};
-
-  var hasClass, addClass, removeClass, toggleClass;
-
-  var forEach = function (items, fn) {
-    if (Object.prototype.toString.call(items) !== '[object Array]') {
-      items = items.split(' ');
-    }
-    for (var i = 0; i < items.length; i++) {
-      fn(items[i], i);
-    }
-  };
-
-  if ('classList' in document.documentElement) {
-    hasClass = function (elem, className) {
-      return elem.classList.contains(className);
-    };
-    addClass = function (elem, className) {
-      elem.classList.add(className);
-    };
-    removeClass = function (elem, className) {
-      elem.classList.remove(className);
-    };
-    toggleClass = function (elem, className) {
-      elem.classList.toggle(className);
-    };
-  } else {
-    hasClass = function (elem, className) {
-      return new RegExp('(^|\\s)' + className + '(\\s|$)').test(elem.className);
-    };
-    addClass = function (elem, className) {
-      if (!hasClass(elem, className)) {
-        elem.className += (elem.className ? ' ' : '') + className;
+    /*! apollo.js v1.7.0 | (c) 2014 @toddmotto | https://github.com/toddmotto/apollo */
+    (function (root, factory) {
+      if (typeof define === 'function' && define.amd) {
+        define(factory);
+      } else if (typeof exports === 'object') {
+        module.exports = factory;
+      } else {
+        root.apollo = factory();
       }
-    };
-    removeClass = function (elem, className) {
-      if (hasClass(elem, className)) {
-        elem.className = elem.className.replace(new RegExp('(^|\\s)*' + className + '(\\s|$)*', 'g'), '');
+    })(this, function () {
+
+      'use strict';
+
+      var apollo = {};
+
+      var hasClass, addClass, removeClass, toggleClass;
+
+      var forEach = function (items, fn) {
+        if (Object.prototype.toString.call(items) !== '[object Array]') {
+          items = items.split(' ');
+        }
+        for (var i = 0; i < items.length; i++) {
+          fn(items[i], i);
+        }
+      };
+
+      if ('classList' in document.documentElement) {
+        hasClass = function (elem, className) {
+          return elem.classList.contains(className);
+        };
+        addClass = function (elem, className) {
+          elem.classList.add(className);
+        };
+        removeClass = function (elem, className) {
+          elem.classList.remove(className);
+        };
+        toggleClass = function (elem, className) {
+          elem.classList.toggle(className);
+        };
+      } else {
+        hasClass = function (elem, className) {
+          return new RegExp('(^|\\s)' + className + '(\\s|$)').test(elem.className);
+        };
+        addClass = function (elem, className) {
+          if (!hasClass(elem, className)) {
+            elem.className += (elem.className ? ' ' : '') + className;
+          }
+        };
+        removeClass = function (elem, className) {
+          if (hasClass(elem, className)) {
+            elem.className = elem.className.replace(new RegExp('(^|\\s)*' + className + '(\\s|$)*', 'g'), '');
+          }
+        };
+        toggleClass = function (elem, className) {
+          (hasClass(elem, className) ? removeClass : addClass)(elem, className);
+        };
       }
-    };
-    toggleClass = function (elem, className) {
-      (hasClass(elem, className) ? removeClass : addClass)(elem, className);
-    };
-  }
 
-  apollo.hasClass = function (elem, className) {
-    return hasClass(elem, className);
-  };
+      apollo.hasClass = function (elem, className) {
+        return hasClass(elem, className);
+      };
 
-  apollo.addClass = function (elem, classes) {
-    forEach(classes, function (className) {
-      addClass(elem, className);
+      apollo.addClass = function (elem, classes) {
+        forEach(classes, function (className) {
+          addClass(elem, className);
+        });
+      };
+
+      apollo.removeClass = function (elem, classes) {
+        forEach(classes, function (className) {
+          removeClass(elem, className);
+        });
+      };
+
+      apollo.toggleClass = function (elem, classes) {
+        forEach(classes, function (className) {
+          toggleClass(elem, className);
+        });
+      };
+
+      return apollo;
+
     });
-  };
-
-  apollo.removeClass = function (elem, classes) {
-    forEach(classes, function (className) {
-      removeClass(elem, className);
-    });
-  };
-
-  apollo.toggleClass = function (elem, classes) {
-    forEach(classes, function (className) {
-      toggleClass(elem, className);
-    });
-  };
-
-  return apollo;
-
-});
 
 我们已经创建了一个跨多个环境的模块，这对于项目中增加一个新特性到我们项目中就非常灵活-我们不需要分成好几块来分别支持一个功能。
 
