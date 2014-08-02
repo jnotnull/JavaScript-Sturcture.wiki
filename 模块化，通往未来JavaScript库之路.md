@@ -1,8 +1,9 @@
+编辑：github
 原文：http://code.tutsplus.com/articles/modules-a-future-approach-to-javascript-libraries--cms-21800
 
 JavaScript libraries such as jQuery have been the go-to approach for writing JavaScript in the browser for nearly a decade. They’ve been a huge success and necessary intervention for what was once a browser land full of discrepancies and implementation issues. jQuery seamlessly glossed over browser bugs and quirks and made it a no brainer approach to getting things done, such as event handling, Ajax and DOM manipulation.
 
-JS库在过去的十年里已经发展到了顶峰，比如jQuery在浏览器端的贡献，它在处理浏览器兼容方面取得了非常巨大的成功，比如时间处理,Ajax和DOM操作。
+JS库在过去的十年里已经发展到了顶峰，像jQuery在浏览器端兼容方面取得了非常巨大的成功，比如事件处理,Ajax和DOM操作。
 
 At the time, jQuery solved all our problems, we include its almighty power and get to work straight away. It was, in a way, a black box that the browser “needed” to function properly.
 
@@ -22,11 +23,11 @@ A module is an encapsulated piece of functionality that does one thing only, and
 
 A module can come in many shapes and sizes, but the general purpose of them is to be imported into an environment and work out of the box. Generally, each module would have some basic developer documentation and installation process, as well as the environments it’s meant for (such as the browser, server).
 
-各个模块可能大小和样子都不同，但是它们有一个共同的目标，那就是可以组合到一起保证功能的运行。简而言之，每个模块都会有自己的逻辑实现，不论在客户端还是服务器端。
+各个模块可能大小和样子都不同，但是它们有一个共同的目标，那就是可以组合到一起保证功能的运行。简而言之，运行在一起的每个模块都会有自己的逻辑实现，不论在客户端还是服务器端。
 
 These modules then become project dependencies, and the dependencies become easy to manage. The days of dropping in a huge library are slowly fading away, large libraries don’t offer as much flexibility or power. Libraries such as jQuery have recognised this too, which is fantastic - they’ve a tool online which lets you download only the things you need.
 
-这样这些模块之间就会形成依赖，但是这些依赖却变得更加容易管理。沉浸在巨型库的日子正在慢慢褪去，因为它不够灵活。像jQuery这类的库已经意识到了这点，他们提供了一个在线工具可以让你只下载自己需要的部分。
+这样这些模块之间就会形成依赖，而这些依赖还是很容易管理的。沉浸在巨型库的日子正在慢慢褪去，因为它不够灵活。像jQuery这类的库已经意识到了这点，他们提供了一个在线工具可以让你只下载自己需要的部分。
 
 Modern APIs are a huge booster for module inspiration, now that browser implementations have drastically improved, we can start to create small utility modules to help us do our most common tasks.
 
@@ -49,6 +50,7 @@ The classList API has been around a few years now, but not many developers know 
 classList已经出现有一段时间了，但是知道的人并不是很多，这就启发我去创建一个模块来封装这个API。
 
 Before we dive into the code, let’s look at what jQuery brought to the scene for adding a class to an element:
+
 在我们深入代码之前，我们先看下jQuery是如何给一个元素增加class的。
 
 $(elem).addClass(‘myclass’);
@@ -61,7 +63,7 @@ elem.classList.add(‘myclass’);
 
 What can we learn from this? A library feature making its way into a language is a pretty big deal (or at least inspiring it). This is what is so great about the open web platform, we can all have some insight as to how things progress.
 
-从这里我们能学到什么呢？一个库的特性如果能够融入到一个语言中是一个非常棒的事情。这就是开放WEB平台的伟大，对于代码的处理，我们可以拥有自己的想法。
+从这里我们能学到什么呢？一个库如果能够融入一个语言的特性是一件非常棒的事情。这就是开放WEB平台的伟大，对于代码的处理，我们可以拥有自己的想法。
 
 So, what next? We know about modules, and we kind of like the classList API, but unfortunately, not all browsers support it yet. We could write a fallback, though. Sounds like a good idea for a module that uses classList when supported or automatic fallbacks if not.
 
@@ -95,7 +97,7 @@ apollo.addClass(elem, ‘myclass’);
 
 A good class manipulation module should contain hasClass, addClass, removeClass and toggleClass methods. All these methods will ride off the “apollo” namespace.
 
-一个号的class操作模块应该包含 hasClass, addClass, removeClass 和 toggleClass方法。这些方法都是在apollo命名空间下。
+一个好的class操作模块应该包含 hasClass, addClass, removeClass 和 toggleClass方法，这些方法都是在apollo命名空间下。
 
 Looking closely at the above “addClass” method, you can see I pass in the element as the first argument. Unlike jQuery, which is a huge custom Object which you’re bound into, this module will accept a DOM element, how it’s fed that element is up to the developer, native methods or a selector module. The second argument is a simple String value, any class name you like.
 
@@ -112,7 +114,7 @@ apollo.toggleClass(elem, ‘myclass’);
 
 So where do we begin? First, we need an Object to add our methods to, and some function closure to house any internal workings/variables/methods. Using an immediate-invoked function expression (IIFE), I wrap an Object named apollo (and some methods containing classList abstractions) to create our module definition.
 
-那我们从那里开始呢？首先我们需要一个添加我们方法的对象，一些掌控内部运行变量或者方法的函数闭包。使用IIFE，我包装了一个对象apollo来创建我们的模块定义。
+那我们从哪里开始呢？首先我们需要一个添加这些方法的对象。使用IIFE，我包装了一个对象apollo来创建我们的模块定义。
 
     (function () {
     
@@ -263,11 +265,9 @@ Let’s integrate them into the module, adding the else part for non-supporting 
     
 })();
 
-A working jsFiddle of what we’ve done so far.
-
 Let’s leave it there, the concept has been delivered. The apollo module has a few more features such as adding multiple classes at once, you can check that here, if interested.
 
-好，功能我们就谈到这里。apollo模块还有一些其他功能，比如一次可以增加多个class，如果你有兴趣你可以试下。
+好，功能我们就谈到这里。apollo模块还有一些其他特性，比如一次可以增加多个class，如果你有兴趣你可以试下。
 
 So, what have we done? Built an encapsulated piece of functionality dedicated to doing one thing, and one thing well. The module is very simple to read through and understand, and changes can be easily made and validated alongside unit tests. We also have the ability to pull in apollo for projects where we don’t need jQuery and its huge offering, and the tiny apollo module will suffice.
 
@@ -291,7 +291,7 @@ AMD
 
 Asynchronous Module Definition (usually referred to as AMD) is a JavaScript API for defining modules to be asynchronously loaded, these typically run in the browser as synchronous loading incurs performance costs as well as usability, debugging, and cross-domain access problems. AMD can aid development, keeping JavaScript modules encapsulated in many different files.
 
-异步模块定义（AMD）是一个用来定义异步加载模块的JS API，它一般用于浏览器端因为在调试和跨域访问中需要异步加载。AMD可以再开发阶段把各个模块分散在各个不同的文件中。
+异步模块定义（AMD）是一个用来定义异步加载模块的JS API，它一般用于浏览器端因为在调试和跨域访问中需要异步加载。AMD可以在开发阶段把各个模块分散在各个不同的文件中。
 
 AMD uses a function called define, which defines a module itself and any export Objects. Using AMD, we can also refer to any dependencies to import other modules. A quick example taken from the AMD GitHub project:
 
@@ -438,7 +438,7 @@ AMD和CommonJS都不是非常完美的解决方案，因为我我们想创建一
 
 Initially, we did some if and else trickery to pass a function to each definition type based on what was available, we’d sniff out for AMD or CommonJS support and use it if it was there. This idea was then adapted and a universal solution began, dubbed “UMD”. It packages this if/else trickery for us and we just pass in a single function as reference to either module type that was supported, here’s one example from the project’s repository:
 
-诚然，我们可以通过If else来判断当前哪个方案可用，如果支持AMD或者CommonJS，那就可以直接使用它，这个解决方案被称为UMD。UMD包装了If else分支，我们只要传入一个函数给它就可以了，下面是一个例子：
+不错，我们可以通过If else来判断当前哪个方案可用，如果支持AMD或者CommonJS，那就可以直接使用它，这个解决方案被称为UMD。UMD包装了If else分支，我们只要传入一个函数给它就可以了，下面是一个例子：
 
     (function (root, factory) {
     if (typeof define === 'function' && define.amd) {
@@ -583,7 +583,7 @@ Wrapping Up
 
 It was great to create our own module and know we’re supporting many developers across many development environments. This makes developing more maintainable, fun and we understand the tools we’re using a lot better. Modules are accompanied by documentation that we can get up to speed with fairly quickly and integrate into our work. If a module doesn’t suit, we could either find another one or write our own - something we couldn’t do as easily with a large library as a single dependency, we don’t want to tie ourselves into a single solution.
 
-我们自己创建我们自己的模块并且可以支持多个开发环境，这是一件很棒的事情。这是的开发更加可控、有趣，同时我们可以更加了解我们的工具，从而用的更好。模块都附有说明文档，我们可以很快的把它应用到我们的项目中。如果一个模块不可用，我们可以可以找个其他的模块，当然也可以自己写。我们最好不要直接依赖一个库。
+我们自己创建我们自己的模块并且可以支持多个开发环境，这是一件很棒的事情。这是的开发更加可控、有趣，同时我们可以更加了解我们的工具，从而用的更好。模块都附有说明文档，我们可以很快的把它应用到我们的项目中。如果一个模块不可用，我们可以可以找个其他的模块，当然也可以自己写。我们最好不要直接依赖一个巨型库。
 
 Bonus: ES6 Modules
 
