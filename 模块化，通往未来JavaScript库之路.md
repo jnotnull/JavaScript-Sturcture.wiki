@@ -1,5 +1,5 @@
-编辑：github
-原文：http://code.tutsplus.com/articles/modules-a-future-approach-to-javascript-libraries--cms-21800
+编辑：[github](http://code.tutsplus.com/articles/modules-a-future-approach-to-javascript-libraries--cms-21800)
+原文：[Modules, a Future Approach to JavaScript Libraries](http://code.tutsplus.com/articles/modules-a-future-approach-to-javascript-libraries--cms-21800)
 
 JS库在过去的十年里已经发展到了顶峰，像jQuery在浏览器端兼容方面取得了非常巨大的成功，比如事件处理,Ajax和DOM操作。
 
