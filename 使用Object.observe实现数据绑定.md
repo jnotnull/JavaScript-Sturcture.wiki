@@ -4,9 +4,15 @@ Data binding with Object.observe
 
 Two-way data binding greatly simplifies writing views in web applications. Unfortunately until browsers support model-driven views the binding has to be managed by a library.
 
+双向数据绑定极大的简化了web应用中view层的编写，但是不幸的是，直到现在，依然需要通过第三方库才能实现模型驱动试图。
+
 Backbone.js wraps the model adding change notification mechanism that can be used by views to update DOM elements. Angular uses plain JavaScript objects as a model and detects changes periodically during the special digest cycle.
 
+Backbone.js对model增加了一层变化通知机制的包装，这样就可以在view层去改变DOM元素。Angular使用了一个纯JS对象作为model，然后在digest阶段定期的去检查该model是否有变化。
+
 The Object.observe function makes writing data-binding code easier. This function planned for ES7 adds listeners to plain objects which are notified when the property value changes. The notifications are delivered asynchronously and in batches. Because of that and the fact that this function is implemented natively checking for changes using Object.observe may be up to 40 times faster than the dirty checking used in Angular.js.
+
+Object.observe方法使得编写数据绑定更加容易。该方法会在ES7中被添加进来，它的实现原理就是对纯JS对象增加一个监听，当对象的属性取值发生变化时候会进行通知。
 
 The code in this article uses the Object.observe to implement a simple two-way data binding in about 100 lines of code.
 
