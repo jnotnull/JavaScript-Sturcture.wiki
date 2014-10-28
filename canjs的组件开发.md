@@ -36,6 +36,7 @@ canjs中的map是一个可观察对象，支持对map中的属性变化的监视
     }
 
 通过定义map，我们可以封装一个简单的分页对象中的涉及到的几个属性：记录游标、每页记录数和总页数。
+
 `var Paginate = can.Map.extend({`
   `count: Infinity,`
   `offset: 0,`
