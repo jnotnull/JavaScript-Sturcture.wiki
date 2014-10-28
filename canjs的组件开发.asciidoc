@@ -58,3 +58,5 @@ canjs中的map是一个可观察对象，支持对map中的属性变化的监视
         return newCount < 0 ? 0 : newCount;
       }
     });
+# 2、定义模板
+Mustache的模板引入机制和React非常类似，使用如下方式即可：
