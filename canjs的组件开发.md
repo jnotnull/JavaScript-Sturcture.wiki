@@ -33,4 +33,6 @@
         setOffset: function (newOffset) {
             return newOffset < 0 ?0 :Math.min(newOffset, !isNaN(this.count - 1) ? this.count - 1 : Infinity);
         }
-  },
+    }
+
+    通过定义map，我们可以封装一个简单的分页对象中的涉及到的几个属性：记录游标、每页记录数和总页数。
