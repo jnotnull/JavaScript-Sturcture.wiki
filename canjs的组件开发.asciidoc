@@ -62,3 +62,19 @@ canjs中的map是一个可观察对象，支持对map中的属性变化的监视
 # 3、定义模板
 
 Mustache的模板引入机制和React非常类似，使用如下方式即可：
+
+    <div id='out'></div>
+	<script id="appMustache" type='text/mustache'>
+	  <app>
+		<grid deferredData='websitesDeferred'>
+		  {{#each items}}
+			<tr>
+			  <td width='40%'>{{name}}</td>
+			  <td width='70%'>{{url}}</td>
+			</tr>
+		  {{/each}}
+		</grid>
+		<next-prev paginate='paginate'></next-prev>
+		<page-count page='paginate.page' count='paginate.pageCount'></page-count>
+	  </app>
+	</script>
