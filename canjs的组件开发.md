@@ -238,3 +238,31 @@ $("#out").html(can.view("appMustache", {}))为入口，通过can.view("appMustac
 	</grid>
 
 另外可以看到events中有个内置的init方法可以实现初始化。`"{scope} deferreddata": "A"`则是通过查找deferreddata后实现绑定A方法。在执行scope.attr('items').replace(items);后会触发`{items} change`绑定的事件。
+
+5、测试验证
+canjs的model中提供了5个方法来CRUD操作， 分别是findAll, findOne, create, update 和 destroy。这里我们使用findAll
+
+	var Website = can.Model.extend({
+	  findAll: "/websites"
+	}, {});
+
+fixture可以拦截ajax请求，而且可以返回数据。我们要做的首先是构造数据：
+
+	var websites = [{id:1,name:"CanJS",url:"http://canjs.us"},{id: 2,name:"jQuery++",url:"http://jquerypp.com"},
+				  {id:3,name:"JavaScriptMVC",url:"http://javascriptmvc.com"},{id: 4,name:"Bitovi",url:"http://bitovi.com"},
+				  {id:5,name:"FuncUnit",url:"http://funcunit.com"},{id: 6,name:"StealJS",url:"http://stealjs.com"},
+				  {id:7,name:"jQuery",url:"http://jquery.com"},{id: 8,name:"Mootools",url:"http://mootools.com"},
+				  {id:9,name:"Dojo",url:"http://dojo.com"},{id: 10,name:"YUI",url:"http://yui.com"},
+				  {id:11,name:"DoneJS",url:"http://donejs.com"},{id: 12,name:"Mindjet Connect",url:"http://connect.mindjet.com"},
+				  {id:13,name:"JSFiddle",url:"http://jsfiddle.net"},{id: 14,name:"Zepto",url:"http://zepto.com"},
+				  {id:15,name:"Spill",url:"http://spill.com"},{id: 16,name:"Github",url:"http://github.com"}];
+				  
+	can.fixture("/websites", function (request) {
+	  var start = request.data.offset || 0,
+		  end = start + (request.data.limit || websites.length);
+	  return {
+		count: websites.length,
+		data: websites.slice(start, end)
+	  };
+	});
+
