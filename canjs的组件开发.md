@@ -70,8 +70,12 @@ canjs中的map是一个可观察对象，支持对map中的属性变化的监视
 			newVal = props[prop];
 			this._set(prop, newVal, true);
 		}
-
 	}
+
+然后绑定了onchange事件：
+
+    // `batchTrigger` change events.
+    this.bind('change', can.proxy(this._changes, this));
 
 # 3、定义模板
 
@@ -135,7 +139,18 @@ $("#out").html(can.view("appMustache", {}))为入口，通过can.view("appMustac
 		  {{/each}}
 		</grid>
 		<next-prev paginate='paginate'></next-prev>
-		<page-count pageA='paginate.page' countA='paginate.pageCount'></page-count>
+		<page-count page='paginate.page' count='paginate.pageCount'></page-count>
 	  </app>
 	</script>    
+
+模板解析的时候，会读取标签的属性值，到对应的组件中去查找取值。比如page-count下的page，则会到paginate下面查找到page，如果发现属性取值是方法，则会运行该方法以获得返回值。
+
+	page: function (newVal) {
+		if (newVal === undefined) {
+		  return Math.floor(this.attr('offset') / this.attr('limit')) + 1;
+		} else {
+		  this.attr('offset', (parseInt(newVal, 10) - 1) * this.attr('limit'));
+		}
+	  }
+如果newVal没有传入，则表示读取，如果传入，则表示是设定取值。
 
