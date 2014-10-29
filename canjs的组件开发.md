@@ -71,6 +71,7 @@ Mustache的模板引入机制和React非常类似，使用如下方式即可：
 		
 	  </app>
 	</script>
+
 	<script type='text/javascript'> 
 	steal("can/util", "can/component", "can/map/setter", "can/util/fixture",
 	  "can/model", function (can) {
@@ -78,4 +79,6 @@ Mustache的模板引入机制和React非常类似，使用如下方式即可：
 	  $("#out").html(can.view("appMustache", {}))
 
 	});
+
+$("#out").html(can.view("appMustache", {}))为入口，通过can.view("appMustache", {})会启动解析。canjs的解析器位于parser.js文件中，对于mustache的解析工作会委托给mustache.js。解析的原理就是把当前的模板按照逻辑拆分成数组后，然后替换里面的变量、块之后重新组装输出。
 
