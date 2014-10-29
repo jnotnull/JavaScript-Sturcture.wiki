@@ -270,3 +270,5 @@ fixture可以拦截ajax请求，而且可以返回数据。我们要做的首先
 		data: websites.slice(start, end)
 	  };
 	});
+
+例子的最终效果请参见：[http://canjs.com/docs/can.Component.html#section_Examples](http://canjs.com/docs/can.Component.html#section_Examples)
