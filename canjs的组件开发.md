@@ -68,15 +68,14 @@ Mustache的模板引入机制和React非常类似，使用如下方式即可：
     <div id='out'></div>
 	<script id="appMustache" type='text/mustache'>
 	  <app>
-		<grid deferredData='websitesDeferred'>
-		  {{#each items}}
-			<tr>
-			  <td width='40%'>{{name}}</td>
-			  <td width='70%'>{{url}}</td>
-			</tr>
-		  {{/each}}
-		</grid>
-		<next-prev paginate='paginate'></next-prev>
-		<page-count page='paginate.page' count='paginate.pageCount'></page-count>
+		
 	  </app>
 	</script>
+	<script type='text/javascript'> 
+	steal("can/util", "can/component", "can/map/setter", "can/util/fixture",
+	  "can/model", function (can) {
+	  
+	  $("#out").html(can.view("appMustache", {}))
+
+	});
+
