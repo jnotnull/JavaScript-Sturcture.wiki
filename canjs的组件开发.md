@@ -188,3 +188,39 @@ $("#out").html(can.view("appMustache", {}))为入口，通过can.view("appMustac
 		  'class="next {{#paginate.canNext}}enabled{{/paginate.canNext}}" can-click="paginate.next">>></a>'
 	});
 
+这里注意到{{#paginate.canPrev}}enabled{{/paginate.canPrev}}，它是一个判断逻辑，{{#}}开始，{{/}}结束，can-click绑定了paginate的prev和next方法。
+
+下面我们再看下最重要的组件实现grid：
+
+	can.Component.extend({
+	  tag: "grid",
+	  scope: {
+		items: [],
+		waiting: true
+	  },
+	  template: "<table><tbody><content></content></tbody></table>",
+	  events: {
+		init: function () {debugger;
+		  this.A();
+		},
+		"{scope} deferreddata": "A",
+		A: function () {debugger;
+		  var deferred = this.scope.attr('deferreddata'),
+			scope = this.scope,
+			el = this.element;
+		  if (can.isDeferred(deferred)) {
+			this.scope.attr("waiting", true);
+			this.element.find('tbody').css('opacity', 0.5);
+			deferred.then(function (items) {
+			  scope.attr('items').replace(items);
+			});
+		  } else {
+			scope.attr('items').attr(deferred, true);
+		  }
+		},
+		"{items} change": function () {debugger;
+		  this.scope.attr("waiting", false);
+		  this.element.find('tbody').css('opacity', 1);
+		}
+	  }
+	});
