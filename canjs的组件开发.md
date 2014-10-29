@@ -177,6 +177,14 @@ $("#out").html(can.view("appMustache", {}))为入口，通过can.view("appMustac
 可以看到这里还有一个模板template。那这个模板template和上面定义的模板`<page-count page='paginate.page' count='paginate.pageCount'></page-count>`是啥关系呢。对了，template的内容会嵌套在page-count标签的内部，形成这样：
 `<page-count page='paginate.page' count='paginate.pageCount'>Page <span>{{page}}</span> of <span>{{count}}</span>.</page-count>`,暂时不知道是否还有其他嵌套方式。
 
+定义了页数展示信息组件后，我们再定义一个前进后退按钮来查看分页：
 
-
+	can.Component.extend({
+	  tag: "next-prev",
+	  template: 
+		'<a href="javascript://"' + 
+		  'class="prev {{#paginate.canPrev}}enabled{{/paginate.canPrev}}" can-click="paginate.prev"><<</a>' + 
+		'<a href="javascript://"' + 
+		  'class="next {{#paginate.canNext}}enabled{{/paginate.canNext}}" can-click="paginate.next">>></a>'
+	});
 
