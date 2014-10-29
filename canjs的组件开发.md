@@ -174,7 +174,7 @@ $("#out").html(can.view("appMustache", {}))为入口，通过can.view("appMustac
 	  template: 'Page <span>{{page}}</span> of <span>{{countA}}</span>.'
 	});
 
-可以看到这里还有一个模板template。那这个默认和上面定义的模板<page-count page='paginate.page' count='paginate.pageCount'></page-count>是啥关系呢。对了，template的内容会嵌套在page-count标签的内部，形成这样：
-<page-count page='paginate.page' count='paginate.pageCount'>Page <span>{{page}}</span> of <span>{{countA}}</span>.</page-count>
+可以看到这里还有一个模板template。那这个默认和上面定义的模板`<page-count page='paginate.page' count='paginate.pageCount'></page-count>`是啥关系呢。对了，template的内容会嵌套在page-count标签的内部，形成这样：
+`<page-count page='paginate.page' count='paginate.pageCount'>Page <span>{{page}}</span> of <span>{{countA}}</span>.</page-count>`
 
 
