@@ -224,7 +224,7 @@ $("#out").html(can.view("appMustache", {}))为入口，通过can.view("appMustac
 	  }
 	});
 
-首先看下template属性，里面有个比较特殊的标签是<content></content>，使用这个标签可以实现中间嵌套，嵌套的效果就是：
+首先看下template属性，里面有个比较特殊的标签是`<content></content>`，使用这个标签可以实现中间嵌套，嵌套的效果就是：
 
 	<grid deferredData='websitesDeferred'>
          <table><tbody>
@@ -237,4 +237,4 @@ $("#out").html(can.view("appMustache", {}))为入口，通过can.view("appMustac
          </tbody></table>
 	</grid>
 
-另外可以看到events中有个内置的init方法可以实现初始化。"{scope} deferreddata": "A"则是通过查找deferreddata后实现绑定A方法。在执行scope.attr('items').replace(items);后会触发{items} change绑定的事件。
+另外可以看到events中有个内置的init方法可以实现初始化。`"{scope} deferreddata": "A"`则是通过查找deferreddata后实现绑定A方法。在执行scope.attr('items').replace(items);后会触发`{items} change`绑定的事件。
