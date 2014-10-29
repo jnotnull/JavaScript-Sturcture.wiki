@@ -204,10 +204,9 @@ $("#out").html(can.view("appMustache", {}))为入口，通过can.view("appMustac
 		  this.A();
 		},
 		"{scope} deferreddata": "A",
-		A: function () {debugger;
+		A: function () {
 		  var deferred = this.scope.attr('deferreddata'),
-			scope = this.scope,
-			el = this.element;
+			scope = this.scope;
 		  if (can.isDeferred(deferred)) {
 			this.scope.attr("waiting", true);
 			this.element.find('tbody').css('opacity', 0.5);
@@ -218,9 +217,24 @@ $("#out").html(can.view("appMustache", {}))为入口，通过can.view("appMustac
 			scope.attr('items').attr(deferred, true);
 		  }
 		},
-		"{items} change": function () {debugger;
+		"{items} change": function () {
 		  this.scope.attr("waiting", false);
 		  this.element.find('tbody').css('opacity', 1);
 		}
 	  }
 	});
+
+首先看下template属性，里面有个比较特殊的标签是<content></content>，使用这个标签可以实现中间嵌套，嵌套的效果就是：
+
+	<grid deferredData='websitesDeferred'>
+         <table><tbody>
+	  {{#each items}}
+		<tr>
+		  <td width='40%'>{{name}}</td>
+		  <td width='70%'>{{url}}</td>
+		</tr>
+	  {{/each}}
+         </tbody></table>
+	</grid>
+
+另外可以看到events中有个内置的init方法可以实现初始化。"{scope} deferreddata": "A"则是通过查找deferreddata后实现绑定A方法。在执行scope.attr('items').replace(items);后会触发{items} change绑定的事件。
