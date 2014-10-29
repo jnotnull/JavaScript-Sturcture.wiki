@@ -239,7 +239,8 @@ $("#out").html(can.view("appMustache", {}))为入口，通过can.view("appMustac
 
 另外可以看到events中有个内置的init方法可以实现初始化。`"{scope} deferreddata": "A"`则是通过查找deferreddata后实现绑定A方法。在执行scope.attr('items').replace(items);后会触发`{items} change`绑定的事件。
 
-5、测试验证
+# 5、测试验证
+
 canjs的model中提供了5个方法来CRUD操作， 分别是findAll, findOne, create, update 和 destroy。这里我们使用findAll
 
 	var Website = can.Model.extend({
