@@ -26,7 +26,7 @@
 
 关于Mustache的详细说明可以参考下：[http://canjs.com/guides/Mustache.html](http://canjs.com/guides/Mustache.html)
 
-# 2、定义map
+# 2、定义Map
 canjs中的map是一个可观察对象，支持对map中的属性变化的监视。如果一个属性使用attr来设置取值，而这个取值和之前的不一样，则会触发事件名称为change的事件和名称为属性的事件。同时map中的属性支持set和get方法，以自己定义规则来触发取值变化：
 
     can.Map.extend({
