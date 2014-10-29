@@ -152,5 +152,17 @@ $("#out").html(can.view("appMustache", {}))为入口，通过can.view("appMustac
 		  this.attr('offset', (parseInt(newVal, 10) - 1) * this.attr('limit'));
 		}
 	  }
-如果newVal没有传入，则表示读取，如果传入，则表示是设定取值。
+如果newVal没有传入，则表示读取，如果传入，则表示是设定取值。结束后如果发现有依赖，则会进行数据绑定：
+
+    // We don't need to listen to the compute `change` if it doesn't have any dependencies
+					if (!compute.hasDependencies) {
+						compute.unbind("change", handler);
+					} else {
+						// Make sure we unbind (there's faster ways of doing this)
+						can.bind.call(el, "removed", function () {
+							compute.unbind("change", handler);
+						});
+						// Setup the two-way binding
+						twoWayBindings[name] = computeData;
+					}
 
