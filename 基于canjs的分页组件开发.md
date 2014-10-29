@@ -243,7 +243,23 @@ $("#out").html(can.view("appMustache", {}))为入口，通过can.view("appMustac
 
 另外可以看到events中有个内置的init方法可以实现初始化。`"{scope} deferreddata": "A"`则是通过查找deferreddata后实现绑定A方法。在执行scope.attr('items').replace(items);后会触发`{items} change`绑定的事件。
 
-# 5、测试验证
+# 5、再谈可观察对象Map
+
+现在再来回头说下Map。当前当我们点击下一页分页的按钮时候会触发如下函数：can-click="paginate.next"，它会执行paginate的next方法，从而对Offset重新设定取值：this.attr('offset', this.offset + this.limit);。前面已经说过，使用attr会触发其他使用到这个属性的方法执行。
+
+在文件解析阶段，canjs会把读取该属性取值的关联方法当成事件都绑定到这个属性的事件下面，如offset属性，关联它的事件有：canNext、canPrev和page三个，那在this.__bindEvents.offset下面将会有这三个事件；当offset的取值发生变化时候，可以使用compute.js中的如下方法匹配到关联的属性下面的事件，然后逐个执行：
+
+	if (typeof prev[reads[i]] === 'function' && prev.constructor.prototype[reads[i]] === prev[reads[i]]) {
+						// call that method
+						if (options.returnObserveMethods) {
+							**cur = cur[reads[i]];**
+						} else if (reads[i] === 'constructor' && prev instanceof can.Construct) {
+							cur = prev[reads[i]];
+						} else {
+							cur = prev[reads[i]].apply(prev, options.args || []);
+						}
+
+# 6、测试验证
 
 canjs的model中提供了5个方法来CRUD操作， 分别是findAll, findOne, create, update 和 destroy。这里我们使用findAll
 
