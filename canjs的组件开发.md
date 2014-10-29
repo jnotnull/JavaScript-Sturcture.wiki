@@ -83,7 +83,7 @@ Mustache的模板引入机制和React非常类似，使用如下方式即可：
 $("#out").html(can.view("appMustache", {}))为入口，通过can.view("appMustache", {})会启动解析。canjs的解析器位于parser.js文件中，对于mustache的解析工作会委托给mustache.js。解析的原理就是把当前的模板按照逻辑拆分成数组后，然后替换里面的变量、块之后重新组装。
 
 #4、定义组件
-对于下面的app标签，我们定义一个app组件
+对于下面的app标签，我们定义一个app组件。
 
 	can.Component.extend({
 	  tag: "app",
@@ -92,7 +92,7 @@ $("#out").html(can.view("appMustache", {}))为入口，通过can.view("appMustac
 		  paginate: new Paginate({
 			limit: 5
 		  }),
-		  websitesDeferred: function () {debugger;
+		  websitesDeferred: function () {
 			var params = {
 			  limit: this.attr('paginate.limit'),
 			  offset: this.attr('paginate.offset')
@@ -109,3 +109,5 @@ $("#out").html(can.view("appMustache", {}))为入口，通过can.view("appMustac
 		}
 	  }
 	});
+
+这个组件比较简单，定义了两个属性，第一个就是对应的tag，取值为app，另一个就是scope。正如angularjs中的scope是试图和模型间的连接剂一样，canjs的scope也充当了类似的角色。scope中返回的属性都对应在试图的模板中
