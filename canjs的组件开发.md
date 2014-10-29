@@ -143,7 +143,7 @@ $("#out").html(can.view("appMustache", {}))为入口，通过can.view("appMustac
 	  </app>
 	</script>    
 
-模板解析的时候，会读取标签的属性值，到对应的组件中去查找取值。比如page-count下的page，则会到paginate下面查找到page，如果发现属性取值是方法，则会运行该方法以获得返回值。
+模板解析的时候，会读取标签的属性值，到对应的组件中去查找取值。比如page-count下的page，则会到paginate下面查找到page，如果发现属性取值是方法，则会运行该方法以获得返回值。另外要注意的是，page-count标签中的page属性对应paginate中的page属性，所以务必保持一致。
 
 	page: function (newVal) {
 		if (newVal === undefined) {
@@ -155,14 +155,26 @@ $("#out").html(can.view("appMustache", {}))为入口，通过can.view("appMustac
 如果newVal没有传入，则表示读取，如果传入，则表示是设定取值。结束后如果发现有依赖，则会进行数据绑定：
 
     // We don't need to listen to the compute `change` if it doesn't have any dependencies
-					if (!compute.hasDependencies) {
-						compute.unbind("change", handler);
-					} else {
-						// Make sure we unbind (there's faster ways of doing this)
-						can.bind.call(el, "removed", function () {
-							compute.unbind("change", handler);
-						});
-						// Setup the two-way binding
-						twoWayBindings[name] = computeData;
-					}
+    if (!compute.hasDependencies) {
+        compute.unbind("change", handler);
+    } else {
+        // Make sure we unbind (there's faster ways of doing this)
+	can.bind.call(el, "removed", function () {
+	    compute.unbind("change", handler);
+	});
+	// Setup the two-way binding
+	twoWayBindings[name] = computeData;
+    }
+看最后一行代码twoWayBindings[name] = computeData;关于数据绑定我们在后面会详细论述，这里暂且跳过。
+
+上面的模板中我们看到了page-count标签，我们写一个对一个的组件，如下代码：
+
+	can.Component.extend({
+	  tag: "page-count",
+	  template: 'Page <span>{{page}}</span> of <span>{{countA}}</span>.'
+	});
+
+可以看到这里还有一个模板template。那这个默认和上面定义的模板<page-count page='paginate.page' count='paginate.pageCount'></page-count>是啥关系呢。对了，template的内容会嵌套在page-count标签的内部，形成这样：
+<page-count page='paginate.page' count='paginate.pageCount'>Page <span>{{page}}</span> of <span>{{countA}}</span>.</page-count>
+
 
