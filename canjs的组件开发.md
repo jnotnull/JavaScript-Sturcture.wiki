@@ -61,6 +61,18 @@ canjs中的map是一个可观察对象，支持对map中的属性变化的监视
       }
     });
 
+初始化时候，map自己会调用set方法去注入各个默认值。如下是map中的_attrs的部分源码：
+
+	// Add remaining props.
+	for (prop in props) {
+		// Ignore _cid.
+		if (prop !== "_cid") {
+			newVal = props[prop];
+			this._set(prop, newVal, true);
+		}
+
+	}
+
 # 3、定义模板
 
 Mustache的模板引入机制和React非常类似，使用如下方式即可：
@@ -110,4 +122,20 @@ $("#out").html(can.view("appMustache", {}))为入口，通过can.view("appMustac
 	  }
 	});
 
-这个组件比较简单，定义了两个属性，第一个就是对应的tag，取值为app，另一个就是scope。正如angularjs中的scope是试图和模型间的连接剂一样，canjs的scope也充当了类似的角色。scope中返回的属性都对应在试图的模板中
+这个组件比较简单，定义了两个属性，第一个就是对应的tag，取值为app，另一个就是scope。正如angularjs中的scope是试图和模型间的连接剂一样，canjs的scope也充当了类似的角色，scope中返回的属性都对应在试图的模板中。为了表现数据，我们定义如下模板：
+
+	<script id="appMustache" type='text/mustache'>
+	  <app>
+		<grid deferredData='websitesDeferred'>
+		  {{#each items}}
+			<tr>
+			  <td width='40%'>{{name}}</td>
+			  <td width='70%'>{{url}}</td>
+			</tr>
+		  {{/each}}
+		</grid>
+		<next-prev paginate='paginate'></next-prev>
+		<page-count pageA='paginate.page' countA='paginate.pageCount'></page-count>
+	  </app>
+	</script>    
+
