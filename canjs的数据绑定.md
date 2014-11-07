@@ -72,3 +72,41 @@
 从注释中得知：`{value} change`触发的是数据绑定，如果数据发生变化，会反应到页面上。`change`触发的是页面反向绑定，如果页面元素发生变化，会反应到数据上。对于Control来说，里面可以内置一个`init`方法用于初始化。
 
 另外该文件中还有针对radiobox/checkbox、select等的数据绑定，原理上和这也是一样的。
+
+下面我们看一个双向绑定的例子：
+
+	<!DOCTYPE html>
+	<html lang="en">
+	<head>
+		<title>two way bind demo</title>
+	</head>
+	<body>
+	<div id='out'></div>
+	<script src="../../../lib/steal/steal.js"></script>
+	<script>
+	steal("can/view/bindings",function(){
+			
+	var HyperLoop = can.Map.extend({
+	  travelTime: function(){debugger;
+		return this.attr('dist') /
+				962 /* km/h */
+	  }
+	})
+
+	loop = new HyperLoop({
+		dist: 3429.19 /* Chi to SF */
+	})
+
+	var template = can.view.mustache(
+	  "<p>Distance:\
+		  <input can-value='dist'/>\
+	  </p>\
+	  <p>Time:\
+		 {{travelTime}} hrs\
+	  </p>")
+		
+	$("#out").html( template(loop) );
+	})
+	</script>
+	</body>
+
