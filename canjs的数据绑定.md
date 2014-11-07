@@ -1,4 +1,4 @@
-在上一篇关于canjs的文章中提到了组件开发，其中对于tag: "grid"的组件中的定义方法有各种令人生僻的用法：
+在上一篇关于canjs的文章中提到了[组件开发](http://www.html-js.com/article/Canjs-development-based-on-canjs-component-Luandun-paging)，其中对于tag: "grid"的组件中的定义方法有各种令人生僻的用法：
 
 	can.Component.extend({
 	  tag: "grid",
