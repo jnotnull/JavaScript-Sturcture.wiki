@@ -8,7 +8,7 @@
 	  },
 	  template: "<table><tbody><content></content></tbody></table>",
 	  events: {
-		init: function () {debugger;
+		init: function () {
 		  this.A();
 		},
 		"{scope} deferreddata": "A",
