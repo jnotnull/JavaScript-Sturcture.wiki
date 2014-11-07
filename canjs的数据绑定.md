@@ -88,8 +88,7 @@
 			
 	var HyperLoop = can.Map.extend({
 	  travelTime: function(){debugger;
-		return this.attr('dist') /
-				962 /* km/h */
+		return this.attr('dist') / 962 /* km/h */
 	  }
 	})
 
@@ -110,3 +109,4 @@
 	</script>
 	</body>
 
+该例子是在已知速度的情况下，根据行驶的距离算出行驶的时间。输入是距离，输出是时间。在输入距离后，首先触发{value} change事件使得dist数据发生变化，在dist数据发生变化后，触发change，使得界面上（模板中）的{{travelTime}}发生变化。
