@@ -110,3 +110,31 @@
 	</body>
 
 该例子是在已知速度的情况下，根据行驶的距离算出行驶的时间。输入是距离，输出是时间。在输入距离后，首先触发{value} change事件使得dist数据发生变化，在dist数据发生变化后，触发change，使得界面上（模板中）的{{travelTime}}发生变化。
+
+下面我们对数据绑定做更加详细的分析。
+
+上文提到，can.map是一个可观察对象，对于里面的属性取值，如果变化了，会触发如下事件：
+
+	function (ev, attr, how, newVal, oldVal) {    
+					// when a change happens, create the named event.
+					can.batch.trigger(this, {
+						type: attr,
+						batchNum: ev.batchNum,
+						target: ev.target
+					}, [newVal, oldVal]);
+
+这个事件是在初始化can.map的时候就绑定上去了。对于loop，它__bindEvents属性中包含了两个对象，分别为change和dist，它们各自下面挂载这绑定的事件名称和关联的事件。
+
+	__bindEvents	{...}	Object
+			change	[[object Object]]	Object, (Array)
+				[0]	{...}	Object
+					handler	function () {return fn.apply(context, arguments);}	Object, (Function)
+					name	"change"	String
+					
+		    dist	[[object Object]]	Object, (Array)
+				[0]	{...}	Object			
+					handler	function(ev){if (compute.bound && (ev.batchNum === undefined || ev.batchNum !== batchNum) ) {// Keep the old value
+										var oldValue = readInfo.value;										
+										// Get the new value
+										readInfo = getValueAndBind(func, co	Object, (Function)
+					name	"dist"	String
