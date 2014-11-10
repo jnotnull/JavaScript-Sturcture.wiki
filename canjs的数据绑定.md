@@ -149,7 +149,7 @@
 
 这里面另一个可被观察的对象就是模板中的travelTime，这里就是传说中的动态绑定。
 
-在解析模板过程中，{{travelTime}}会被解析为`___v1ew.push(can.view.txt(1,'p',0,this,can.Mustache.txt({scope:scope,options:options},null,{get:"travelTime"})));`，解析完成后的执行阶段，canjs会为travelTime计算出它是否被其他地方引用到了，如果引用了则就会被绑定change事件，用以当travelTime发生变化时候，同步使其他引用到的地方也产生变化。这里它被dist引用到了。
+在解析模板过程中，{{travelTime}}会被解析为`___v1ew.push(can.view.txt(1,'p',0,this,can.Mustache.txt({scope:scope,options:options},null,{get:"travelTime"})));`，解析完成后的执行阶段，canjs会为travelTime计算出它是否对其他属性有依赖，如果有则会绑定change事件，用以当其他地方发生变化时候，同步使其也产生变化，这里它依赖于dist。所以当dist发生变化时候,travelTime可以实现动态变化。
 
 ## 2.3、can-value='dist'绑定
 
