@@ -1,3 +1,5 @@
+> 本文所写的绑定是基于模板Mustache的。同时也算是一个关于canjs的数据绑定的基础知识，后续会给出更加详细的分析。
+
 # 1、canjs中的数据绑定
 
 在上一篇关于canjs的文章中提到了[组件开发](http://www.html-js.com/article/Canjs-development-based-on-canjs-component-Luandun-paging)，其中对于tag: "grid"的组件中的定义方法有各种令人生僻的用法：
