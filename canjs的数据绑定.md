@@ -117,7 +117,7 @@
 
 下面我们对数据绑定做更加详细的分析。
 
-## 2.1 can.map对象
+## 2.1、can.map对象
 
 上文提到，can.map是一个可观察对象，对于里面的属性取值，如果变化了，会触发如下事件：
 
@@ -145,10 +145,10 @@
 										readInfo = getValueAndBind(func, co	Object, (Function)
 					name	"dist"	String
 
-## 2.2、这里面另一个可被观察的对象就是模板中的travelTime，这里就是传说中的动态绑定。
+## 2.2、{{travelTime}}绑定
 
-在解析模板过程中，{{travelTime}}会被解析为`___v1ew.push(can.view.txt(1,'p',0,this,can.Mustache.txt({scope:scope,options:options},null,{get:"travelTime"})));`，解析完成后的执行阶段，canjs会为travelTime计算出它是否被其他地方引用到了，如果引用了则就会被绑定change事件，用以当travelTime发生变化时候，同步使其他引用到的地方也产生变化。这里它被dist引用到了。
+这里面另一个可被观察的对象就是模板中的travelTime，这里就是传说中的动态绑定。在解析模板过程中，{{travelTime}}会被解析为`___v1ew.push(can.view.txt(1,'p',0,this,can.Mustache.txt({scope:scope,options:options},null,{get:"travelTime"})));`，解析完成后的执行阶段，canjs会为travelTime计算出它是否被其他地方引用到了，如果引用了则就会被绑定change事件，用以当travelTime发生变化时候，同步使其他引用到的地方也产生变化。这里它被dist引用到了。
 
-## 2.3、再看下另一个特殊的东东：can-value='dist'。
+## 2.3、can-value='dist'绑定
 
-在解析模板过程中，can-value='dist'会被解析为`___v1ew.push(can.view.pending `，解析完成后的执行阶段，canjs会为can-value标识的做特殊回调处理。它位于binds.js中的`can.view.attr("can-value", function (el, data) {})`方法。该方法中的最后一行代码`new Value(el, {value: value});`就是为了实现双向数据绑定，因为Value这个类就是基于control的监控类，里面提供的就是上面我们说的`var Value = can.Control.extend({...});`,里面提供了`"{value} change": "set",`和`"change": function (){}`。
+再看下另一个特殊的东东：can-value='dist'。在解析模板过程中，can-value='dist'会被解析为`___v1ew.push(can.view.pending `，解析完成后的执行阶段，canjs会为can-value标识的做特殊回调处理。它位于binds.js中的`can.view.attr("can-value", function (el, data) {})`方法。该方法中的最后一行代码`new Value(el, {value: value});`就是为了实现双向数据绑定，因为Value这个类就是基于control的监控类，里面提供的就是上面我们说的`var Value = can.Control.extend({...});`,里面提供了`"{value} change": "set",`和`"change": function (){}`。
