@@ -156,3 +156,7 @@
 再看下另一个特殊的东东：can-value='dist'。
 
 在解析模板过程中，can-value='dist'会被解析为`___v1ew.push("<p>Distance:      <input can-value='dist'",can.view.pending({attrs: ['can-value'], scope: scope,options: options}),"/>") `，解析完成后的执行阶段，canjs会为can-value标识的做特殊回调处理。它位于binds.js中的`can.view.attr("can-value", function (el, data) {})`方法。该方法中的最后一行代码`new Value(el, {value: value});`就是为了实现双向数据绑定，因为Value这个类就是基于control的监控类，里面提供的就是上面我们说的`var Value = can.Control.extend({...});`,里面提供了`"{value} change": "set",`和`"change": function (){}`。
+
+# 总结
+
+从这里我们发现可以使用两种方式实现输出，一个是{{travelTime}}，另一个就是can-value='dist'。他们最终都依靠can.Control对象实现了双向数据绑定，而其中监控其变化的则是can.Map对象。
