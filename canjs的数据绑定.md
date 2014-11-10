@@ -129,7 +129,7 @@
 						target: ev.target
 					}, [newVal, oldVal]);
 
-这个事件是在初始化can.map的时候就绑定上去了。对于loop，它__bindEvents属性中包含了两个对象，分别为change和dist，它们各自下面挂载这绑定的事件名称和关联的事件。
+这个事件是在调用`loop = new HyperLoop({dist: 3429.19 /* Chi to SF */})`做初始化can.map对象的时候就绑定上去了。对于loop，它__bindEvents属性中包含了两个对象，分别为change和dist，它们各自下面挂载这绑定的事件名称和关联的事件。
 
 	__bindEvents	{...}	Object
 			change	[[object Object]]	Object, (Array)
