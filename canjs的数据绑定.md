@@ -174,7 +174,9 @@
 
 再看下另一个特殊的东东：can-value='dist'。
 
-在解析模板过程中，can-value='dist'会被解析为`___v1ew.push("<p>Distance:      <input can-value='dist'",can.view.pending({attrs: ['can-value'], scope: scope,options: options}),"/>") `，解析完成后的执行阶段，canjs会为can-value标识的做特殊回调处理。它位于bindings.js中的`can.view.attr("can-value", function (el, data) {})`方法。该方法中的最后一行代码`new Value(el, {value: value});`就是为了实现双向数据绑定，因为Value这个类就是基于control的监控类，里面提供的就是上面我们说的`var Value = can.Control.extend({...});`,里面提供了`"{value} change": "set",`和`"change": function (){}`。
+在解析模板过程中，can-value='dist'会被解析为`___v1ew.push("<p>Distance:      <input can-value='dist'",can.view.pending({attrs: ['can-value'], scope: scope,options: options}),"/>") `，解析完成后的执行阶段，canjs会为can-value标识的做特殊回调处理。它位于bindings.js中的`can.view.attr("can-value", function (el, data) {})`方法。该方法中的最后一行代码`new Value(el, {value: value});`就是为了实现双向数据绑定，因为Value这个类就是基于control的监控类，里面提供的就是上面我们说的`var Value = can.Control.extend({...});`,其中有`"{value} change": "set",`和`"change": function (){}`。
+
+当然control的用法不仅仅如此，还可以作为路由的匹配导航，后面介绍路由时候会有涉猎。
 
 # 5、总结
 
