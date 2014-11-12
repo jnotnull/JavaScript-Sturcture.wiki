@@ -77,7 +77,31 @@
 
 另外该文件中还有针对radiobox/checkbox、select等的数据绑定，原理上和这也是一样的。
 
-# 2、从一个例子开始
+# 2、什么是数据绑定
+
+数据绑定就是提供这样一种能力：它能够通过HTML标签的形式去展现底层数据的当前状态，数据的状态发生变化后能直观的反应到HTML上去。它一般有如下特性：
+
+1、计算属性
+
+2、模板
+
+3、DOM事件或者自定义事件的一个处理框架
+
+4、能够观察数据的变化
+
+5、单向绑定和双向绑定
+
+# 3、数据绑定的一般解决方案
+
+1、模板解析。在模板解析的同时，对需要绑定值生成一些方法hooks。
+
+2、模板引擎生成可观察对象。
+
+3、触发事件时候去调用方法hooks，从而引起数据或者界面发生变化。
+
+4、允许我们自定义一些help方法来辅助模板生成界面。
+
+# 4、从一个例子开始
 
 下面我们看一个双向绑定的例子：
 
@@ -119,7 +143,7 @@
 
 下面我们对数据绑定做更加详细的分析。
 
-## 2.1、can.map对象
+## 4.1、can.map对象
 
 上文提到，can.map是一个可观察对象，对于里面的属性取值，如果变化了，会触发如下事件：
 
@@ -147,19 +171,19 @@
 										readInfo = getValueAndBind(func, co	Object, (Function)
 					name	"dist"	String
 
-## 2.2、{{travelTime}}绑定
+## 4.2、{{travelTime}}绑定
 
 这里面另一个可被观察的对象就是模板中的travelTime，这里就是传说中的动态绑定。
 
 在解析模板过程中，{{travelTime}}会被解析为`___v1ew.push(can.view.txt(1,'p',0,this,can.Mustache.txt({scope:scope,options:options},null,{get:"travelTime"})));`，解析完成后的执行阶段，canjs会为travelTime计算出它是否对其他属性有依赖，如果有则会绑定change事件，用以当其他地方发生变化时候，同步使其也产生变化，这里它依赖于dist。所以当dist发生变化时候,travelTime可以实现动态变化。
 
-## 2.3、can-value='dist'绑定
+## 4.3、can-value='dist'绑定
 
 再看下另一个特殊的东东：can-value='dist'。
 
 在解析模板过程中，can-value='dist'会被解析为`___v1ew.push("<p>Distance:      <input can-value='dist'",can.view.pending({attrs: ['can-value'], scope: scope,options: options}),"/>") `，解析完成后的执行阶段，canjs会为can-value标识的做特殊回调处理。它位于bindings.js中的`can.view.attr("can-value", function (el, data) {})`方法。该方法中的最后一行代码`new Value(el, {value: value});`就是为了实现双向数据绑定，因为Value这个类就是基于control的监控类，里面提供的就是上面我们说的`var Value = can.Control.extend({...});`,里面提供了`"{value} change": "set",`和`"change": function (){}`。
 
-# 3、总结
+# 5、总结
 
 从这里我们发现可以使用两种方式实现输出，一个是{{travelTime}}，另一个就是can-value='dist'：
 
@@ -168,3 +192,6 @@
 can-value而后则可以用于输入框等，因为它依赖了control对象，使用control对属性的变化作出调整，这个是真正的双向绑定。
 
 而其中监控其变化的则是can.Map对象。
+
+
+参考：Live binding with CanJS：http://www.slideshare.net/StanCarrico/milwaukee-js-live-binding-with-canjs?qid=339a2935-c7a6-4a28-a7a3-64f4d28470c6&v=qf1&b=&from_search=2
