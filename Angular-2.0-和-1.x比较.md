@@ -44,22 +44,70 @@ watchers
 2.0：Zone.js
 
 $scope.$watch, $scope.$apply, $timeout. No more. Whew! Using these was part of the reason Angular 1.x had such a huge learning curve.
+
+$scope.$watch, $scope.$apply, $timeout这些都不在需要了，这也是1.x版本有如此之大的学习曲线的原因。
+
 Zone.js helps Angular to do change detection automatically. This sounds similar to React's reconciliation diffing algorithm.
+
+Zone.js可以帮Angular实现变化的自动检测。这听起来很像React的差异比较算法。
+
 The Angular team explained change detection is now faster, uses less memory and less power. Change detection may improve further with object.observe coming to other browsers (currently just Chrome).
+
+Angular团队解释道，现在的变化检测更快了，同是内存更小了，同时也更加强大了。变化检测的性能可能随着将来的object.observe的到来而有更大的提升。
+
 Zone.js also supports using immutable objects for even faster processing. This is because the compiler can assume the data objects won't change and optimize.
+
+Zone.js同时支持不变对象，这样检测的速度上会有更大的提升。这是因为编译器会认为数据对象不会变化从而进行优化。
+
 component communication
+
+组件通信
+
 2.0: Instead of $broadcast & $emit, 2.0 has a few differences: 1) You can emit messages in the DOM, rather than the scope. 
+
+2.0：除了$broadcast 和 $emit，2.0还有一些小得变化，1）你可以在DOM层发送消息，而不是在scope.
+
 2) You can put components inside eachother and link them directly. This may be similar to components using isolate scope now.
+
+你可以组件嵌套，然后link他们，这看上去很像每个组件都使用它们独立的scope。
+
 DOM
+
+DOM
+
 2.0: In many ways, Angular 2.0 seems to handle DOM style manipulation with something similar to React.js's virtual DOM, which they referred to in a recent presentation as the "view". In response to a recent question about 'Angular Native?', Misko mentioned that this View could be run on a web worker or even potentially on native.
+
+2.0：从很多方面可以看出，Angular 2.0对于DOM样式的操作很像React的virtual DOM，它引用的是最近呈现的view层。关于Angular Native，Misko提到，这个view层可以运行于web worker，甚至是native。
+
 scope
+
+scope
+
 Data will be organized in a tree like architecture.
+
+数据将会被组织成数据结构
+
 Angular 2.0 will also use Web Components standards. For example, the shadow DOM could be used to create an isolate scope. The Angular team explained that there is also a shadow DOM emulated mode (for browsers not support web component features yet.) This would allow additional options for isolating css styles as well. Cool!
+
+Angular 2.0也会使用web组件标准。比如，shadow DOM可以用来创建独立的scope。Angular团队解释到，2.0会有一个shadow DOM模拟模块（当前浏览器还不支持web组件）。这将给独立css提供新的选择，很酷不是么！
+
 Modules
+
+模块
+
 2.0: 2.0 is of course going to use ES6 module syntax. On top of that, Angular 2.0 is expected to have 'amazing' dependency injection with lazy-loading. Rather than using singletons, 2.0 will have a kind of hierchical data structure likely offers inheritance features. You will also be able to control the lifetime of modules such as services.
+
+2.0：2.0将肯定使用ES6的模块语法。同时，2.0还希望通过懒加载来引入依赖注入。和以往通过单例方式管理不同的是，2.0希望使用一种层次化数据结构来提供继承特性。你将能够控制模块的生命周期，比如services。
+
 Directives
+
+指令
+
 2.0: Now called "Components". In Angular 1.x, directives are available everywhere on instantiation, creating name-space overlap problems for large projects. In 2.0, you must import your components which avoids this problem.
 Although I'm not clear on how it works, Angular 2.0 will create a prototypical template of all potential bindings to optimize for compiler speed.
+
+2.0：现在将被成为“组件”。在1.x版本中，指令在大型项目解决冲突中随处可见。但是在2.0中，你必须导入你的组件才能去解决初始化中得命名空间冲突问题。虽然我不明白它是如何工作的，但是2.0将会创建一个原型模板用于潜在的绑定以优化编译器速度。
+
 Router
 2.0: Check it out: 2.0 router. It should be back-ported to 1.x as well, though without the feature of lazy-loading which was deemed unstable for 1.x.
 [edit: March 8, 2015]
