@@ -36,42 +36,40 @@ Go the root directory and create a file called TodoApp.es6. The extension .es6 m
 
 找到根目录创建TodoApp.es6文件。.es6后缀意味着我们将要遵循ES6的语法，当然你也可以使用普通的.js作为后缀。现在我们把如下内容贴到改文件中去。
 
-import {Component, Template, bootstrap,Foreach} from 'angular2/angular2';
-        import {TodoStore} from 'services/TodoStore';
-        @Component({
-          selector: 'todo-app',
-          componentServices: [
-              TodoStore
-          ]
-        })
-        @Template({
-          url: 'templates/todo.html',
-          directives: [Foreach]
-        })
-        class TodoApp {
+    import {Component, Template, bootstrap,Foreach} from 'angular2/angular2';
+    import {TodoStore} from 'services/TodoStore';
+    @Component({
+      selector: 'todo-app',
+      componentServices: [
+          TodoStore
+      ]
+    })
+    @Template({
+      url: 'templates/todo.html',
+      directives: [Foreach]
+    })
+    class TodoApp {
 
-          todoStore : TodoStore;
+      todoStore : TodoStore;
 
-          constructor(todoStore: TodoStore) {
-            this.todoStore = todoStore;
+      constructor(todoStore: TodoStore) {
+        this.todoStore = todoStore;
+      }
+
+      add($event,newtodo){
+          if($event.which === 13){
+            this.todoStore.add(newtodo.value);
+            newtodo.value = '';
           }
+      }
 
-          add($event,newtodo){
-              if($event.which === 13){
-                this.todoStore.add(newtodo.value);
-                newtodo.value = '';
-              }
-          }
+      toggleTodoState(todo){
+        todo.done = !todo.done;
+      }
 
-          toggleTodoState(todo){
-            todo.done = !todo.done;
-          }
+    }
 
-        }
-
-        bootstrap(TodoApp);
-
-
+    bootstrap(TodoApp);
 
 Explanation
 The first two statements are used to import ES6 modules. The very first line imports Component, Template, bootstrap and Foreach from the modules angular2/angular2. The second statement imports a custom service TodoStore from the module services/TodoStore. Don't worry about how Angular finds these modules for the time being.
