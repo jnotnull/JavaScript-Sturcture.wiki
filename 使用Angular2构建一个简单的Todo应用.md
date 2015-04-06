@@ -72,41 +72,73 @@ Go the root directory and create a file called TodoApp.es6. The extension .es6 m
     bootstrap(TodoApp);
 
 Explanation
+
+解释
+
 The first two statements are used to import ES6 modules. The very first line imports Component, Template, bootstrap and Foreach from the modules angular2/angular2. The second statement imports a custom service TodoStore from the module services/TodoStore. Don't worry about how Angular finds these modules for the time being.
+
+前两行代码用于引入ES6模板。第一行代码是从angular2/angular2下引入组件、模板、bootstrap和forEach。第二行代码从模块services/TodoStore中引入了我们的TodoStore服务。不要为Angular能否找到这些模块而担心。
 
 Now, we need to create the controller for our component. Let's name it TodoApp and create the class as following :
 
-class TodoApp{
+现在，我们需要创建我们组件的控制器：名称为TodoApp:
 
-}
+    class TodoApp{
+    
+    }
+
 It's a usual ES6 class with several annotations such as :
+
+在上面的ES6类代码中，有几个注解引起我们的兴趣：
 
 @Component : This signifies that TodoApp is a component. It accepts an object. The selector property indicates what should be the HTML selector for this component. componentServices indicates the services our component depends on. In our case there is only one dependency TodoStore, which is going to be created shortly.
 
+@Component: 这标示TodoApp是一个组件。而参数是一个对象，包含一个选择器属性，用来表示这个组件应该使用啥HTML选择器；同时这个对象还包含componentServices用来标示我们的组件依赖的服务。在我们的例子中，只依赖了TodoStore，后面我们会创建它的。
+
 @Template : This annotation specifies the template that should be used by our component. In our case it's templates/todo.html. So, we make the url property point to the template location. Similarly, directives property indicates the directives required by our template. We are going to need a single directive ForEach for our template. We will just specify this in directives property.
+
+@Template: 这个注解标示它将是我们组件中使用的模板。在我们的例子中是templates/todo.html。因此我们的url属性指向了模板位置。类似的，指令属性表示我们模板中用到的指令。我们将会使用一个简单的指令ForEach到我们的模板中，通过制定指令属性就可以了，很简单。
 
 Now we will add a constructor to our TodoApp class as following :
 
-constructor(todoStore: TodoStore) {
-   this.todoStore = todoStore;
-}
+现在我们将增加一个构造函数到我们的TodoApp类中：
+
+    constructor(todoStore: TodoStore) {
+       this.todoStore = todoStore;
+    }
+
 The parameter todoStore: TodoStore tells Angular's DI system to inject an instance of the service TodoStore into our component during initialization. This is called IoC (Inversion of Control). Instead of obtaining our dependencies ourselves, we ask Angular to automatically instantiate the dependencies and inject them into our component. So, we take the instance of TodoStore and store it in an instance variable todoStore.
+
+参数todoStore:TodoStore告诉Angular的DI系统要在初始化阶段注入TodoStore服务的实例到我们组件中。这就是IoC,我们不需要自己去获得依赖，我们让Angular自动的实例化依赖，然后注入到我们组件中。所以我们拿到了TodoStore的实例化，并存到变量totoStore中。
 
 We will discuss about the methods add() and toggleTodoState() subsequently. Now let's take a look at our service TodoStore.
 
+我们先把add和toggleTodoState方法放在一边，现在我们来看下我们的TodoStore服务。
+
 Creating the Service
+
+创建服务
+
 Let's create a file called TodoStore.js inside the directory services. Now paste the following content into the file :
 
-export class TodoStore {
-    constructor(){
-        this.todoList = [];
+首先在services目录下创建一个名为TodoStore.js的文件，同时把下面的代码复制进去：
+
+    export class TodoStore {
+        constructor(){
+            this.todoList = [];
+        }
+        add(item){
+            this.todoList.unshift({text:item,done:false});
+        }
     }
-    add(item){
-        this.todoList.unshift({text:item,done:false});
-    }
-}
+
 Explanation
+
+解释
+
 TodoStore is a simple JavaScript class. It has a constructor and a single method add(). The constructor creates a simple array todoList which holds our todo items. We use this list in our template to render the todo items. The add() method is called everytime a new todo item is about to be created. It takes the todo text, creates an object and adds it to the todoList array. Note that done property indicates if the todo item is marked as done. Finally, we export the class with the help of export keyword.
+
+TodoStore是一个简单的js类，它又一个构造函数和一个add方法
 
 Now go back to TodoApp.es6 and see how we are importing the above class.
 Creating the template
