@@ -1,13 +1,13 @@
 
 > Angular2越来约火，以至于很多js开发者都向用它写一些例子。当然，你可能更希望应该有一些Angular2令人兴奋的新特性的文章出来。好，那这篇文章我就展示给大家如何使用Angular2来创建一个Todo应用。在这篇文章中，你将会学习如何使用组件、模板、数据绑定等一些重要的东东。让我们现在就开始吧。
 
-Angular2当前还处在α版本，被不停的修改着。查看quickstart应用可以看到最新的修改记录。
+Angular2当前还处在α版本，被不停的修改着。查看[quickstart](https://github.com/angular/quickstart)应用可以看到最新的修改记录。
 
-这里有个例子，可以下载下来。如果你有啥问题可以提交到devmag.io去参与讨论。
+这里有个[例子](http://htmlxprs.github.io/angular2-todo)，可以[下载](https://github.com/htmlxprs/angular2-todo)下来。如果你有啥问题可以提交到devmag.io去参与讨论。
 
 # 获得种子应用
 
-Angular团队已经把开发Angular2应用所需要的依赖都放到qiuckstart app中。你可以直接在github上下载到你的机器上。
+Angular团队已经把开发Angular2应用所需要的依赖都放到qiuckstart app中。你可以直接在[github](https://github.com/angular/quickstart)上下载到你的机器上。
 
 现在你可以使用你最爱的文本编辑器打开这个app，开始修改了。我们注意当当前的根目录是quickstart，我们把它重命名为todaoapp。
 
@@ -222,4 +222,4 @@ System.paths告诉Angular到哪里去寻找模块。我们制定了属性'servic
 
     sudo npm install -g http-server
 
-我希望你已经很愉快的阅读了这篇文章。我对Angular2.0充满兴奋。如果你有啥想法可以直接留言或者参与devmag.io上得讨论。
+我希望你已经很愉快的阅读了这篇文章。我对Angular2.0充满兴奋。如果你有啥想法可以直接留言或者参与[devmag.io](https://devmag.io/post/362/creating-a-super-simple-todo-app-using-angular-2-tutorial)上得讨论。
