@@ -138,44 +138,55 @@ Explanation
 
 TodoStore is a simple JavaScript class. It has a constructor and a single method add(). The constructor creates a simple array todoList which holds our todo items. We use this list in our template to render the todo items. The add() method is called everytime a new todo item is about to be created. It takes the todo text, creates an object and adds it to the todoList array. Note that done property indicates if the todo item is marked as done. Finally, we export the class with the help of export keyword.
 
-TodoStore是一个简单的js类，它又一个构造函数和一个add方法。构造函数创建了一个简单的数组todoList用于存放我们的todo对象。我们在模板中使用这个数组去渲染todo对象。每当一个新的toto对象被创建时候都会调用add方法。add放大
+TodoStore是一个简单的js类，它又一个构造函数和一个add方法。构造函数创建了一个简单的数组todoList用于存放我们的todo对象。我们在模板中使用这个数组去渲染todo对象。每当一个新的toto对象被创建时候都会调用add方法。add方法接收文本参数后包装成一个对象放入到todoList数组中。注意下，done属性用来表示todo对象是否被完成了。最后我们使用export关键字来导出这个class。
 
 Now go back to TodoApp.es6 and see how we are importing the above class.
+
+> 现在回到TodoApp.es6，来看下我们如何导入上面的类的。
+
 Creating the template
 Let's create a file todo.html inside the directory templates. Here is the content of the file :
 
-<style>
-    @import url(http://maxcdn.bootstrapcdn.com/bootstrap/3.3.4/css/bootstrap.min.css);
-    @import url(http://fonts.googleapis.com/css?family=Open+Sans);
-</style>
-<style>
-    .container{
-        font-family: 'Open Sans', sans-serif;
-            margin-top: 200px;
-    }
-    .done{
-        text-decoration: line-through;
-        color : #999999;
-    }
-    .bottom-offset{
-        margin-bottom: 20px;
-    }
-</style>
+创建模板
 
-<div class="container">
-    <div class="row">
-        <div class="col-xs-4 col-xs-offset-4">
-            <div class="bottom-offset">
-                <input type="text" class="form-control" placeholder="Write something here" autofocus #newtodo (keyup)="add($event,newtodo)"/>
+在templates目录下创建todo.html文件，内容如下：
+
+  <style>
+        @import url(http://maxcdn.bootstrapcdn.com/bootstrap/3.3.4/css/bootstrap.min.css);
+        @import url(http://fonts.googleapis.com/css?family=Open+Sans);
+    </style>
+    <style>
+        .container{
+            font-family: 'Open Sans', sans-serif;
+                margin-top: 200px;
+        }
+        .done{
+            text-decoration: line-through;
+            color : #999999;
+        }
+        .bottom-offset{
+            margin-bottom: 20px;
+        }
+    </style>
+
+    <div class="container">
+        <div class="row">
+            <div class="col-xs-4 col-xs-offset-4">
+                <div class="bottom-offset">
+                    <input type="text" class="form-control" placeholder="Write something here" autofocus #newtodo (keyup)="add($event,newtodo)"/>
+                </div>
+                <div *foreach="#todo in todoStore.todoList">
+                    <input type="checkbox" [checked]="todo.done" (click)="toggleTodoState(todo)"/> <span [class.done]="todo.done">{{todo.text}}</span>
+                </div>
             </div>
-            <div *foreach="#todo in todoStore.todoList">
-                <input type="checkbox" [checked]="todo.done" (click)="toggleTodoState(todo)"/> <span [class.done]="todo.done">{{todo.text}}</span>
-            </div>
+            <div class="col-xs-4"></div>
         </div>
-        <div class="col-xs-4"></div>
     </div>
-</div>
+
 Explanation
+
+解释
+
 Every template has its own style. You can basically create stylesheets and refer to them by using @import statements inside the templates. We are importing Bootstrap's CSS and Google Fonts via @import. We also have some custom CSS rules which are written inside <style> element. You can also have a different CSS file for this and import it here.
 
 There are two parts in our template which are :
