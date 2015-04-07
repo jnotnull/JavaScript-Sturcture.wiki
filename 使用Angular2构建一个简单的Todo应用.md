@@ -151,7 +151,7 @@ Let's create a file todo.html inside the directory templates. Here is the conten
 
 在templates目录下创建todo.html文件，内容如下：
 
-  <style>
+    <style>
         @import url(http://maxcdn.bootstrapcdn.com/bootstrap/3.3.4/css/bootstrap.min.css);
         @import url(http://fonts.googleapis.com/css?family=Open+Sans);
     </style>
