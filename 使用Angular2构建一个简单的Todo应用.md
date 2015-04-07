@@ -138,7 +138,7 @@ Explanation
 
 TodoStore is a simple JavaScript class. It has a constructor and a single method add(). The constructor creates a simple array todoList which holds our todo items. We use this list in our template to render the todo items. The add() method is called everytime a new todo item is about to be created. It takes the todo text, creates an object and adds it to the todoList array. Note that done property indicates if the todo item is marked as done. Finally, we export the class with the help of export keyword.
 
-TodoStore是一个简单的js类，它又一个构造函数和一个add方法
+TodoStore是一个简单的js类，它又一个构造函数和一个add方法。构造函数创建了一个简单的数组todoList用于存放我们的todo对象。我们在模板中使用这个数组去渲染todo对象。每当一个新的toto对象被创建时候都会调用add方法。add放大
 
 Now go back to TodoApp.es6 and see how we are importing the above class.
 Creating the template
