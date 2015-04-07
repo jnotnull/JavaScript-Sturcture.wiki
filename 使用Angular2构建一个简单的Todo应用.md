@@ -210,7 +210,7 @@ add方法有两个参数：$event和newtodo。该方法会每当keyup事件被�
 # 这里有一些注意点：
 
 * /dist/es6-shim.js应该包含在head标签里面，该文件包含了Traceur, ES6模块加载器, System, Zone以及Traceur的注解选项。
-* 我们的TodoApp组件的选择器指向的是 <todo-app>Warming up...</todo-app>，Warming up...会在组件加载完成之前一直显示着。
+* 我们的TodoApp组件的选择器指向的是 `<todo-app>Warming up...</todo-app>`，`Warming up...`会在组件加载完成之前一直显示着。
 * System.paths告诉Angular到哪里去寻找模块。我们制定了属性'services/*' : '/services/*.js'，这就是为什么Angular能够找到TodoApp.es6中TodoStore得原因。类似，我们还制定了todoApp的路径和一些其他必须得模块。
 * 最后，System.import('todoApp')加载了todoApp模块，这样就可以完成整个应用了。如果你仔细研究TodoApp.es6，你会发现最后一行bootstrap(TodoApp)，它是用来帮助bootstrap来初始化模块的。
 
