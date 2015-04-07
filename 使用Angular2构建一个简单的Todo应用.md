@@ -5,13 +5,13 @@ Angular2当前还处在α版本，被不停的修改着。查看quickstart应用
 
 这里有个例子，可以下载下来。如果你有啥问题可以提交到devmag.io去参与讨论。
 
-获得种子应用
+# 获得种子应用
 
 Angular团队已经把开发Angular2应用所需要的依赖都放到qiuckstart app中。你可以直接在github上下载到你的机器上。
 
 现在你可以使用你最爱的文本编辑器打开这个app，开始修改了。我们注意当当前的根目录是quickstart，我们把它重命名为todaoapp。
 
-创建组件
+# 创建组件
 
 Angular 1.x中有指令的概念。在Angular2中我们可以直接创建组件。每个组件都有两部分：试图和控制器。试图是你的组件中得HTML模板，二控制器则提供js行为。你可能听说Angular2不再有控制器了，但是我要告诉你，确切的说应该是控制器作为组件的一部分了。那一个组件到底长啥样呢，让我们创建一个todo应用来揭开它的面纱。
 
@@ -52,7 +52,7 @@ Angular 1.x中有指令的概念。在Angular2中我们可以直接创建组件�
 
     bootstrap(TodoApp);
 
-解释
+## 解释
 
 前两行代码用于引入ES6模板。第一行代码是从angular2/angular2下引入组件、模板、bootstrap和forEach。第二行代码从模块services/TodoStore中引入了我们的TodoStore服务。不要为Angular能否找到这些模块而担心。
 
@@ -78,7 +78,7 @@ Angular 1.x中有指令的概念。在Angular2中我们可以直接创建组件�
 
 我们先把add和toggleTodoState方法放在一边，现在我们来看下我们的TodoStore服务。
 
-创建服务
+# 创建服务
 
 首先在services目录下创建一个名为TodoStore.js的文件，同时把下面的代码复制进去：
 
@@ -91,13 +91,13 @@ Angular 1.x中有指令的概念。在Angular2中我们可以直接创建组件�
         }
     }
 
-解释
+## 解释
 
 TodoStore是一个简单的js类，它又一个构造函数和一个add方法。构造函数创建了一个简单的数组todoList用于存放我们的todo对象。我们在模板中使用这个数组去渲染todo对象。每当一个新的toto对象被创建时候都会调用add方法。add方法接收文本参数后包装成一个对象放入到todoList数组中。注意下，done属性用来表示todo对象是否被完成了。最后我们使用export关键字来导出这个class。
 
 > 现在回到TodoApp.es6，来看下我们如何导入上面的类的。
 
-创建模板
+# 创建模板
 
 在templates目录下创建todo.html文件，内容如下：
 
@@ -133,7 +133,7 @@ TodoStore是一个简单的js类，它又一个构造函数和一个add方法。
         </div>
     </div>
 
-解释
+## 解释
 
 每个模板都有自己的样式。你可以先创建一个样式表，然后使用@import来引入到模板来。我们使用@import引入了Bootstrap得样式和google的字体样式。另外还有一些定制的css样式，当然你也可以写到另一个css文件中然后引入进来。
 
@@ -161,7 +161,7 @@ TodoStore是一个简单的js类，它又一个构造函数和一个add方法。
 
 针对每个对象，我们有一个checkbox和一个todo内容文本。内容文本通过{{todo.text}}来展示，如果该todo已经完成，则加上一个class,看下代码：[class.done]="todo.done"。当你看到[]包围着一个属性的时候，则说明这个属性值是数据绑定表达式。因此当todo.done变化的时候，done属性会被新增和移除。类似的，我们使用[]来包围着checkbox的checked属性。下一步我们要做的就是当checkbox被点击的时候要触发TodoApp#toggleTodoState()方法。
 
-再来看TodoApp.es6文件
+# 再来看TodoApp.es6文件
 
 现在我们看下TodoApp中得两个方法：
 
@@ -184,7 +184,7 @@ add方法有两个参数：$event和newtodo。该方法会每当keyup事件被�
 
 这个方法会在checkbox被点击的时候触发，我们只是简单的toggle了todo.done属性的值。这样，因为数据绑定，我们会看到已经完成的todo会有删除线效果（还记得.done的class样式么）。
 
-创建index.html
+# 创建index.html
 
 最后一步是在跟目录下创建index.html来加载我们的主模块，内容如下：
 
@@ -207,14 +207,14 @@ add方法有两个参数：$event和newtodo。该方法会每当keyup事件被�
       </body>
     </html>
 
-这里有一些注意点：
+# 这里有一些注意点：
 
 /dist/es6-shim.js应该包含在head标签里面，该文件包含了Traceur, ES6模块加载器, System, Zone以及Traceur的注解选项。
 我们的TodoApp组件的选择器指向的是 <todo-app>Warming up...</todo-app>，Warming up...会在组件加载完成之前一直显示着。
 System.paths告诉Angular到哪里去寻找模块。我们制定了属性'services/*' : '/services/*.js'，这就是为什么Angular能够找到TodoApp.es6中TodoStore得原因。类似，我们还制定了todoApp的路径和一些其他必须得模块。
 最后，System.import('todoApp')加载了todoApp模块，这样就可以完成整个应用了。如果你仔细研究TodoApp.es6，你会发现最后一行bootstrap(TodoApp)，它是用来帮助bootstrap来初始化模块的。
 
-运行
+# 运行
 
 到根目录下，输入http-server。你就可以通过http://localhost:8080来访问了。
 
