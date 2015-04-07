@@ -223,3 +223,5 @@ add方法有两个参数：$event和newtodo。该方法会每当keyup事件被�
     sudo npm install -g http-server
 
 我希望你已经很愉快的阅读了这篇文章。我对Angular2.0充满兴奋。如果你有啥想法可以直接留言或者参与[devmag.io](https://devmag.io/post/362/creating-a-super-simple-todo-app-using-angular-2-tutorial)上得讨论。
+
+参考文档：http://www.htmlxprs.com/post/54/creating-a-super-simple-todo-app-using-angular-2-tutorial
