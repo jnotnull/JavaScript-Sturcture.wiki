@@ -189,66 +189,106 @@ Explanation
 
 Every template has its own style. You can basically create stylesheets and refer to them by using @import statements inside the templates. We are importing Bootstrap's CSS and Google Fonts via @import. We also have some custom CSS rules which are written inside <style> element. You can also have a different CSS file for this and import it here.
 
+每个模板都有自己的样式。你可以先创建一个样式表，然后使用@import来引入到模板来。我们使用@import引入了Bootstrap得样式和google的字体样式。另外还有一些定制的css样式，当然你也可以写到另一个css文件中然后引入进来。
+
 There are two parts in our template which are :
+
+模板中又如下两部分：
 
 Text Field which takes input from users.
 An area which shows a list of todo items.
+
+* 供用户输入的输入框
+* 显示todo对象的区域
+
 We create the text field as following :
 
-<input type="text" class="form-control" placeholder="Write something here" autofocus #newtodo (keyup)="add($event,newtodo)"/>
+来看下如何创建text输入框：
+
+    <input type="text" class="form-control" placeholder="Write something here" autofocus #newtodo (keyup)="add($event,newtodo)"/>
+
 Now let's create our favourite magical two way data binding. Unlike Angular 1.x, you create data binding by writing #modelname. In this case we would like to bind the input field with a model newtodo. So, we add the attribute #newtodo to the input element. As a result whenever you write something into the field, it's automatically synced with the newtodo model. Also we would like to create a todo item when enter key is pressed. So, we will write the following to run a function TodoApp#add() on keyup event :
 
-(keyup)="add($event,newtodo)"
+现在我们创建魔法般的双向数据绑定。不像Angular1.x，有通过加入#modelname就可以实现数据绑定了。在这个例子中我们把模型newtodo绑定在了Input输入框中，输入框会和模型newtodo自动同步的。同时我们想在按enter键的时候创建一个todo对象，因此我们在keyup事件上写了TodoApp#add()方法。
+
+    (keyup)="add($event,newtodo)"
+
 Now we need to create a div	for showing a list of todo items. This is done as following :
 
-<div *foreach="#todo in todoStore.todoList">
-   <input type="checkbox" [checked]="todo.done" (click)="toggleTodoState(todo)"/>
-   <span [class.done]="todo.done">{{todo.text}}</span>
-</div>
+现在我们来创建一个展示todo列表的div，看下面的代码：
+
+    <div *foreach="#todo in todoStore.todoList">
+       <input type="checkbox" [checked]="todo.done" (click)="toggleTodoState(todo)"/>
+       <span [class.done]="todo.done">{{todo.text}}</span>
+    </div>
+
 We use *foreach to loop through the set of todo items. We select each item by writing #todo in todoStore.todoList.
 
+我们使用*foreach来循环todo列表，通过#todo对象来取出todoStore.todoList中每个对象。
+
 For each item, we have a checkbox (to mark the item as done) and a todo text. The text is displayed by the expression {{todo.text}}. Also we apply a class called done when the done property is true. This strikes out the items that are completed. We do it by writing [class.done]="todo.done". When you see an attribute surrounded with [], it means the attribute value is a data binding expression. So, whenever todo.done changes, the class done is added/removed. Similarly, we also bind the checked property of the checkbox with todo.done by surrounding it with []. Next, we want to invoke the function TodoApp#toggleTodoState() whenever the checkbox is clicked.
+
+针对每个对象，我们有一个checkbox和一个todo内容文本。内容文本通过{{todo.text}}来展示，如果该todo已经完成，则加上一个class,看下代码：[class.done]="todo.done"。当你看到[]包围着一个属性的时候，则说明这个属性值是数据绑定表达式。因此当todo.done变化的时候，done属性会被新增和移除。类似的，我们使用[]来包围着checkbox的checked属性。下一步我们要做的就是当checkbox被点击的时候要触发TodoApp#toggleTodoState()方法。
 
 Revisiting TodoApp.es6
 Now, let's discuss about the two functions in TodoApp that we left intentionally earlier.
 
-add()
-add($event,newtodo){
-  if($event.which === 13){
-    this.todoStore.add(newtodo.value);
-    newtodo.value = '';
-  }
-}
+再来看TodoApp.es6文件
+
+现在我们看下TodoApp中得两个方法：
+
+* add()
+
+    add($event,newtodo){
+      if($event.which === 13){
+        this.todoStore.add(newtodo.value);
+        newtodo.value = '';
+      }
+    }
+
 The add function has two parameters : $event and newtodo. This is called every time keyup event is fired by the input field in our template. Inside the function we check whether enter key is pressed. If yes then we call this.todoStore.add() and pass newtodo.value as an argument. Note that although we refer to the model newtodo in our template with #newtodo, the actual value is stored in newtodo.value. The next step is clearing newtodo.value so that the input field is also cleared (due to two way data binding) and we can start adding new items.
 
-toggleTodoState()
-toggleTodoState(todo){
-    todo.done = !todo.done;
-}
+add方法有两个参数：$event和newtodo。该方法会每当keyup事件被触发的时候执行。在方法内部，我们做了一个判断，判断是否是enter键，如果是，则调用this.todoStore.add(newtodo.value)。注意，虽然我们在模板中引入的是模型newtodo，但是实际的值是存在newtodo.value中得。下一步是清除掉newtodo.value，这样输入框中得取值也会被清掉（因为双向数据绑定），我们就可以新增新的todo项了。
+
+* toggleTodoState()
+
+    toggleTodoState(todo){
+        todo.done = !todo.done;
+    }
+
 This is called whenever click event is fired by a checkbox. We simply toggle the value of todo.done property. As a result, data binding kicks in and we see a strikethrough effect in the corresponding todo item (Remember the .done class in template?).
+
+这个方法会在checkbox被点击的时候触发，我们只是简单的toggle了todo.done属性的值。这样，因为数据绑定，我们会看到已经完成的todo会有删除线效果（还记得.done的class样式么）。
 
 Creating index.html
 The finally step is creating index.html in the root and loading our main module. Here is the content :
 
-<html>
-  <head>
-    <title>Angular 2 Todo App</title>
-    <script src="/dist/es6-shim.js"></script>
-  </head>
-  <body>
-    <todo-app>Warming up...</todo-app>
-    <script>
-      System.paths = {
-          'angular2/*':'/angular2/*.js',
-          'rtts_assert/*': '/rtts_assert/*.js',
-          'services/*' : '/services/*.js',
-          'todoApp': 'TodoApp.es6'
-      };
-      System.import('todoApp');
-    </script>
-  </body>
-</html>
+创建index.html
+
+最后一步是在跟目录下创建index.html来加载我们的主模块，内容如下：
+
+    <html>
+      <head>
+        <title>Angular 2 Todo App</title>
+        <script src="/dist/es6-shim.js"></script>
+      </head>
+      <body>
+        <todo-app>Warming up...</todo-app>
+        <script>
+          System.paths = {
+              'angular2/*':'/angular2/*.js',
+              'rtts_assert/*': '/rtts_assert/*.js',
+              'services/*' : '/services/*.js',
+              'todoApp': 'TodoApp.es6'
+          };
+          System.import('todoApp');
+        </script>
+      </body>
+    </html>
+
 You should note a few points here :
+
+这里有一些注意点：
 
 /dist/es6-shim.js should be loaded into the <head>. It contains Traceur, ES6 Module Loader, System, Zone, and Traceur options for meta-data annotations.
 We refer to our main component TodoApp with the selector <todo-app>Warming up...</todo-app>. The text Warming up is displayed while the module is loading.
@@ -257,7 +297,21 @@ Finally, the statement System.import('todoApp') loads the module todoApp and kic
 Running the app
 Go to the root directory and type http-server. Now you can access the app at http://localhost:8080.
 
+/dist/es6-shim.js应该包含在head标签里面，该文件包含了Traceur, ES6模块加载器, System, Zone以及Traceur的注解选项。
+我们的TodoApp组件的选择器指向的是 <todo-app>Warming up...</todo-app>，Warming up...会在组件加载完成之前一直显示着。
+System.paths告诉Angular到哪里去寻找模块。我们制定了属性'services/*' : '/services/*.js'，这就是为什么Angular能够找到TodoApp.es6中TodoStore得原因。类似，我们还制定了todoApp的路径和一些其他必须得模块。
+最后，System.import('todoApp')加载了todoApp模块，这样就可以完成整个应用了。如果你仔细研究TodoApp.es6，你会发现最后一行bootstrap(TodoApp)，它是用来帮助bootstrap来初始化模块的。
+
+运行
+
+到根目录下，输入http-server。你就可以通过http://localhost:8080来访问了。
+
 Note : If you don't have http-server, you can install it with the following command :
 
-sudo npm install -g http-server
+注意：如果你没有http-server,你可以通过如下命令安装下：
+
+    sudo npm install -g http-server
+
 I hope you enjoyed reading this article. I am as excited as you about Angular 2.0. Let us know what you think in comments or discuss about it on devmag.io.
+
+我希望你已经很愉快的阅读了这篇文章。我对Angular2.0充满兴奋。如果你有啥想法可以直接留言或者参与devmag.io上得讨论。
